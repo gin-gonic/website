@@ -13,7 +13,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/starlight": "^0.42.0",
     "@lorenzo_lewis/starlight-utils": "^0.3.2",
-    "astro": "^7.3.3",
+    "astro": "^7.4.13",
     "sharp": "^0.35.5"
   },
   "overrides": {
