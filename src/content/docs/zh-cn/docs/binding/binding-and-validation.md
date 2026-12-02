@@ -1,10 +1,10 @@
----
+<img width="3001" height="1784" alt="image" src="https://github.com/user-attachments/assets/95fdd8dc-b9e6-4a97-a76b-03d573443857" />---
 title: "模型绑定和验证"
 sidebar:
   order: 1
 ---
 
-要将请求体绑定到类型中，请使用模型绑定。我们目前支持绑定 JSON、XML、YAML 和标准表单值（foo=bar&boo=baz）。
+Gin 通过模型绑定（Model Binding）将请求体自动解析并映射到结构体（Struct）中，目前支持 JSON、XML、YAML 以及标准表单值（`foo=bar&boo=baz`）这四种数据格式。
 
 Gin 使用 [**go-playground/validator/v10**](https://github.com/go-playground/validator) 进行验证。查看标签用法的完整文档请点击[这里](https://pkg.go.dev/github.com/go-playground/validator/v10#hdr-Baked_In_Validators_and_Tags)。
 
