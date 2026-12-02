@@ -1,4 +1,4 @@
-<img width="3001" height="1784" alt="image" src="https://github.com/user-attachments/assets/95fdd8dc-b9e6-4a97-a76b-03d573443857" />---
+---
 title: "模型绑定和验证"
 sidebar:
   order: 1
