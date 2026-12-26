@@ -31,11 +31,13 @@ go build -tags=jsoniter .
 [sonic](https://github.com/bytedance/sonic) is a blazing-fast JSON encoder developed by ByteDance. It uses JIT compilation and SIMD instructions to achieve maximum throughput, making it the fastest option among the three.
 
 ```sh
-go build -tags="sonic avx" .
+go build -tags=sonic .
 ```
 
 :::note
-Sonic requires a CPU with AVX instruction support. This is available on most modern x86_64 processors (Intel Sandy Bridge and later, AMD Bulldozer and later), but it will not work on ARM architectures or older x86 hardware. If your deployment target does not support AVX, use go-json or jsoniter instead.
+Sonicの高速化は、amd64とarm64上のLinux、macOS、Windowsをサポートします。その他のCPUアーキテクチャでは、sonicは`encoding/json`に基づく互換モードに切り替わります。その他のオペレーティングシステムでは、Ginはこのタグを無視して`encoding/json`を使用します。このページの以前のバージョンでは`-tags="sonic avx"`を使用していましたが、`avx`タグは不要になりました。
+
+Gin v1.13.0はsonic v1.15.0に依存しており、このバージョンはGo 1.27以降でも互換モードを使用します。プログラムのビルドと実行は可能ですが、JITによる高速化はありません。
 :::
 
 ## Choosing a replacement
@@ -45,9 +47,9 @@ Sonic requires a CPU with AVX instruction support. This is available on most mod
 | `encoding/json` (default) | All | Maximum compatibility, no extra dependency |
 | go-json | All | Good speedup, pure Go, broad compatibility |
 | jsoniter | All | Good speedup, flexible configuration |
-| sonic | x86_64 with AVX only | Highest throughput via JIT and SIMD |
+| sonic | Linux、macOS、Windows上のamd64とarm64（sonic v1.15.0ではGo 1.26まで） | JITとSIMDによる最高のスループット |
 
-For most applications, **go-json** is a safe and effective choice -- it works everywhere and provides meaningful performance gains. Choose **sonic** when you need maximum JSON throughput and your servers run on x86_64 hardware. Choose **jsoniter** if you need its specific configuration features or are already using it elsewhere in your codebase.
+ほとんどのアプリケーションでは、**go-json**が安全で効果的な選択です。どの環境でも動作し、十分な性能向上が得られます。最大のJSONスループットが必要で、プラットフォームとGoのバージョンが高速化に対応している場合は、**sonic**を選択してください。固有の設定機能が必要な場合や、コードベースの他の場所ですでに使用している場合は、**jsoniter**を選択してください。
 
 ## Verifying the replacement
 

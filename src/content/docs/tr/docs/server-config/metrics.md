@@ -6,39 +6,9 @@ sidebar:
 
 Uygulama metriklerini açığa çıkarmak, üretimde istek oranlarını, gecikmeleri, hata oranlarını ve kaynak kullanımını izlemenizi sağlar. [Prometheus](https://prometheus.io/), Go uygulamalarıyla kullanılan en yaygın izleme sistemidir.
 
-## gin-contrib/openmetrics kullanımı
-
-[gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) ara katmanı, kullanıma hazır bir Prometheus metrikleri uç noktası sağlar:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## Özel Prometheus metrikleri
 
-Daha fazla kontrol için [prometheus/client_golang](https://github.com/prometheus/client_golang) kütüphanesini doğrudan kullanın:
+Kendi metriklerinizi tanımlamak ve sunmak için [prometheus/client_golang](https://github.com/prometheus/client_golang) kütüphanesini kullanın:
 
 ```go
 package main

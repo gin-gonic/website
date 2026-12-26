@@ -27,12 +27,19 @@ func main() {
   router := gin.Default()
   router.GET("/someDataFromReader", func(c *gin.Context) {
     response, err := http.Get("https://raw.githubusercontent.com/gin-gonic/logo/master/color.png")
-    if err != nil || response.StatusCode != http.StatusOK {
+    if err != nil {
       c.Status(http.StatusServiceUnavailable)
       return
     }
 
     reader := response.Body
+    defer reader.Close()
+
+    if response.StatusCode != http.StatusOK {
+      c.Status(http.StatusServiceUnavailable)
+      return
+    }
+
     contentLength := response.ContentLength
     contentType := response.Header.Get("Content-Type")
 
@@ -46,4 +53,4 @@ func main() {
 }
 ```
 
-この例では、GinはGitHubから画像を取得し、ダウンロード可能な添付ファイルとしてクライアントに直接ストリーミングします。画像のバイトはアップストリームのHTTPレスポンスボディからクライアントレスポンスへバッファに蓄積されることなく流れます。`DataFromReader`がレスポンス書き込み中に読み取りを完了するため、`response.Body`はハンドラが戻った後にHTTPサーバーによって自動的にクローズされます。
+この例では、GinはGitHubから画像を取得し、ダウンロード可能な添付ファイルとしてクライアントに直接ストリーミングします。画像のバイトはアップストリームのHTTPレスポンスボディからクライアントレスポンスへバッファに蓄積されることなく流れます。`DataFromReader`はリーダーを閉じないため、ハンドラが自分で`response.Body`を閉じる必要があります。`defer reader.Close()`により、アップストリームのステータスが`200`でない場合も含め、リクエスト成功後のすべての経路で閉じられます。

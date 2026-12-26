@@ -6,7 +6,7 @@ sidebar:
 
 JSONP (JSON با Padding) تکنیکی برای ارسال درخواست‌های بین‌دامنه‌ای از مرورگرهایی است که قبل از پشتیبانی CORS بودند. این کار با بسته‌بندی پاسخ JSON در یک فراخوانی تابع JavaScript انجام می‌شود. مرورگر پاسخ را از طریق تگ `<script>` بارگذاری می‌کند که مشمول سیاست same-origin نیست و تابع بسته‌بندی با داده به عنوان آرگومان اجرا می‌شود.
 
-وقتی `c.JSONP()` را فراخوانی می‌کنید، Gin پارامتر پرس‌وجوی `callback` را بررسی می‌کند. در صورت وجود، بدنه پاسخ به صورت `callbackName({"foo":"bar"})` با `Content-Type` برابر `application/javascript` بسته‌بندی می‌شود. اگر callback ارائه نشود، پاسخ مانند فراخوانی استاندارد `c.JSON()` رفتار می‌کند.
+وقتی `c.JSONP()` را فراخوانی می‌کنید، Gin پارامتر پرس‌وجوی `callback` را بررسی می‌کند. در صورت وجود، بدنه پاسخ به صورت `callbackName({"foo":"bar"});` با `Content-Type` برابر `application/javascript` بسته‌بندی می‌شود. اگر callback ارائه نشود، پاسخ مانند فراخوانی استاندارد `c.JSON()` رفتار می‌کند.
 
 :::note
 JSONP یک تکنیک قدیمی است. برای برنامه‌های مدرن، به جای آن از [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) استفاده کنید. CORS امن‌تر است، از تمام متدهای HTTP (نه فقط GET) پشتیبانی می‌کند و نیاز به بسته‌بندی پاسخ‌ها در callbackها ندارد. از JSONP فقط زمانی استفاده کنید که نیاز به پشتیبانی از مرورگرهای بسیار قدیمی دارید یا با سیستم‌های شخص ثالثی که آن را نیاز دارند یکپارچه می‌شوید.
@@ -31,7 +31,7 @@ func main() {
 
     // The callback name is read from the query string, e.g.:
     // GET /JSONP?callback=x
-    // Will output  :   x({\"foo\":\"bar\"})
+    // Will output  :   x({"foo":"bar"});
     c.JSONP(http.StatusOK, data)
   })
 

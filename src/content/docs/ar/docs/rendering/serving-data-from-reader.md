@@ -27,12 +27,19 @@ func main() {
   router := gin.Default()
   router.GET("/someDataFromReader", func(c *gin.Context) {
     response, err := http.Get("https://raw.githubusercontent.com/gin-gonic/logo/master/color.png")
-    if err != nil || response.StatusCode != http.StatusOK {
+    if err != nil {
       c.Status(http.StatusServiceUnavailable)
       return
     }
 
     reader := response.Body
+    defer reader.Close()
+
+    if response.StatusCode != http.StatusOK {
+      c.Status(http.StatusServiceUnavailable)
+      return
+    }
+
     contentLength := response.ContentLength
     contentType := response.Header.Get("Content-Type")
 
@@ -46,4 +53,4 @@ func main() {
 }
 ```
 
-في هذا المثال، يجلب Gin صورة من GitHub ويبثها مباشرة إلى العميل كمرفق قابل للتنزيل. تتدفق بايتات الصورة من جسم استجابة HTTP العلوي مروراً إلى استجابة العميل دون تراكمها في مخزن مؤقت. لاحظ أن `response.Body` يُغلق تلقائياً بواسطة خادم HTTP بعد إرجاع المعالج، حيث يقرأه `DataFromReader` بالكامل أثناء كتابة الاستجابة.
+في هذا المثال، يجلب Gin صورة من GitHub ويبثها مباشرة إلى العميل كمرفق قابل للتنزيل. تتدفق بايتات الصورة من جسم استجابة HTTP العلوي مروراً إلى استجابة العميل دون تراكمها في مخزن مؤقت. لا تغلق `DataFromReader` القارئ، لذلك يجب أن يغلق المعالج `response.Body` بنفسه. تقوم `defer reader.Close()` بذلك في كل مسارات التنفيذ بعد نجاح الطلب، حتى عندما لا تكون حالة الخادم المصدر `200`.

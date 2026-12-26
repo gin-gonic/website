@@ -66,12 +66,14 @@ curl -X POST http://localhost:8085/testing \
 # POST with JSON body
 curl -X POST http://localhost:8085/testing \
   -H "Content-Type: application/json" \
-  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15"}'
+  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15T00:00:00Z"}'
 # Output: {"address":"xyz","birthday":"1992-03-15T00:00:00Z","name":"appleboy"}
 ```
 
 :::note
 علامة `time_format` تستخدم [تخطيط الوقت المرجعي](https://pkg.go.dev/time#pkg-constants) في Go. التنسيق `2006-01-02` يعني "سنة-شهر-يوم". علامة `time_utc:"1"` تضمن أن الوقت المحلل بتوقيت UTC.
+
+ينطبق `time_format` و`time_utc` فقط على ربط سلسلة الاستعلام والنماذج. في جسم JSON، يجب أن يستخدم حقل `time.Time` تنسيق RFC 3339، مثل `1992-03-15T00:00:00Z`. يؤدي إرسال `"1992-03-15"` إلى إرجاع خطأ `400`.
 :::
 
 ## انظر أيضاً

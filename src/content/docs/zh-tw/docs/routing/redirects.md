@@ -11,7 +11,7 @@ Gin 支援 HTTP 重新導向（將客戶端傳送到不同的 URL）和路由器
 使用 `c.Redirect` 搭配適當的 HTTP 狀態碼來重新導向客戶端：
 
 - **301（`http.StatusMovedPermanently`）** —— 資源已永久移動。瀏覽器和搜尋引擎會更新其快取。
-- **302（`http.StatusFound`）** —— 暫時重新導向。瀏覽器會跟隨但不會快取新的 URL。
+- **302（`http.StatusFound`）** —— 暫時重新導向。瀏覽器會跟隨但不會快取新的 URL。在 POST 之後，瀏覽器通常會改用 GET，因此適合用來將使用者導向結果頁。
 - **307（`http.StatusTemporaryRedirect`）** —— 類似 302，但瀏覽器必須保留原始的 HTTP 方法（適用於 POST 重新導向）。
 - **308（`http.StatusPermanentRedirect`）** —— 類似 301，但瀏覽器必須保留原始的 HTTP 方法。
 
@@ -32,7 +32,7 @@ func main() {
     c.Redirect(http.StatusMovedPermanently, "https://www.google.com/")
   })
 
-  // Redirect from POST -- use 302 or 307 to preserve behavior
+  // Redirect from POST to a result page -- browsers follow a 302 with GET
   router.POST("/submit", func(c *gin.Context) {
     c.Redirect(http.StatusFound, "/result")
   })
@@ -74,7 +74,7 @@ curl http://localhost:8080/test
 ```
 
 :::caution
-從 POST 處理器重新導向時，請使用 `302` 或 `307` 而非 `301`。`301` 重新導向可能會導致某些瀏覽器將方法從 POST 改為 GET，這可能產生非預期的行為。
+從 POST 處理器重新導向時，如果客戶端必須以相同的方法和主體重送請求，請使用 `307` 或 `308`。瀏覽器在收到 `301` 或 `302` 後，通常會將 POST 改為 GET 並捨棄主體。只有在這正是你要的行為時才使用 `302`，例如在提交表單後顯示結果頁。
 :::
 
 :::tip

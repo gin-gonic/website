@@ -31,11 +31,13 @@ go build -tags=jsoniter .
 [sonic](https://github.com/bytedance/sonic) is a blazing-fast JSON encoder developed by ByteDance. It uses JIT compilation and SIMD instructions to achieve maximum throughput, making it the fastest option among the three.
 
 ```sh
-go build -tags="sonic avx" .
+go build -tags=sonic .
 ```
 
 :::note
-Sonic requires a CPU with AVX instruction support. This is available on most modern x86_64 processors (Intel Sandy Bridge and later, AMD Bulldozer and later), but it will not work on ARM architectures or older x86 hardware. If your deployment target does not support AVX, use go-json or jsoniter instead.
+Akselerasi Sonic mendukung Linux, macOS, dan Windows pada amd64 dan arm64. Pada arsitektur CPU lain, sonic beralih ke mode kompatibilitas berbasis `encoding/json`. Pada sistem operasi lain, Gin mengabaikan tag ini dan menggunakan `encoding/json`. Versi sebelumnya dari halaman ini menggunakan `-tags="sonic avx"`; tag `avx` tidak lagi diperlukan.
+
+Gin v1.13.0 bergantung pada sonic v1.15.0, yang juga menggunakan mode kompatibilitas pada Go 1.27 dan yang lebih baru. Program Anda tetap dapat dibangun dan dijalankan, tetapi tanpa akselerasi JIT.
 :::
 
 ## Memilih pengganti
@@ -45,9 +47,9 @@ Sonic requires a CPU with AVX instruction support. This is available on most mod
 | `encoding/json` (default) | All | Maximum compatibility, no extra dependency |
 | go-json | All | Good speedup, pure Go, broad compatibility |
 | jsoniter | All | Good speedup, flexible configuration |
-| sonic | x86_64 with AVX only | Highest throughput via JIT and SIMD |
+| sonic | amd64 dan arm64 pada Linux, macOS, dan Windows (hingga Go 1.26 dengan sonic v1.15.0) | Throughput tertinggi melalui JIT dan SIMD |
 
-Untuk sebagian besar aplikasi, **go-json** adalah pilihan yang aman dan efektif -- bekerja di mana saja dan memberikan peningkatan performa yang berarti. Pilih **sonic** ketika Anda membutuhkan throughput JSON maksimum dan server Anda berjalan pada hardware x86_64. Pilih **jsoniter** jika Anda membutuhkan fitur konfigurasi spesifiknya atau sudah menggunakannya di tempat lain dalam kode Anda.
+Untuk sebagian besar aplikasi, **go-json** adalah pilihan yang aman dan efektif -- bekerja di mana saja dan memberikan peningkatan performa yang berarti. Pilih **sonic** ketika Anda membutuhkan throughput JSON maksimum serta platform dan versi Go Anda mendukung akselerasinya. Pilih **jsoniter** jika Anda membutuhkan fitur konfigurasi spesifiknya atau sudah menggunakannya di tempat lain dalam kode Anda.
 
 ## Memverifikasi pengganti
 

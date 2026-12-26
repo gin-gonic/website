@@ -27,12 +27,19 @@ func main() {
   router := gin.Default()
   router.GET("/someDataFromReader", func(c *gin.Context) {
     response, err := http.Get("https://raw.githubusercontent.com/gin-gonic/logo/master/color.png")
-    if err != nil || response.StatusCode != http.StatusOK {
+    if err != nil {
       c.Status(http.StatusServiceUnavailable)
       return
     }
 
     reader := response.Body
+    defer reader.Close()
+
+    if response.StatusCode != http.StatusOK {
+      c.Status(http.StatusServiceUnavailable)
+      return
+    }
+
     contentLength := response.ContentLength
     contentType := response.Header.Get("Content-Type")
 
@@ -46,4 +53,4 @@ func main() {
 }
 ```
 
-Bu örnekte, Gin GitHub'dan bir görsel alır ve doğrudan istemciye indirilebilir bir ek olarak akışa alır. Görsel baytları, üst akış HTTP yanıt gövdesinden istemci yanıtına bir tamponda biriktirilmeden akar. `response.Body`'nin, `DataFromReader` yanıt yazma sırasında tamamen okuduğu için, işleyici döndükten sonra HTTP sunucusu tarafından otomatik olarak kapatıldığını unutmayın.
+Bu örnekte, Gin GitHub'dan bir görsel alır ve doğrudan istemciye indirilebilir bir ek olarak akışa alır. Görsel baytları, üst akış HTTP yanıt gövdesinden istemci yanıtına bir tamponda biriktirilmeden akar. `DataFromReader` reader'ı kapatmaz; bu nedenle handler `response.Body`'yi kendisi kapatmalıdır. `defer reader.Close()`, üst sunucunun durum kodu `200` olmadığında bile, istek başarılı olduktan sonraki her yolda bunu yapar.

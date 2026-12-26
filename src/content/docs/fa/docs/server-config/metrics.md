@@ -6,39 +6,9 @@ sidebar:
 
 نمایش متریک‌های برنامه به شما امکان نظارت بر نرخ درخواست‌ها، تأخیرها، نرخ خطا و مصرف منابع در تولید را می‌دهد. [Prometheus](https://prometheus.io/) رایج‌ترین سیستم نظارت استفاده شده با برنامه‌های Go است.
 
-## استفاده از gin-contrib/openmetrics
-
-میان‌افزار [gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) یک نقطه پایانی متریک‌های Prometheus آماده استفاده ارائه می‌دهد:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## متریک‌های سفارشی Prometheus
 
-برای کنترل بیشتر، مستقیماً از کتابخانه [prometheus/client_golang](https://github.com/prometheus/client_golang) استفاده کنید:
+از کتابخانه [prometheus/client_golang](https://github.com/prometheus/client_golang) برای تعریف و ارائه متریک‌های خود استفاده کنید:
 
 ```go
 package main

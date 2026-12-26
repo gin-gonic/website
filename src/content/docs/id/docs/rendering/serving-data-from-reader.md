@@ -27,12 +27,19 @@ func main() {
   router := gin.Default()
   router.GET("/someDataFromReader", func(c *gin.Context) {
     response, err := http.Get("https://raw.githubusercontent.com/gin-gonic/logo/master/color.png")
-    if err != nil || response.StatusCode != http.StatusOK {
+    if err != nil {
       c.Status(http.StatusServiceUnavailable)
       return
     }
 
     reader := response.Body
+    defer reader.Close()
+
+    if response.StatusCode != http.StatusOK {
+      c.Status(http.StatusServiceUnavailable)
+      return
+    }
+
     contentLength := response.ContentLength
     contentType := response.Header.Get("Content-Type")
 
@@ -46,4 +53,4 @@ func main() {
 }
 ```
 
-Dalam contoh ini, Gin mengambil gambar dari GitHub dan melakukan streaming langsung ke klien sebagai lampiran yang dapat diunduh. Byte gambar mengalir dari body respons HTTP upstream melalui ke respons klien tanpa dikumpulkan dalam buffer. Perhatikan bahwa `response.Body` secara otomatis ditutup oleh server HTTP setelah handler selesai, karena `DataFromReader` membacanya sampai habis selama penulisan respons.
+Dalam contoh ini, Gin mengambil gambar dari GitHub dan melakukan streaming langsung ke klien sebagai lampiran yang dapat diunduh. Byte gambar mengalir dari body respons HTTP upstream melalui ke respons klien tanpa dikumpulkan dalam buffer. `DataFromReader` tidak menutup reader, sehingga handler harus menutup `response.Body` sendiri. `defer reader.Close()` melakukannya di setiap jalur setelah permintaan berhasil, termasuk ketika status upstream bukan `200`.

@@ -6,39 +6,9 @@ sidebar:
 
 Mengekspos metrik aplikasi memungkinkan Anda memantau tingkat permintaan, latensi, tingkat error, dan penggunaan sumber daya di produksi. [Prometheus](https://prometheus.io/) adalah sistem pemantauan paling umum yang digunakan dengan aplikasi Go.
 
-## Using gin-contrib/openmetrics
-
-The [gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) middleware provides a ready-to-use Prometheus metrics endpoint:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## Custom Prometheus metrics
 
-For more control, use the [prometheus/client_golang](https://github.com/prometheus/client_golang) library directly:
+Gunakan pustaka [prometheus/client_golang](https://github.com/prometheus/client_golang) untuk mendefinisikan dan mengekspos metrik Anda sendiri:
 
 ```go
 package main

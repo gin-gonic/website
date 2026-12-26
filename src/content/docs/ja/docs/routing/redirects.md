@@ -11,7 +11,7 @@ GinはHTTPリダイレクト（クライアントを異なるURLに送信する�
 `c.Redirect` を適切なHTTPステータスコードと共に使用して、クライアントをリダイレクトします：
 
 - **301 (`http.StatusMovedPermanently`)** -- リソースが恒久的に移動しました。ブラウザと検索エンジンはキャッシュを更新します。
-- **302 (`http.StatusFound`)** -- 一時的なリダイレクト。ブラウザは従いますが、新しいURLをキャッシュしません。
+- **302 (`http.StatusFound`)** -- 一時的なリダイレクト。ブラウザは従いますが、新しいURLをキャッシュしません。POSTの後、ブラウザは通常GETに切り替えるため、ユーザーを結果ページに移動させる場合に使用します。
 - **307 (`http.StatusTemporaryRedirect`)** -- 302と同様ですが、ブラウザは元のHTTPメソッドを保持する必要があります（POSTリダイレクトに便利です）。
 - **308 (`http.StatusPermanentRedirect`)** -- 301と同様ですが、ブラウザは元のHTTPメソッドを保持する必要があります。
 
@@ -32,7 +32,7 @@ func main() {
     c.Redirect(http.StatusMovedPermanently, "https://www.google.com/")
   })
 
-  // Redirect from POST -- use 302 or 307 to preserve behavior
+  // POSTから結果ページへリダイレクト -- ブラウザは302の後、GETでアクセスする
   router.POST("/submit", func(c *gin.Context) {
     c.Redirect(http.StatusFound, "/result")
   })
@@ -74,7 +74,7 @@ curl http://localhost:8080/test
 ```
 
 :::caution
-POSTハンドラからリダイレクトする場合は、`301` の代わりに `302` または `307` を使用してください。`301` リダイレクトは一部のブラウザでメソッドがPOSTからGETに変更される可能性があり、予期しない動作につながることがあります。
+POSTハンドラからリダイレクトする際、クライアントが同じメソッドとボディでリクエストを再送する必要がある場合は、`307`または`308`を使用してください。ブラウザは通常、`301`や`302`を受け取るとPOSTをGETに変更し、ボディを破棄します。`302`は、フォーム送信後に結果ページを表示する場合など、その動作が望ましいときだけ使用してください。
 :::
 
 :::tip

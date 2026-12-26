@@ -66,12 +66,14 @@ curl -X POST http://localhost:8085/testing \
 # POST with JSON body
 curl -X POST http://localhost:8085/testing \
   -H "Content-Type: application/json" \
-  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15"}'
+  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15T00:00:00Z"}'
 # Output: {"address":"xyz","birthday":"1992-03-15T00:00:00Z","name":"appleboy"}
 ```
 
 :::note
 `time_format` 태그는 Go의 [기준 시간 레이아웃](https://pkg.go.dev/time#pkg-constants)을 사용합니다. `2006-01-02` 형식은 "년-월-일"을 의미합니다. `time_utc:"1"` 태그는 파싱된 시간이 UTC로 설정되도록 합니다.
+
+`time_format`과 `time_utc`는 쿼리 문자열과 폼 바인딩에만 적용됩니다. JSON 바디에서 `time.Time` 필드는 `1992-03-15T00:00:00Z`와 같은 RFC 3339 형식을 사용해야 합니다. `"1992-03-15"`를 보내면 `400` 오류가 반환됩니다.
 :::
 
 ## 참고

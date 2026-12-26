@@ -11,7 +11,7 @@ sidebar:
 استخدم `c.Redirect` مع رمز حالة HTTP مناسب لإعادة توجيه العميل:
 
 - **301 (`http.StatusMovedPermanently`)** — المورد انتقل بشكل دائم. تحدّث المتصفحات ومحركات البحث ذاكرتها المؤقتة.
-- **302 (`http.StatusFound`)** — إعادة توجيه مؤقتة. يتبع المتصفح لكن لا يخزّن العنوان الجديد مؤقتاً.
+- **302 (`http.StatusFound`)** — إعادة توجيه مؤقتة. يتبع المتصفح لكن لا يخزّن العنوان الجديد مؤقتاً. بعد طلب POST، تتحول المتصفحات عادةً إلى GET، لذا استخدمها لإرسال المستخدم إلى صفحة نتيجة.
 - **307 (`http.StatusTemporaryRedirect`)** — مثل 302، لكن يجب على المتصفح الحفاظ على طريقة HTTP الأصلية (مفيد لإعادة توجيه POST).
 - **308 (`http.StatusPermanentRedirect`)** — مثل 301، لكن يجب على المتصفح الحفاظ على طريقة HTTP الأصلية.
 
@@ -32,7 +32,7 @@ func main() {
     c.Redirect(http.StatusMovedPermanently, "https://www.google.com/")
   })
 
-  // Redirect from POST -- use 302 or 307 to preserve behavior
+  // Redirect from POST to a result page -- browsers follow a 302 with GET
   router.POST("/submit", func(c *gin.Context) {
     c.Redirect(http.StatusFound, "/result")
   })
@@ -74,7 +74,7 @@ curl http://localhost:8080/test
 ```
 
 :::caution
-عند إعادة التوجيه من معالج POST، استخدم `302` أو `307` بدلاً من `301`. إعادة التوجيه `301` قد تتسبب في تغيير بعض المتصفحات للطريقة من POST إلى GET، مما قد يؤدي إلى سلوك غير متوقع.
+عند إعادة التوجيه من معالج POST، استخدم `307` أو `308` إذا كان على العميل تكرار الطلب بالطريقة والجسم نفسيهما. تغيّر المتصفحات عادةً POST إلى GET بعد `301` أو `302` وتتجاهل الجسم. استخدم `302` فقط عندما يكون هذا ما تريده، مثلاً لعرض صفحة نتيجة بعد إرسال نموذج.
 :::
 
 :::tip

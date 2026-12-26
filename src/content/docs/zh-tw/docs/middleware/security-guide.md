@@ -54,44 +54,50 @@ func main() {
 
 跨站請求偽造會欺騙已認證使用者的瀏覽器向你的應用程式傳送不需要的請求。任何依賴 Cookie 進行身份驗證的狀態變更端點（POST、PUT、DELETE）都需要 CSRF 保護。
 
-使用 [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) 中介軟體來新增基於令牌的保護。
+從 Go 1.25 起，標準函式庫包含 [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection)。在中介軟體中呼叫它的 `Check` 方法，即可拒絕來自瀏覽器的跨來源請求：
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // Optional: allow another origin that you control
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+它檢查的是請求來源，而不是 token，因此表單不需要隱藏的 CSRF 欄位。它使用 `Sec-Fetch-Site` 標頭；如果沒有該標頭，則比較 `Origin` 與 `Host`。兩種標頭都沒有的請求會被放行，因為這類請求會被視為同源請求，或來自 curl 等非瀏覽器客戶端。
+
+:::caution
+`GET`、`HEAD` 和 `OPTIONS` 請求一律放行，因此這些方法的處理器絕不能變更狀態。`QUERY` 不在此清單中：雖然它是安全的方法，但除非你信任其來源，否則跨來源的 `QUERY` 請求會被拒絕。
+:::
 
 :::note
 CSRF 保護對於使用基於 Cookie 的身份驗證的應用程式至關重要。僅依賴 `Authorization` 標頭（例如 Bearer 令牌）的 API 不容易受到 CSRF 攻擊，因為瀏覽器不會自動附加這些標頭。
