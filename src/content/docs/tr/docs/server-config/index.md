@@ -1,7 +1,7 @@
 ---
 title: "Sunucu Yapılandırması"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin, esnek sunucu yapılandırma seçenekleri sunar. `gin.Engine` `http.Handler` arayüzünü uyguladığından, zaman aşımlarını, TLS'i ve diğer ayarları doğrudan kontrol etmek için Go'nun standart `net/http.Server`'ı ile kullanabilirsiniz.

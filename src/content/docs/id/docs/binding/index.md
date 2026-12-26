@@ -1,7 +1,7 @@
 ---
 title: "Binding"
 sidebar:
-  order: 4
+  order: 0
 ---
 
 Gin menyediakan sistem binding yang powerful yang mem-parse data permintaan ke dalam struct Go dan memvalidasinya secara otomatis. Alih-alih memanggil `c.PostForm()` secara manual atau membaca `c.Request.Body`, Anda mendefinisikan struct dengan tag dan membiarkan Gin mengerjakannya.

@@ -1,7 +1,7 @@
 ---
 title: "Etiquetas de compilación"
 sidebar:
-  order: 11
+  order: 0
 ---
 
 Las [etiquetas de compilación](https://pkg.go.dev/go/build#hdr-Build_Constraints) de Go (también llamadas restricciones de compilación) son directivas que le indican al compilador de Go incluir o excluir archivos durante la compilación. Gin usa etiquetas de compilación para permitirte intercambiar implementaciones internas o deshabilitar características opcionales en tiempo de compilación, sin cambiar ningún código de aplicación.

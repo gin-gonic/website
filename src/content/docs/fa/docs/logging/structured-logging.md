@@ -199,6 +199,6 @@ func main() {
 
 ## همچنین ببینید
 
-- [نحوه نوشتن فایل لاگ](/en/docs/logging/write-log/)
-- [جلوگیری از لاگ‌گذاری رشته‌های پرس‌وجو](/en/docs/logging/avoid-logging-query-strings/)
-- [فرمت لاگ سفارشی](/en/docs/logging/custom-log-format/)
+- [نحوه نوشتن فایل لاگ](/fa/docs/logging/write-log/)
+- [جلوگیری از لاگ‌گذاری رشته‌های پرس‌وجو](/fa/docs/logging/avoid-logging-query-strings/)
+- [فرمت لاگ سفارشی](/fa/docs/logging/custom-log-format/)

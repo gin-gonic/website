@@ -1,7 +1,7 @@
 ---
 title: "数据绑定"
 sidebar:
-  order: 4
+  order: 0
 ---
 
 Gin 提供了强大的绑定系统，可以将请求数据解析到 Go 结构体中并自动验证。你无需手动调用 `c.PostForm()` 或读取 `c.Request.Body`，只需定义一个带标签的结构体，让 Gin 来完成工作。

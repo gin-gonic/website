@@ -111,4 +111,4 @@ func main() {
 
 ## See also
 
-- [Security headers](/en/docs/middleware/security-headers/)
+- [Security headers](/ar/docs/middleware/security-headers/)

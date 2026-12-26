@@ -1,7 +1,7 @@
 ---
 title: "Server Configuration"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin offers flexible server configuration options. Because `gin.Engine` implements the `http.Handler` interface, you can use it with Go's standard `net/http.Server` to control timeouts, TLS, and other settings directly.

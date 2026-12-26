@@ -1,7 +1,7 @@
 ---
 title: "Build Tags"
 sidebar:
-  order: 11
+  order: 0
 ---
 
 Go [build tags](https://pkg.go.dev/go/build#hdr-Build_Constraints) (also called build constraints) are directives that tell the Go compiler to include or exclude files during compilation. Gin uses build tags to let you swap out internal implementations or disable optional features at compile time, without changing any application code.

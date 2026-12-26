@@ -1,7 +1,7 @@
 ---
 title: "資料綁定"
 sidebar:
-  order: 4
+  order: 0
 ---
 
 Gin 提供了強大的綁定系統，可以將請求資料解析到 Go 結構體中並自動進行驗證。你不需要手動呼叫 `c.PostForm()` 或讀取 `c.Request.Body`，只需定義帶有標籤的結構體，讓 Gin 來完成工作。

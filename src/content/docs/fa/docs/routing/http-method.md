@@ -103,7 +103,7 @@ curl -X OPTIONS http://localhost:8080/someOptions
 
 ## همچنین ببینید
 
-- [پارامترها در مسیر](/en/docs/routing/param-in-path/)
-- [گروه‌بندی مسیرها](/en/docs/routing/grouping-routes/)
-- [پارامترهای رشته پرس‌وجو](/en/docs/routing/querystring-param/)
+- [پارامترها در مسیر](/fa/docs/routing/param-in-path/)
+- [گروه‌بندی مسیرها](/fa/docs/routing/grouping-routes/)
+- [پارامترهای رشته پرس‌وجو](/fa/docs/routing/querystring-param/)
 - [استفاده از متد QUERY](/fa/docs/routing/query-method/)

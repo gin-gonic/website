@@ -122,5 +122,5 @@ $ curl -v -X POST \
 
 ## همچنین ببینید
 
-- [اعتبارسنج‌های سفارشی](/en/docs/binding/custom-validators/)
-- [اتصال رشته پرس‌وجو یا داده ارسالی](/en/docs/binding/bind-query-or-post/)
+- [اعتبارسنج‌های سفارشی](/fa/docs/binding/custom-validators/)
+- [اتصال رشته پرس‌وجو یا داده ارسالی](/fa/docs/binding/bind-query-or-post/)

@@ -1,7 +1,7 @@
 ---
 title: "서버 설정"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin은 유연한 서버 설정 옵션을 제공합니다. `gin.Engine`이 `http.Handler` 인터페이스를 구현하므로, Go의 표준 `net/http.Server`와 함께 사용하여 타임아웃, TLS 및 기타 설정을 직접 제어할 수 있습니다.

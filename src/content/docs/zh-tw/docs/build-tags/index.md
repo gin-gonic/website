@@ -1,7 +1,7 @@
 ---
 title: "建構標籤"
 sidebar:
-  order: 11
+  order: 0
 ---
 
 Go 的[建構標籤](https://pkg.go.dev/go/build#hdr-Build_Constraints)（也稱為建構約束）是告訴 Go 編譯器在編譯期間包含或排除檔案的指令。Gin 使用建構標籤讓你可以在編譯時替換內部實作或停用可選功能，而不需要更改任何應用程式程式碼。

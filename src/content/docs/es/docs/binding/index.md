@@ -1,7 +1,7 @@
 ---
 title: "Enlace de datos"
 sidebar:
-  order: 4
+  order: 0
 ---
 
 Gin proporciona un potente sistema de enlace de datos que analiza los datos de la solicitud en structs de Go y los valida automáticamente. En lugar de llamar manualmente a `c.PostForm()` o leer `c.Request.Body`, defines un struct con etiquetas y dejas que Gin haga el trabajo.

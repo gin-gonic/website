@@ -70,7 +70,7 @@ func main() {
 }
 ```
 
-For a complete security overview, see [Security best practices](/en/docs/middleware/security-guide/).
+For a complete security overview, see [Security best practices](/ja/docs/middleware/security-guide/).
 
 ### 静的ファイルを配信するには？
 
@@ -93,7 +93,7 @@ func main() {
 }
 ```
 
-See [Serving data from file](/en/docs/rendering/serving-data-from-file/) for more details.
+See [Serving data from file](/ja/docs/rendering/serving-data-from-file/) for more details.
 
 ### ファイルアップロードを処理するには？
 
@@ -119,7 +119,7 @@ r.POST("/upload-multiple", func(c *gin.Context) {
 })
 ```
 
-See the [Upload file](/en/docs/routing/upload-file/) documentation for more details.
+See the [Upload file](/ja/docs/routing/upload-file/) documentation for more details.
 
 ### JWTで認証を実装するには？
 
@@ -175,11 +175,11 @@ func AuthMiddleware() gin.HandlerFunc {
 }
 ```
 
-For session-based authentication, see [Session management](/en/docs/middleware/session-management/).
+For session-based authentication, see [Session management](/ja/docs/middleware/session-management/).
 
 ### リクエストロギングを設定するには？
 
-Gin includes a default logger middleware via `gin.Default()`. For structured JSON logging in production, see [Structured logging](/en/docs/logging/structured-logging/).
+Gin includes a default logger middleware via `gin.Default()`. For structured JSON logging in production, see [Structured logging](/ja/docs/logging/structured-logging/).
 
 For basic log customization:
 
@@ -191,11 +191,11 @@ r.Use(gin.LoggerWithConfig(gin.LoggerConfig{
 r.Use(gin.Recovery())
 ```
 
-See the [Logging](/en/docs/logging/) section for all options including custom formats, file output, and skipping query strings.
+See the [Logging](/ja/docs/logging/) section for all options including custom formats, file output, and skipping query strings.
 
 ### グレースフルシャットダウンを処理するには？
 
-See [Graceful restart or stop](/en/docs/server-config/graceful-restart-or-stop/) for a complete guide with code examples.
+See [Graceful restart or stop](/ja/docs/server-config/graceful-restart-or-stop/) for a complete guide with code examples.
 
 ### "405 Method Not Allowed"の代わりに"404 Not Found"が返されるのはなぜ？
 
@@ -240,7 +240,7 @@ r.POST("/user", func(c *gin.Context) {
 })
 ```
 
-See the [Binding](/en/docs/binding/) section for all binding options.
+See the [Binding](/ja/docs/binding/) section for all binding options.
 
 ### リクエストデータをバリデーションするには？
 
@@ -263,7 +263,7 @@ r.POST("/user", func(c *gin.Context) {
 })
 ```
 
-See [Binding and validation](/en/docs/binding/binding-and-validation/) for custom validators and advanced usage.
+See [Binding and validation](/ja/docs/binding/binding-and-validation/) for custom validators and advanced usage.
 
 ### Ginを本番モードで実行するには？
 
@@ -285,7 +285,7 @@ Release mode disables debug logging and improves performance.
 
 ### Ginでデータベース接続を処理するには？
 
-See [Database integration](/en/docs/server-config/database/) for a complete guide covering `database/sql`, GORM, connection pooling, and dependency injection patterns.
+See [Database integration](/ja/docs/server-config/database/) for a complete guide covering `database/sql`, GORM, connection pooling, and dependency injection patterns.
 
 ### Ginハンドラをテストするには？
 
@@ -307,7 +307,7 @@ func TestPingRoute(t *testing.T) {
 }
 ```
 
-See the [Testing](/en/docs/testing/) documentation for more examples.
+See the [Testing](/ja/docs/testing/) documentation for more examples.
 
 ## パフォーマンスに関する質問
 
@@ -316,11 +316,11 @@ See the [Testing](/en/docs/testing/) documentation for more examples.
 1. **Use Release Mode**: Set `GIN_MODE=release`
 2. **Disable unnecessary middleware**: Only use what you need
 3. **Use `gin.New()` instead of `gin.Default()`** for manual middleware control
-4. **Connection pooling**: Configure database connection pools (see [Database integration](/en/docs/server-config/database/))
+4. **Connection pooling**: Configure database connection pools (see [Database integration](/ja/docs/server-config/database/))
 5. **Caching**: Implement caching for frequently accessed data
 6. **Load balancing**: Use reverse proxy (nginx, HAProxy)
 7. **Profiling**: Use Go's pprof to identify bottlenecks
-8. **Monitoring**: Set up [metrics and monitoring](/en/docs/server-config/metrics/) to track performance
+8. **Monitoring**: Set up [metrics and monitoring](/ja/docs/server-config/metrics/) to track performance
 
 ### Ginは本番環境で使えますか？
 
@@ -342,7 +342,7 @@ r.GET("/user/:id", func(c *gin.Context) {
 // Not: /user/{id} or /user/<id>
 ```
 
-See [Parameters in path](/en/docs/routing/param-in-path/) for details.
+See [Parameters in path](/ja/docs/routing/param-in-path/) for details.
 
 ### ミドルウェアが実行されないのはなぜ？
 
@@ -362,7 +362,7 @@ auth.Use(AuthMiddleware()) // Middleware for this group
 }
 ```
 
-See [Using middleware](/en/docs/middleware/using-middleware/) for details.
+See [Using middleware](/ja/docs/middleware/using-middleware/) for details.
 
 ### リクエストバインディングが失敗するのはなぜ？
 
@@ -381,4 +381,4 @@ type User struct {
 }
 ```
 
-See [Binding and validation](/en/docs/binding/binding-and-validation/) for details.
+See [Binding and validation](/ja/docs/binding/binding-and-validation/) for details.

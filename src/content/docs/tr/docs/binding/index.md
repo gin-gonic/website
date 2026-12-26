@@ -1,7 +1,7 @@
 ---
 title: "Bağlama (Binding)"
 sidebar:
-  order: 4
+  order: 0
 ---
 
 Gin, istek verilerini Go struct'larına ayrıştıran ve otomatik olarak doğrulayan güçlü bir bağlama sistemi sağlar. Manuel olarak `c.PostForm()` çağırmak veya `c.Request.Body` okumak yerine, etiketlerle bir struct tanımlar ve Gin'in işi yapmasına izin verirsiniz.

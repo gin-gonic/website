@@ -1,7 +1,7 @@
 ---
 title: "Renderização"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 O Gin suporta renderização de respostas em múltiplos formatos incluindo JSON, XML, YAML, ProtoBuf, HTML e mais. Todo método de renderização segue o mesmo padrão: chame um método no `*gin.Context` com um código de status HTTP e os dados a serem serializados. O Gin cuida dos headers de content-type, serialização e escrita da resposta automaticamente.

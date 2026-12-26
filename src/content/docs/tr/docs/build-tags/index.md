@@ -1,7 +1,7 @@
 ---
 title: "Derleme Etiketleri"
 sidebar:
-  order: 11
+  order: 0
 ---
 
 Go [derleme etiketleri](https://pkg.go.dev/go/build#hdr-Build_Constraints) (derleme kısıtlamaları olarak da bilinir), Go derleyicisine derleme sırasında dosyaları dahil etmesini veya hariç tutmasını söyleyen yönergelerdir. Gin, derleme etiketlerini kullanarak herhangi bir uygulama kodunu değiştirmeden, derleme zamanında dahili uygulamaları değiştirmenize veya isteğe bağlı özellikleri devre dışı bırakmanıza olanak tanır.

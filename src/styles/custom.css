@@ -35,3 +35,8 @@ Add styles or override variables from the theme here.
 	--sl-color-accent: hsl(215, 90%, 60%);
 	--sl-color-accent-low: hsl(215, 88%, 90%);
 }
+
+/* Code is always left to right. Without this, wide code blocks on RTL pages start scrolled to the end. */
+.expressive-code pre {
+	direction: ltr;
+}

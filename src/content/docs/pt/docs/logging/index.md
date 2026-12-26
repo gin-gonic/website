@@ -1,7 +1,7 @@
 ---
 title: "Logging"
 sidebar:
-  order: 7
+  order: 0
 ---
 
 O Gin inclui um middleware de logger integrado que registra detalhes sobre cada requisição HTTP, incluindo o código de status, método HTTP, caminho e latência.

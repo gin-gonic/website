@@ -1,7 +1,7 @@
 ---
 title: "Konfigurasi Server"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin menawarkan opsi konfigurasi server yang fleksibel. Karena `gin.Engine` mengimplementasikan antarmuka `http.Handler`, Anda dapat menggunakannya dengan `net/http.Server` standar Go untuk mengontrol timeout, TLS, dan pengaturan lainnya secara langsung.

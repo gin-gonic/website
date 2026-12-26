@@ -1,7 +1,7 @@
 ---
 title: "Rendering"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin mendukung rendering respons dalam berbagai format termasuk JSON, XML, YAML, ProtoBuf, HTML, dan lainnya. Setiap metode rendering mengikuti pola yang sama: panggil metode pada `*gin.Context` dengan kode status HTTP dan data yang akan diserialisasi. Gin menangani header content-type, serialisasi, dan penulisan respons secara otomatis.

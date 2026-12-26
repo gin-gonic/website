@@ -1,7 +1,7 @@
 ---
 title: "렌더링"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin은 JSON, XML, YAML, ProtoBuf, HTML 등 여러 형식으로 응답을 렌더링하는 것을 지원합니다. 모든 렌더링 메서드는 동일한 패턴을 따릅니다: `*gin.Context`에서 HTTP 상태 코드와 직렬화할 데이터를 사용하여 메서드를 호출합니다. Gin은 content-type 헤더, 직렬화 및 응답 작성을 자동으로 처리합니다.
