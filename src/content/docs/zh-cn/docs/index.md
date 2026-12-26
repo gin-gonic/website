@@ -31,7 +31,7 @@ Gin 将 Express.js 风格路由的简洁性与 Go 的性能特性相结合，非
 
 ### 前置条件
 
-- **Go 版本**：Gin 需要 [Go](https://go.dev/) [1.25](https://go.dev/doc/devel/release#go1.25) 或更高版本
+- **Go 版本**：Gin 需要 [Go](https://go.dev/) [1.26](https://go.dev/doc/devel/release#go1.26.0) 或更高版本
 - **基础 Go 知识**：熟悉 Go 语法和包管理会有所帮助
 
 ### 安装

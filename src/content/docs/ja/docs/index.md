@@ -31,7 +31,7 @@ GinはExpress.jsスタイルのルーティングのシンプルさとGoのパ�
 
 ### 前提条件
 
-- **Goバージョン**: Ginには[Go](https://go.dev/)バージョン[1.25](https://go.dev/doc/devel/release#go1.25)以上が必要です
+- **Goバージョン**: Ginには[Go](https://go.dev/)バージョン[1.26](https://go.dev/doc/devel/release#go1.26.0)以上が必要です
 - **基本的なGoの知識**: Goの構文とパッケージ管理に精通していると役立ちます
 
 ### インストール

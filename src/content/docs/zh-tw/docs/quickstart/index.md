@@ -8,7 +8,7 @@ sidebar:
 
 ## 先決條件
 
-- **Go 版本**：Gin 需要 [Go](https://go.dev/) [1.25](https://go.dev/doc/devel/release#go1.25) 或以上版本
+- **Go 版本**：Gin 需要 [Go](https://go.dev/) [1.26](https://go.dev/doc/devel/release#go1.26.0) 或以上版本
 - 確認 Go 已加入你的 `PATH` 環境變數，且可在終端機中使用。如需 Go 安裝說明，[請參閱官方文件](https://go.dev/doc/install)。
 
 ---

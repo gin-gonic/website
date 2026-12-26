@@ -8,7 +8,7 @@ Bem-vindo ao início rápido do Gin! Este guia apresenta a instalação do Gin, 
 
 ## Pré-requisitos
 
-- **Versão do Go**: O Gin requer [Go](https://go.dev/) versão [1.25](https://go.dev/doc/devel/release#go1.25) ou superior
+- **Versão do Go**: O Gin requer [Go](https://go.dev/) versão [1.26](https://go.dev/doc/devel/release#go1.26.0) ou superior
 - Confirme que o Go está no seu `PATH` e utilizável a partir do seu terminal. Para ajuda com a instalação do Go, [consulte a documentação oficial](https://go.dev/doc/install).
 
 ---
