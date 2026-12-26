@@ -11,7 +11,7 @@ Gin, hem HTTP yönlendirmelerini (istemciyi farklı bir URL'ye gönderme) hem de
 İstemciyi yönlendirmek için uygun bir HTTP durum koduyla `c.Redirect` kullanın:
 
 - **301 (`http.StatusMovedPermanently`)** — kaynak kalıcı olarak taşındı. Tarayıcılar ve arama motorları önbelleklerini günceller.
-- **302 (`http.StatusFound`)** — geçici yönlendirme. Tarayıcı takip eder ancak yeni URL'yi önbelleğe almaz.
+- **302 (`http.StatusFound`)** — geçici yönlendirme. Tarayıcı takip eder ancak yeni URL'yi önbelleğe almaz. Bir POST'tan sonra tarayıcılar genellikle GET'e geçer; bu nedenle kullanıcıyı bir sonuç sayfasına göndermek için kullanın.
 - **307 (`http.StatusTemporaryRedirect`)** — 302 gibi, ancak tarayıcı orijinal HTTP metodunu korumalıdır (POST yönlendirmeleri için kullanışlıdır).
 - **308 (`http.StatusPermanentRedirect`)** — 301 gibi, ancak tarayıcı orijinal HTTP metodunu korumalıdır.
 
@@ -32,7 +32,7 @@ func main() {
     c.Redirect(http.StatusMovedPermanently, "https://www.google.com/")
   })
 
-  // Redirect from POST -- use 302 or 307 to preserve behavior
+  // Redirect from POST to a result page -- browsers follow a 302 with GET
   router.POST("/submit", func(c *gin.Context) {
     c.Redirect(http.StatusFound, "/result")
   })
@@ -74,7 +74,7 @@ curl http://localhost:8080/test
 ```
 
 :::caution
-Bir POST handler'ından yönlendirme yaparken `301` yerine `302` veya `307` kullanın. Bir `301` yönlendirmesi bazı tarayıcıların metodu POST'tan GET'e değiştirmesine neden olabilir, bu da beklenmeyen davranışlara yol açabilir.
+Bir POST handler'ından yönlendirme yaparken, istemcinin isteği aynı metot ve gövdeyle tekrarlaması gerekiyorsa `307` veya `308` kullanın. Tarayıcılar `301` veya `302` sonrasında genellikle POST'u GET'e çevirir ve gövdeyi atar. `302`'yi yalnızca istediğiniz buysa, örneğin form gönderiminden sonra bir sonuç sayfası göstermek için kullanın.
 :::
 
 :::tip

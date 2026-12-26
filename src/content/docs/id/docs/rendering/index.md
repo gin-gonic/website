@@ -59,3 +59,4 @@ func main() {
 - [**Rendering HTML**](./html-rendering/) -- Render template HTML dengan data dinamis
 - [**Template ganda**](./multiple-template/) -- Menggunakan beberapa set template dalam satu aplikasi
 - [**Bind binary tunggal dengan template**](./bind-single-binary-with-template/) -- Menyematkan template ke dalam binary yang dikompilasi
+- [**Rendering PDF**](./pdf/) -- Kirim data PDF dengan content type yang benar (v1.13+)

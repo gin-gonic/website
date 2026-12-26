@@ -6,7 +6,7 @@ sidebar:
 
 JSONP（JSON with Padding）是一種在不支援 CORS 的舊版瀏覽器中進行跨域請求的技術。它透過將 JSON 回應包裝在 JavaScript 函式呼叫中來運作。瀏覽器透過 `<script>` 標籤載入回應，該標籤不受同源政策限制，包裝函式會以資料作為參數執行。
 
-當你呼叫 `c.JSONP()` 時，Gin 會檢查 `callback` 查詢參數。如果存在，回應主體會被包裝為 `callbackName({"foo":"bar"})`，`Content-Type` 為 `application/javascript`。如果未提供 callback，回應的行為與標準 `c.JSON()` 呼叫相同。
+當你呼叫 `c.JSONP()` 時，Gin 會檢查 `callback` 查詢參數。如果存在，回應主體會被包裝為 `callbackName({"foo":"bar"});`，`Content-Type` 為 `application/javascript`。如果未提供 callback，回應的行為與標準 `c.JSON()` 呼叫相同。
 
 :::note
 JSONP 是一種舊版技術。對於現代應用程式，請改用 [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)。CORS 更安全，支援所有 HTTP 方法（不僅是 GET），且不需要將回應包裝在 callback 中。僅在需要支援非常舊的瀏覽器或與需要 JSONP 的第三方系統整合時才使用它。
@@ -31,7 +31,7 @@ func main() {
 
     // The callback name is read from the query string, e.g.:
     // GET /JSONP?callback=x
-    // Will output  :   x({\"foo\":\"bar\"})
+    // Will output  :   x({"foo":"bar"});
     c.JSONP(http.StatusOK, data)
   })
 

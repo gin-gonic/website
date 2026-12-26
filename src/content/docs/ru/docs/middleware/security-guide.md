@@ -54,44 +54,50 @@ func main() {
 
 Cross-Site Request Forgery обманывает браузер аутентифицированного пользователя, заставляя его отправлять нежелательные запросы к вашему приложению. Любой эндпоинт, изменяющий состояние (POST, PUT, DELETE), который полагается на cookies для аутентификации, нуждается в защите от CSRF.
 
-Используйте middleware [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) для добавления защиты на основе токенов.
+Начиная с Go 1.25, стандартная библиотека содержит [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection). Вызывайте метод `Check` в middleware, чтобы отклонять межсайтовые запросы от браузеров:
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // Optional: allow another origin that you control
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+Здесь проверяется источник запроса, а не токен, поэтому вашим формам не нужно скрытое поле CSRF. Используется заголовок `Sec-Fetch-Site`, а если его нет, `Origin` сравнивается с `Host`. Запросы без обоих заголовков разрешены: предполагается, что они отправлены с того же источника или не из браузера, например через curl.
+
+:::caution
+Запросы `GET`, `HEAD` и `OPTIONS` всегда разрешены, поэтому обработчики этих методов никогда не должны изменять состояние. `QUERY` в этот список не входит: хотя это безопасный метод, запросы `QUERY` с другого источника отклоняются, если вы не добавили этот источник в доверенные.
+:::
 
 :::note
 Защита от CSRF критически важна для приложений, использующих аутентификацию на основе cookies. API, которые полагаются исключительно на заголовки `Authorization` (например, Bearer-токены), не уязвимы для CSRF, поскольку браузеры не добавляют эти заголовки автоматически.

@@ -10,7 +10,9 @@ O pacote `net/http/httptest` é a forma preferida para testes HTTP.
 
 ### Suprimir saída de debug
 
-Chame `gin.SetMode(gin.TestMode)` antes de criar o roteador nos seus testes. Isso suprime os logs de registro de rotas em nível de debug que o Gin imprime por padrão, mantendo a saída dos seus testes limpa. Você pode colocar isso no `TestMain` para que se aplique a todos os testes do pacote:
+Desde a v1.13, o Gin usa automaticamente o modo de teste com `go test`. Isso suprime os logs de registro de rotas em nível de debug que o Gin imprime por padrão e mantém limpa a saída dos seus testes, portanto chamar `gin.SetMode(gin.TestMode)` é opcional.
+
+A exceção é quando a variável de ambiente `GIN_MODE` está definida: nesse caso, o Gin usa esse modo. Para sempre usar o modo de teste, ou se você usa uma versão anterior, chame `gin.SetMode` antes de criar o roteador. Você pode colocar isso no `TestMain` para que se aplique a todos os testes do pacote:
 
 ```go
 func TestMain(m *testing.M) {

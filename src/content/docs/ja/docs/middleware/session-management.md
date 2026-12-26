@@ -83,7 +83,7 @@ func main() {
   r := gin.Default()
 
   // セッションストレージ用にRedisに接続
-  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", []byte("secret"))
+  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", "", []byte("secret"))
   if err != nil {
     panic(err)
   }

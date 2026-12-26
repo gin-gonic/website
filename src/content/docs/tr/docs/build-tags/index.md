@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | `encoding/json` yerine [go-json](https://github.com/goccy/go-json) kullanır |
 | `jsoniter` | `encoding/json` yerine [jsoniter](https://github.com/json-iterator/go) kullanır |
-| `sonic avx` | `encoding/json` yerine [sonic](https://github.com/bytedance/sonic) kullanır (AVX CPU komutları gerektirir) |
+| `sonic` | `encoding/json` yerine [sonic](https://github.com/bytedance/sonic) kullanır (amd64 ve arm64'te hızlandırılmış) |
 | `nomsgpack` | MsgPack işleme desteğini devre dışı bırakır |
+| `validator_novalidatefn` | İkili dosya boyutunu azaltmak için `validateFn` doğrulama kuralını devre dışı bırakır (v1.13+) |
 
 :::note
 Derleme etiketleri yalnızca Gin'in nasıl derleneceğini etkiler. Uygulama kodunuz (rota işleyicileri, ara katmanlar vb.) etiketleri değiştirdiğinizde değişmesine gerek yoktur.
@@ -43,3 +44,4 @@ Aşağıdaki sayfalar her derleme etiketini ayrıntılı olarak ele almaktadır:
 
 - [**JSON yerine alternatif ile derleme**](./json-replacement/) -- Daha hızlı serileştirme için varsayılan JSON kodlayıcısını go-json, jsoniter veya sonic ile değiştirin.
 - [**MsgPack olmadan derleme**](./nomsgpack/) -- İkili dosya boyutunu küçültmek için `nomsgpack` derleme etiketi ile MsgPack işlemeyi devre dışı bırakın.
+- [**validateFn kuralı olmadan derleme**](./without-validatefn/) -- İkili dosya boyutunu azaltmak için `validator_novalidatefn` derleme etiketiyle `validateFn` kuralını devre dışı bırakın (v1.13+).

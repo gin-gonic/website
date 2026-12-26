@@ -27,12 +27,19 @@ func main() {
   router := gin.Default()
   router.GET("/someDataFromReader", func(c *gin.Context) {
     response, err := http.Get("https://raw.githubusercontent.com/gin-gonic/logo/master/color.png")
-    if err != nil || response.StatusCode != http.StatusOK {
+    if err != nil {
       c.Status(http.StatusServiceUnavailable)
       return
     }
 
     reader := response.Body
+    defer reader.Close()
+
+    if response.StatusCode != http.StatusOK {
+      c.Status(http.StatusServiceUnavailable)
+      return
+    }
+
     contentLength := response.ContentLength
     contentType := response.Header.Get("Content-Type")
 
@@ -46,4 +53,4 @@ func main() {
 }
 ```
 
-In this example, Gin fetches an image from GitHub and streams it directly to the client as a downloadable attachment. The image bytes flow from the upstream HTTP response body through to the client response without being accumulated in a buffer. Note that `response.Body` is automatically closed by the HTTP server after the handler returns, since `DataFromReader` reads it to completion during the response write.
+In this example, Gin fetches an image from GitHub and streams it directly to the client as a downloadable attachment. The image bytes flow from the upstream HTTP response body through to the client response without being accumulated in a buffer. `DataFromReader` does not close the reader, so the handler must close `response.Body` itself. `defer reader.Close()` does this on every path after the request succeeds, including when the upstream status is not `200`.

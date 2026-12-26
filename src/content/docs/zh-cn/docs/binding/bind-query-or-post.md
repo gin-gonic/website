@@ -66,12 +66,14 @@ curl -X POST http://localhost:8085/testing \
 # POST with JSON body
 curl -X POST http://localhost:8085/testing \
   -H "Content-Type: application/json" \
-  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15"}'
+  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15T00:00:00Z"}'
 # Output: {"address":"xyz","birthday":"1992-03-15T00:00:00Z","name":"appleboy"}
 ```
 
 :::note
 `time_format` 标签使用 Go 的[参考时间布局](https://pkg.go.dev/time#pkg-constants)。格式 `2006-01-02` 表示"年-月-日"。`time_utc:"1"` 标签确保解析后的时间为 UTC 时区。
+
+`time_format` 和 `time_utc` 只适用于查询字符串和表单绑定。在 JSON 请求体中，`time.Time` 字段必须使用 RFC 3339 格式，例如 `1992-03-15T00:00:00Z`。发送 `"1992-03-15"` 会返回 `400` 错误。
 :::
 
 ## 另请参阅

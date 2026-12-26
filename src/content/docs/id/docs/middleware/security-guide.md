@@ -54,44 +54,50 @@ Jangan pernah menggunakan `AllowOrigins: []string{"*"}` bersamaan dengan `AllowC
 
 Cross-Site Request Forgery mengelabui browser pengguna yang terautentikasi untuk mengirim permintaan yang tidak diinginkan ke aplikasi Anda. Setiap endpoint yang mengubah state (POST, PUT, DELETE) yang mengandalkan cookie untuk autentikasi memerlukan perlindungan CSRF.
 
-Gunakan middleware [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) untuk menambahkan perlindungan berbasis token.
+Sejak Go 1.25, pustaka standar menyertakan [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection). Panggil metode `Check`-nya di dalam middleware untuk menolak permintaan lintas origin dari browser:
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // Optional: allow another origin that you control
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+Ini memeriksa dari mana permintaan berasal, bukan token, sehingga formulir Anda tidak memerlukan field CSRF tersembunyi. Pemeriksaan ini menggunakan header `Sec-Fetch-Site`, atau membandingkan `Origin` dengan `Host` jika header tersebut tidak ada. Permintaan tanpa kedua header diizinkan, karena dianggap berasal dari origin yang sama atau dari klien non-browser seperti curl.
+
+:::caution
+Permintaan `GET`, `HEAD`, dan `OPTIONS` selalu diizinkan, sehingga handler untuk metode ini tidak boleh mengubah state. `QUERY` tidak termasuk dalam daftar tersebut: meskipun merupakan metode yang aman, permintaan `QUERY` lintas origin ditolak kecuali Anda memercayai origin-nya.
+:::
 
 :::note
 Perlindungan CSRF sangat penting untuk aplikasi yang menggunakan autentikasi berbasis cookie. API yang hanya mengandalkan header `Authorization` (mis., Bearer token) tidak rentan terhadap CSRF karena browser tidak melampirkan header tersebut secara otomatis.

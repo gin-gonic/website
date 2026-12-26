@@ -59,3 +59,4 @@ func main() {
 - [**Renderização HTML**](./html-rendering/) -- Renderize templates HTML com dados dinâmicos
 - [**Múltiplos templates**](./multiple-template/) -- Use múltiplos conjuntos de templates em uma única aplicação
 - [**Vincular binário único com template**](./bind-single-binary-with-template/) -- Incorpore templates no seu binário compilado
+- [**Renderização de PDF**](./pdf/) -- Envie dados PDF com o tipo de conteúdo correto (v1.13+)

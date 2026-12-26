@@ -75,3 +75,45 @@ func main() {
   router.Run()
 }
 ```
+
+### 요청 스킴 감지 (v1.13+)
+
+프록시가 TLS를 종료하면 클라이언트가 HTTPS를 사용했더라도 애플리케이션은 일반 HTTP를 받습니다. `c.Scheme()`은 원래 스킴인 `"http"` 또는 `"https"`를 반환합니다. 절대 URL을 만들거나 HTTPS로 리다이렉트할 때 사용하세요.
+
+`SetTrustedProxies`는 이 메서드에도 영향을 줍니다. Gin과의 연결이 TLS를 사용하면 `c.Scheme()`은 `https`를 반환합니다. 그렇지 않으면 요청이 신뢰할 수 있는 프록시에서 온 경우에만 `X-Forwarded-Proto` 같은 헤더를 읽습니다. 신뢰할 수 없는 출처의 경우 이 헤더들을 무시하고 `http`를 반환합니다.
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // 어떤 프록시도 신뢰하지 않습니다. 프록시 뒤에 있다면 대신 그 주소를 전달하세요:
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# 출력: http
+```
+
+모든 프록시를 신뢰하는 Gin의 기본 설정에서는 같은 요청이 `https`를 반환합니다. 즉, 어떤 클라이언트든 스킴을 위조할 수 있습니다.
+
+:::caution
+프록시는 `X-Forwarded-Proto`를 덮어쓰고, 레거시 헤더인 `X-Forwarded-Protocol`, `X-Forwarded-Ssl`, `X-Url-Scheme`을 제거해야 합니다. 프록시가 이 헤더들을 그대로 전달하면 클라이언트가 여전히 스킴을 위조할 수 있습니다.
+:::
+
+`TrustedPlatform`은 `ClientIP()`에만 영향을 주며 `c.Scheme()`의 결과는 바꾸지 않습니다. 따라서 CDN을 사용하더라도 `SetTrustedProxies`를 설정하세요.

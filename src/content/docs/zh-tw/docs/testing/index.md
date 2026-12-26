@@ -10,7 +10,9 @@ sidebar:
 
 ### 抑制除錯輸出
 
-在測試中建立路由器之前呼叫 `gin.SetMode(gin.TestMode)`。這會抑制 Gin 預設列印的除錯級路由註冊日誌，保持測試輸出乾淨。你可以將其放在 `TestMain` 中，使其適用於套件中的所有測試：
+從 v1.13 起，Gin 在 `go test` 下會自動使用測試模式。這會抑制 Gin 預設列印的除錯級路由註冊日誌，保持測試輸出乾淨，因此不一定需要呼叫 `gin.SetMode(gin.TestMode)`。
+
+例外情況是設定了 `GIN_MODE` 環境變數：此時 Gin 會使用該模式。若要一律使用測試模式，或你使用較早的版本，請在建立路由器之前呼叫 `gin.SetMode`。你可以將其放在 `TestMain` 中，使其適用於套件中的所有測試：
 
 ```go
 func TestMain(m *testing.M) {

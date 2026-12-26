@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | Replaces `encoding/json` with [go-json](https://github.com/goccy/go-json) |
 | `jsoniter` | Replaces `encoding/json` with [jsoniter](https://github.com/json-iterator/go) |
-| `sonic avx` | Replaces `encoding/json` with [sonic](https://github.com/bytedance/sonic) (requires AVX CPU instructions) |
+| `sonic` | Mengganti `encoding/json` dengan [sonic](https://github.com/bytedance/sonic) (dipercepat pada amd64 dan arm64) |
 | `nomsgpack` | Disables MsgPack rendering support |
+| `validator_novalidatefn` | Menonaktifkan aturan validasi `validateFn` untuk mengurangi ukuran binary (v1.13+) |
 
 :::note
 Tag build hanya memengaruhi cara Gin dikompilasi. Kode aplikasi Anda (handler rute, middleware, dll.) tidak perlu berubah saat Anda berganti tag.
@@ -43,3 +44,4 @@ Halaman-halaman di bawah ini membahas setiap tag build secara detail:
 
 - [**Build dengan penggantian JSON**](./json-replacement/) -- Ganti encoder JSON default dengan go-json, jsoniter, atau sonic untuk serialisasi yang lebih cepat.
 - [**Build tanpa MsgPack**](./nomsgpack/) -- Nonaktifkan rendering MsgPack dengan tag build `nomsgpack` untuk mengurangi ukuran binary.
+- [**Build tanpa aturan validateFn**](./without-validatefn/) -- Nonaktifkan aturan `validateFn` dengan build tag `validator_novalidatefn` untuk mengurangi ukuran binary (v1.13+).

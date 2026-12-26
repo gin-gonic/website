@@ -59,3 +59,4 @@ func main() {
 - [**HTML işleme**](./html-rendering/) -- Dinamik veri ile HTML şablonlarını işleme
 - [**Çoklu şablon**](./multiple-template/) -- Tek bir uygulamada birden fazla şablon seti kullanma
 - [**Şablonlu tekli ikili oluşturma**](./bind-single-binary-with-template/) -- Şablonları derlenmiş ikili dosyanıza gömme
+- [**PDF işleme**](./pdf/) -- PDF verisini doğru içerik türüyle gönderin (v1.13+)

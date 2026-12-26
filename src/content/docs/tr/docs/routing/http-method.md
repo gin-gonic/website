@@ -15,6 +15,7 @@ Gin, doğrudan HTTP fiillerine eşlenen metodlar sağlar ve RESTful API'ler olu�
 | **DELETE**  | Bir kaynağı silme                     |
 | **HEAD**    | GET ile aynı ama gövdesiz             |
 | **OPTIONS** | İletişim seçeneklerini tanımlama      |
+| **QUERY**   | İstek gövdesi taşıyan güvenli sorgu (v1.13+) |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [Yol parametreleri](/tr/docs/routing/param-in-path/)
 - [Rota gruplama](/tr/docs/routing/grouping-routes/)
 - [Sorgu dizesi parametreleri](/tr/docs/routing/querystring-param/)
+- [QUERY metodu kullanımı](/tr/docs/routing/query-method/)

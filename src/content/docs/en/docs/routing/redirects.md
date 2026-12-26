@@ -11,7 +11,7 @@ Gin supports both HTTP redirects (sending the client to a different URL) and rou
 Use `c.Redirect` with an appropriate HTTP status code to redirect the client:
 
 - **301 (`http.StatusMovedPermanently`)** — the resource has permanently moved. Browsers and search engines update their caches.
-- **302 (`http.StatusFound`)** — temporary redirect. The browser follows but does not cache the new URL.
+- **302 (`http.StatusFound`)** — temporary redirect. The browser follows but does not cache the new URL. After a POST, browsers usually switch to GET, so use it to send the user to a result page.
 - **307 (`http.StatusTemporaryRedirect`)** — like 302, but the browser must preserve the original HTTP method (useful for POST redirects).
 - **308 (`http.StatusPermanentRedirect`)** — like 301, but the browser must preserve the original HTTP method.
 
@@ -32,7 +32,7 @@ func main() {
     c.Redirect(http.StatusMovedPermanently, "https://www.google.com/")
   })
 
-  // Redirect from POST -- use 302 or 307 to preserve behavior
+  // Redirect from POST to a result page -- browsers follow a 302 with GET
   router.POST("/submit", func(c *gin.Context) {
     c.Redirect(http.StatusFound, "/result")
   })
@@ -74,7 +74,7 @@ curl http://localhost:8080/test
 ```
 
 :::caution
-When redirecting from a POST handler, use `302` or `307` instead of `301`. A `301` redirect may cause some browsers to change the method from POST to GET, which can lead to unexpected behavior.
+When redirecting from a POST handler, use `307` or `308` if the client must repeat the request with the same method and body. Browsers usually change POST to GET after a `301` or `302` and drop the body. Use `302` only when that is what you want, for example to show a result page after a form submission.
 :::
 
 :::tip

@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | Заменяет `encoding/json` на [go-json](https://github.com/goccy/go-json) |
 | `jsoniter` | Заменяет `encoding/json` на [jsoniter](https://github.com/json-iterator/go) |
-| `sonic avx` | Заменяет `encoding/json` на [sonic](https://github.com/bytedance/sonic) (требуются инструкции AVX процессора) |
+| `sonic` | Заменяет `encoding/json` на [sonic](https://github.com/bytedance/sonic) (с ускорением на amd64 и arm64) |
 | `nomsgpack` | Отключает поддержку рендеринга MsgPack |
+| `validator_novalidatefn` | Отключает правило валидации `validateFn` для уменьшения размера бинарного файла (v1.13+) |
 
 :::note
 Теги сборки влияют только на то, как компилируется Gin. Код вашего приложения (обработчики маршрутов, middleware и т.д.) не нужно менять при переключении тегов.
@@ -43,3 +44,4 @@ go build -tags=nomsgpack,go_json .
 
 - [**Сборка с заменой JSON**](./json-replacement/) -- Замена стандартного JSON-кодировщика на go-json, jsoniter или sonic для более быстрой сериализации.
 - [**Сборка без MsgPack**](./nomsgpack/) -- Отключение рендеринга MsgPack с помощью тега сборки `nomsgpack` для уменьшения размера бинарного файла.
+- [**Сборка без правила validateFn**](./without-validatefn/) -- Отключение правила `validateFn` с помощью тега сборки `validator_novalidatefn` для уменьшения размера бинарного файла (v1.13+).

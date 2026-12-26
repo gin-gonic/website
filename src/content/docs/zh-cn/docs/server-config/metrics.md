@@ -6,39 +6,9 @@ sidebar:
 
 暴露应用指标允许你在生产环境中监控请求速率、延迟、错误率和资源使用情况。[Prometheus](https://prometheus.io/) 是与 Go 应用一起使用的最常见监控系统。
 
-## Using gin-contrib/openmetrics
-
-The [gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) middleware provides a ready-to-use Prometheus metrics endpoint:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## Custom Prometheus metrics
 
-For more control, use the [prometheus/client_golang](https://github.com/prometheus/client_golang) library directly:
+使用 [prometheus/client_golang](https://github.com/prometheus/client_golang) 库定义并暴露你自己的指标：
 
 ```go
 package main

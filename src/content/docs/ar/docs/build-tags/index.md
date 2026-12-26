@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | تستبدل `encoding/json` بـ [go-json](https://github.com/goccy/go-json) |
 | `jsoniter` | تستبدل `encoding/json` بـ [jsoniter](https://github.com/json-iterator/go) |
-| `sonic avx` | تستبدل `encoding/json` بـ [sonic](https://github.com/bytedance/sonic) (تتطلب تعليمات AVX للمعالج) |
+| `sonic` | تستبدل `encoding/json` بـ [sonic](https://github.com/bytedance/sonic) (مع تسريع على amd64 وarm64) |
 | `nomsgpack` | تعطّل دعم عرض MsgPack |
+| `validator_novalidatefn` | تعطّل قاعدة التحقق `validateFn` لتقليل حجم الملف الثنائي (v1.13+) |
 
 :::note
 تؤثر علامات البناء فقط على كيفية تجميع Gin. لا يحتاج كود تطبيقك (معالجات المسارات، الوسيطات، إلخ) إلى التغيير عند تبديل العلامات.
@@ -43,3 +44,4 @@ go build -tags=nomsgpack,go_json .
 
 - [**البناء مع استبدال JSON**](./json-replacement/) -- استبدال مُرمّز JSON الافتراضي بـ go-json أو jsoniter أو sonic لتسلسل أسرع.
 - [**البناء بدون MsgPack**](./nomsgpack/) -- تعطيل عرض MsgPack باستخدام علامة البناء `nomsgpack` لتقليل حجم الملف الثنائي.
+- [**البناء بدون قاعدة validateFn**](./without-validatefn/) -- تعطيل قاعدة `validateFn` باستخدام وسم البناء `validator_novalidatefn` لتقليل حجم الملف الثنائي (v1.13+).

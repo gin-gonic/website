@@ -10,7 +10,9 @@ Paket `net/http/httptest` adalah cara yang direkomendasikan untuk pengujian HTTP
 
 ### Menekan output debug
 
-Panggil `gin.SetMode(gin.TestMode)` sebelum membuat router dalam pengujian Anda. Ini menekan log pendaftaran rute level debug yang dicetak Gin secara default, menjaga output pengujian Anda tetap bersih. Anda dapat meletakkan ini di `TestMain` agar berlaku untuk semua pengujian dalam paket:
+Sejak v1.13, Gin otomatis menggunakan mode test saat dijalankan dengan `go test`. Ini menekan log pendaftaran rute level debug yang dicetak Gin secara default dan menjaga output pengujian Anda tetap bersih, sehingga memanggil `gin.SetMode(gin.TestMode)` bersifat opsional.
+
+Pengecualiannya adalah ketika variabel lingkungan `GIN_MODE` diatur: Gin akan menggunakan mode tersebut. Untuk selalu menggunakan mode test, atau jika Anda menggunakan versi yang lebih lama, panggil `gin.SetMode` sebelum membuat router. Anda dapat meletakkan ini di `TestMain` agar berlaku untuk semua pengujian dalam paket:
 
 ```go
 func TestMain(m *testing.M) {

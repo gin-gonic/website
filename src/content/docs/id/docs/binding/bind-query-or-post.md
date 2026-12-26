@@ -66,12 +66,14 @@ curl -X POST http://localhost:8085/testing \
 # POST with JSON body
 curl -X POST http://localhost:8085/testing \
   -H "Content-Type: application/json" \
-  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15"}'
+  -d '{"name":"appleboy","address":"xyz","birthday":"1992-03-15T00:00:00Z"}'
 # Output: {"address":"xyz","birthday":"1992-03-15T00:00:00Z","name":"appleboy"}
 ```
 
 :::note
 Tag `time_format` menggunakan [layout waktu referensi](https://pkg.go.dev/time#pkg-constants) Go. Format `2006-01-02` berarti "tahun-bulan-hari". Tag `time_utc:"1"` memastikan waktu yang diparsing menggunakan zona waktu UTC.
+
+`time_format` dan `time_utc` hanya berlaku untuk binding query string dan form. Dalam body JSON, field `time.Time` harus menggunakan format RFC 3339, seperti `1992-03-15T00:00:00Z`. Mengirim `"1992-03-15"` menghasilkan error `400`.
 :::
 
 ## Lihat juga

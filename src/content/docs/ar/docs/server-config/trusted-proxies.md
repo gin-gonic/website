@@ -74,3 +74,45 @@ func main() {
   router.Run()
 }
 ```
+
+### اكتشاف مخطط الطلب (v1.13+)
+
+عندما ينهي الوكيل اتصال TLS، يستقبل تطبيقك HTTP عادياً حتى لو استخدم العميل HTTPS. تُرجع `c.Scheme()` المخطط الأصلي: `"http"` أو `"https"`. استخدمها لإنشاء عناوين URL مطلقة أو لإعادة التوجيه إلى HTTPS.
+
+تتحكم `SetTrustedProxies` في هذه الدالة أيضاً. إذا كان الاتصال بـ Gin يستخدم TLS، تُرجع `c.Scheme()` القيمة `https`. وإلا فإنها تقرأ ترويسات مثل `X-Forwarded-Proto` فقط عندما يأتي الطلب من وكيل موثوق. أما المصادر غير الموثوقة فتتجاهل ترويساتها هذه وتُرجع `http`.
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // No proxy is trusted. Behind a proxy, pass its address instead:
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# Output: http
+```
+
+مع إعدادات Gin الافتراضية، التي تثق بجميع الوكلاء، يُرجع الطلب نفسه `https`: يمكن لأي عميل تزوير المخطط.
+
+:::caution
+يجب أن يستبدل الوكيل قيمة `X-Forwarded-Proto` وأن يزيل الترويسات القديمة `X-Forwarded-Protocol` و`X-Forwarded-Ssl` و`X-Url-Scheme`. إذا مرّرها كما هي، فسيظل بإمكان العملاء تزوير المخطط.
+:::
+
+تؤثر `TrustedPlatform` على `ClientIP()` فقط. وهي لا تغيّر نتيجة `c.Scheme()`، لذا اضبط `SetTrustedProxies` حتى عند استخدام CDN.

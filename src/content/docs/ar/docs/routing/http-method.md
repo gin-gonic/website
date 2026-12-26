@@ -15,6 +15,7 @@ sidebar:
 | **DELETE**  | حذف مورد                           |
 | **HEAD**    | مثل GET لكن بدون جسم الاستجابة      |
 | **OPTIONS** | وصف خيارات الاتصال                  |
+| **QUERY**   | استعلام آمن مع جسم للطلب (v1.13+) |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [المعاملات في المسار](/ar/docs/routing/param-in-path/)
 - [تجميع المسارات](/ar/docs/routing/grouping-routes/)
 - [معاملات سلسلة الاستعلام](/ar/docs/routing/querystring-param/)
+- [استخدام طريقة QUERY](/ar/docs/routing/query-method/)

@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | Reemplaza `encoding/json` con [go-json](https://github.com/goccy/go-json) |
 | `jsoniter` | Reemplaza `encoding/json` con [jsoniter](https://github.com/json-iterator/go) |
-| `sonic avx` | Reemplaza `encoding/json` con [sonic](https://github.com/bytedance/sonic) (requiere instrucciones de CPU AVX) |
+| `sonic` | Reemplaza `encoding/json` con [sonic](https://github.com/bytedance/sonic) (acelerado en amd64 y arm64) |
 | `nomsgpack` | Deshabilita el soporte de renderizado MsgPack |
+| `validator_novalidatefn` | Desactiva la regla de validación `validateFn` para reducir el tamaño del binario (v1.13+) |
 
 :::note
 Las etiquetas de compilación solo afectan cómo se compila Gin. Tu código de aplicación (handlers de rutas, middleware, etc.) no necesita cambiar cuando cambias las etiquetas.
@@ -43,3 +44,4 @@ Las páginas a continuación cubren cada etiqueta de compilación en detalle:
 
 - [**Compilar con reemplazo de JSON**](./json-replacement/) -- Reemplazar el codificador JSON predeterminado con go-json, jsoniter o sonic para una serialización más rápida.
 - [**Compilar sin MsgPack**](./nomsgpack/) -- Deshabilitar el renderizado MsgPack con la etiqueta de compilación `nomsgpack` para reducir el tamaño del binario.
+- [**Compilar sin la regla validateFn**](./without-validatefn/) -- Desactiva la regla `validateFn` con la etiqueta de compilación `validator_novalidatefn` para reducir el tamaño del binario (v1.13+).

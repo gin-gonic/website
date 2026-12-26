@@ -10,7 +10,9 @@ El paquete `net/http/httptest` es la forma preferida para pruebas HTTP.
 
 ### Suprimir la salida de depuración
 
-Llama a `gin.SetMode(gin.TestMode)` antes de crear el enrutador en tus pruebas. Esto suprime los logs de registro de rutas a nivel de depuración que Gin imprime por defecto, manteniendo la salida de tus pruebas limpia. Puedes colocar esto en `TestMain` para que se aplique a todas las pruebas del paquete:
+Desde la v1.13, Gin usa automáticamente el modo de prueba con `go test`. Esto suprime los logs de registro de rutas a nivel de depuración que Gin imprime por defecto y mantiene limpia la salida de tus pruebas, por lo que llamar a `gin.SetMode(gin.TestMode)` es opcional.
+
+La excepción es cuando la variable de entorno `GIN_MODE` está definida: en ese caso, Gin usa ese modo. Para usar siempre el modo de prueba, o si usas una versión anterior, llama a `gin.SetMode` antes de crear el enrutador. Puedes colocar esto en `TestMain` para que se aplique a todas las pruebas del paquete:
 
 ```go
 func TestMain(m *testing.M) {

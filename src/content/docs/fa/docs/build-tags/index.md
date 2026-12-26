@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | جایگزینی `encoding/json` با [go-json](https://github.com/goccy/go-json) |
 | `jsoniter` | جایگزینی `encoding/json` با [jsoniter](https://github.com/json-iterator/go) |
-| `sonic avx` | جایگزینی `encoding/json` با [sonic](https://github.com/bytedance/sonic) (نیاز به دستورات AVX پردازنده) |
+| `sonic` | جایگزینی `encoding/json` با [sonic](https://github.com/bytedance/sonic) (با شتاب‌دهی روی amd64 و arm64) |
 | `nomsgpack` | غیرفعال کردن پشتیبانی رندرینگ MsgPack |
+| `validator_novalidatefn` | غیرفعال کردن قانون اعتبارسنجی `validateFn` برای کاهش حجم باینری (v1.13+) |
 
 :::note
 تگ‌های ساخت فقط بر نحوه کامپایل Gin تأثیر می‌گذارند. کد برنامه شما (handlerهای مسیر، میان‌افزار و غیره) نیازی به تغییر ندارد وقتی تگ‌ها را عوض می‌کنید.
@@ -43,3 +44,4 @@ go build -tags=nomsgpack,go_json .
 
 - [**ساخت با جایگزین JSON**](./json-replacement/) -- جایگزینی رمزگذار پیش‌فرض JSON با go-json، jsoniter یا sonic برای سریال‌سازی سریع‌تر.
 - [**ساخت بدون MsgPack**](./nomsgpack/) -- غیرفعال کردن رندرینگ MsgPack با تگ ساخت `nomsgpack` برای کاهش حجم باینری.
+- [**ساخت بدون قانون validateFn**](./without-validatefn/) -- غیرفعال کردن قانون `validateFn` با تگ ساخت `validator_novalidatefn` برای کاهش حجم باینری (v1.13+).

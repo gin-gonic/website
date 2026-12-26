@@ -6,7 +6,7 @@ sidebar:
 
 JSONP（JSON with Padding）は、CORSサポート以前のブラウザからクロスドメインリクエストを行うための手法です。JSONレスポンスをJavaScript関数呼び出しでラップすることで機能します。ブラウザは同一オリジンポリシーの対象外である`<script>`タグ経由でレスポンスを読み込み、ラッピング関数がデータを引数として実行されます。
 
-`c.JSONP()`を呼び出すと、Ginは`callback`クエリパラメータをチェックします。存在する場合、レスポンスボディは`callbackName({"foo":"bar"})`としてラップされ、`Content-Type`は`application/javascript`になります。コールバックが提供されない場合、レスポンスは標準の`c.JSON()`呼び出しと同じ動作になります。
+`c.JSONP()`を呼び出すと、Ginは`callback`クエリパラメータをチェックします。存在する場合、レスポンスボディは`callbackName({"foo":"bar"});`としてラップされ、`Content-Type`は`application/javascript`になります。コールバックが提供されない場合、レスポンスは標準の`c.JSON()`呼び出しと同じ動作になります。
 
 :::note
 JSONPはレガシーな手法です。モダンなアプリケーションでは、代わりに[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)を使用してください。CORSはより安全で、すべてのHTTPメソッド（GETだけでなく）をサポートし、レスポンスをコールバックでラップする必要がありません。JSONPは、非常に古いブラウザをサポートする必要がある場合や、JSONPを必要とするサードパーティシステムとの統合時にのみ使用してください。
@@ -31,7 +31,7 @@ func main() {
 
     // コールバック名はクエリ文字列から読み取られます。例：
     // GET /JSONP?callback=x
-    // 出力: x({\"foo\":\"bar\"})
+    // 出力: x({"foo":"bar"});
     c.JSONP(http.StatusOK, data)
   })
 

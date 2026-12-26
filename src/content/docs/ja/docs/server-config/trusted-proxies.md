@@ -73,3 +73,45 @@ func main() {
   router.Run()
 }
 ```
+
+### リクエストのスキームの検出（v1.13+）
+
+プロキシがTLSを終端する場合、クライアントがHTTPSを使用していても、アプリケーションには平文のHTTPが届きます。`c.Scheme()`は、元のスキームである`"http"`または`"https"`を返します。絶対URLの作成やHTTPSへのリダイレクトに使用できます。
+
+`SetTrustedProxies`はこのメソッドにも影響します。Ginへの接続がTLSを使用している場合、`c.Scheme()`は`https`を返します。それ以外の場合は、リクエストが信頼できるプロキシから来たときだけ、`X-Forwarded-Proto`などのヘッダーを読み取ります。信頼できない送信元については、これらのヘッダーを無視して`http`を返します。
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // どのプロキシも信頼しない。プロキシの背後では、代わりにそのアドレスを渡す：
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# 出力: http
+```
+
+すべてのプロキシを信頼するGinのデフォルト設定では、同じリクエストに対して`https`が返されます。つまり、どのクライアントでもスキームを偽造できます。
+
+:::caution
+プロキシは`X-Forwarded-Proto`を上書きし、旧式の`X-Forwarded-Protocol`、`X-Forwarded-Ssl`、`X-Url-Scheme`ヘッダーを削除する必要があります。プロキシがこれらをそのまま転送すると、クライアントは引き続きスキームを偽造できます。
+:::
+
+`TrustedPlatform`は`ClientIP()`にのみ影響し、`c.Scheme()`の結果は変えません。そのため、CDNを使用する場合でも`SetTrustedProxies`を設定してください。
