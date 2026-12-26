@@ -8,7 +8,7 @@ Selamat datang di panduan memulai cepat Gin! Panduan ini memandu Anda dalam meng
 
 ## Prasyarat
 
-- **Versi Go**: Gin membutuhkan [Go](https://go.dev/) versi [1.25](https://go.dev/doc/devel/release#go1.25) atau lebih baru
+- **Versi Go**: Gin membutuhkan [Go](https://go.dev/) versi [1.26](https://go.dev/doc/devel/release#go1.26.0) atau lebih baru
 - Pastikan Go ada di `PATH` Anda dan dapat digunakan dari terminal. Untuk bantuan instalasi Go, [lihat dokumentasi resmi](https://go.dev/doc/install).
 
 ---

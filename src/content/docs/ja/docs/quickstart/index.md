@@ -8,7 +8,7 @@ Ginクイックスタートへようこそ！このガイドでは、Ginのイ�
 
 ## 前提条件
 
-- **Goバージョン**: Ginには[Go](https://go.dev/)バージョン[1.25](https://go.dev/doc/devel/release#go1.25)以上が必要です
+- **Goバージョン**: Ginには[Go](https://go.dev/)バージョン[1.26](https://go.dev/doc/devel/release#go1.26.0)以上が必要です
 - Goが`PATH`に含まれ、ターミナルから使用可能であることを確認してください。Goのインストールについては、[公式ドキュメント](https://go.dev/doc/install)をご覧ください。
 
 ---

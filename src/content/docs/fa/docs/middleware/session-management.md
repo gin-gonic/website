@@ -83,7 +83,7 @@ func main() {
   r := gin.Default()
 
   // Connect to Redis for session storage
-  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", []byte("secret"))
+  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", "", []byte("secret"))
   if err != nil {
     panic(err)
   }
@@ -156,6 +156,6 @@ session.Options(sessions.Options{
 
 ## همچنین ببینید
 
-- [مدیریت کوکی](/en/docs/server-config/cookie/)
-- [بهترین روش‌های امنیتی](/en/docs/middleware/security-guide/)
-- [استفاده از میان‌افزار](/en/docs/middleware/using-middleware/)
+- [مدیریت کوکی](/fa/docs/server-config/cookie/)
+- [بهترین روش‌های امنیتی](/fa/docs/middleware/security-guide/)
+- [استفاده از میان‌افزار](/fa/docs/middleware/using-middleware/)

@@ -6,7 +6,7 @@ sidebar:
 
 JSONP (JSON with Padding), CORS desteği öncesi tarayıcılardan çapraz alan istekleri yapmak için kullanılan bir tekniktir. Bir JSON yanıtını bir JavaScript fonksiyon çağrısıyla sarmalayarak çalışır. Tarayıcı yanıtı, aynı köken politikasına tabi olmayan bir `<script>` etiketi aracılığıyla yükler ve sarmalayan fonksiyon veri argümanıyla çalışır.
 
-`c.JSONP()` çağırdığınızda, Gin bir `callback` sorgu parametresi arar. Mevcutsa, yanıt gövdesi `callbackName({"foo":"bar"})` şeklinde sarmalanır ve `Content-Type` `application/javascript` olarak ayarlanır. Callback sağlanmadıysa, yanıt standart bir `c.JSON()` çağrısı gibi davranır.
+`c.JSONP()` çağırdığınızda, Gin bir `callback` sorgu parametresi arar. Mevcutsa, yanıt gövdesi `callbackName({"foo":"bar"});` şeklinde sarmalanır ve `Content-Type` `application/javascript` olarak ayarlanır. Callback sağlanmadıysa, yanıt standart bir `c.JSON()` çağrısı gibi davranır.
 
 :::note
 JSONP eski bir tekniktir. Modern uygulamalar için bunun yerine [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) kullanın. CORS daha güvenlidir, tüm HTTP metodlarını destekler (sadece GET değil) ve yanıtları callback'lerle sarmalamayı gerektirmez. JSONP'yi yalnızca çok eski tarayıcıları desteklemeniz veya bunu gerektiren üçüncü taraf sistemlerle entegrasyon yapmanız gerektiğinde kullanın.
@@ -31,7 +31,7 @@ func main() {
 
     // The callback name is read from the query string, e.g.:
     // GET /JSONP?callback=x
-    // Will output  :   x({\"foo\":\"bar\"})
+    // Will output  :   x({"foo":"bar"});
     c.JSONP(http.StatusOK, data)
   })
 

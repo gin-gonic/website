@@ -84,3 +84,45 @@ func main() {
   router.Run()
 }
 ```
+
+### Mendeteksi skema permintaan (v1.13+)
+
+Ketika proxy mengakhiri TLS, aplikasi Anda menerima HTTP biasa meskipun klien menggunakan HTTPS. `c.Scheme()` mengembalikan skema asli, yaitu `"http"` atau `"https"`. Gunakan untuk membuat URL absolut atau mengalihkan ke HTTPS.
+
+`SetTrustedProxies` juga mengatur metode ini. Jika koneksi ke Gin menggunakan TLS, `c.Scheme()` mengembalikan `https`. Jika tidak, metode ini hanya membaca header seperti `X-Forwarded-Proto` ketika permintaan berasal dari proxy tepercaya. Untuk sumber yang tidak tepercaya, header tersebut diabaikan dan hasilnya adalah `http`.
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // No proxy is trusted. Behind a proxy, pass its address instead:
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# Output: http
+```
+
+Dengan pengaturan default Gin, yang memercayai semua proxy, permintaan yang sama mengembalikan `https`: klien mana pun dapat memalsukan skema.
+
+:::caution
+Proxy Anda harus menimpa `X-Forwarded-Proto` dan menghapus header lama `X-Forwarded-Protocol`, `X-Forwarded-Ssl`, dan `X-Url-Scheme`. Jika proxy meneruskannya begitu saja, klien masih dapat memalsukan skema.
+:::
+
+`TrustedPlatform` hanya memengaruhi `ClientIP()`. Pengaturan ini tidak mengubah hasil `c.Scheme()`, jadi konfigurasikan `SetTrustedProxies` meskipun Anda menggunakan CDN.

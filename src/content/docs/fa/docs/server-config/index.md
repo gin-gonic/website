@@ -1,7 +1,7 @@
 ---
 title: "پیکربندی سرور"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin گزینه‌های پیکربندی سرور انعطاف‌پذیری ارائه می‌دهد. از آنجا که `gin.Engine` رابط `http.Handler` را پیاده‌سازی می‌کند، می‌توانید از آن با `net/http.Server` استاندارد Go برای کنترل مستقیم timeoutها، TLS و سایر تنظیمات استفاده کنید.
@@ -18,11 +18,12 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }

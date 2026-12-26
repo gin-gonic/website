@@ -10,7 +10,9 @@ sidebar:
 
 ### 抑制调试输出
 
-在测试中创建路由器之前调用 `gin.SetMode(gin.TestMode)`。这会抑制 Gin 默认打印的调试级别路由注册日志，保持测试输出整洁。你可以将其放在 `TestMain` 中，使其应用于包中的所有测试：
+从 v1.13 起，Gin 在 `go test` 下会自动使用测试模式。这会抑制 Gin 默认打印的调试级别路由注册日志，保持测试输出整洁，因此不一定需要调用 `gin.SetMode(gin.TestMode)`。
+
+例外情况是设置了 `GIN_MODE` 环境变量：此时 Gin 会使用该模式。若要始终使用测试模式，或你使用较早的版本，请在创建路由器之前调用 `gin.SetMode`。你可以将其放在 `TestMain` 中，使其应用于包中的所有测试：
 
 ```go
 func TestMain(m *testing.M) {

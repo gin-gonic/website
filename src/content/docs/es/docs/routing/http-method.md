@@ -15,6 +15,7 @@ Gin proporciona métodos que se corresponden directamente con los verbos HTTP, l
 | **DELETE**  | Eliminar un recurso                      |
 | **HEAD**    | Igual que GET pero sin cuerpo            |
 | **OPTIONS** | Describir opciones de comunicación       |
+| **QUERY**   | Consulta segura con cuerpo de solicitud (v1.13+) |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [Parámetros en la ruta](/es/docs/routing/param-in-path/)
 - [Agrupación de rutas](/es/docs/routing/grouping-routes/)
 - [Parámetros de cadena de consulta](/es/docs/routing/querystring-param/)
+- [Uso del método QUERY](/es/docs/routing/query-method/)

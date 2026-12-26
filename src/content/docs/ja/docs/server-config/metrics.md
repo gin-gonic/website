@@ -6,39 +6,9 @@ sidebar:
 
 アプリケーションメトリクスを公開することで、本番環境でのリクエストレート、レイテンシ、エラーレート、リソース使用量を監視できます。[Prometheus](https://prometheus.io/)はGoアプリケーションで最も一般的に使用されるモニタリングシステムです。
 
-## gin-contrib/openmetricsの使用
-
-[gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics)ミドルウェアは、すぐに使えるPrometheusメトリクスエンドポイントを提供します：
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## カスタムPrometheusメトリクス
 
-より細かい制御が必要な場合は、[prometheus/client_golang](https://github.com/prometheus/client_golang)ライブラリを直接使用します：
+[prometheus/client_golang](https://github.com/prometheus/client_golang)ライブラリを使用して、独自のメトリクスを定義し、公開します：
 
 ```go
 package main
@@ -113,12 +83,12 @@ func main() {
 
 本番Ginアプリケーションでは、以下のメトリクスを追跡します：
 
-| Metric | Type | Purpose |
+| メトリクス | 種類 | 目的 |
 |--------|------|---------|
-| `http_requests_total` | Counter | Total request count by method, path, status |
-| `http_request_duration_seconds` | Histogram | Request latency distribution |
-| `http_requests_in_flight` | Gauge | Currently processing requests |
-| `http_response_size_bytes` | Histogram | Response body sizes |
+| `http_requests_total` | Counter | メソッド、パス、ステータスごとの総リクエスト数 |
+| `http_request_duration_seconds` | Histogram | リクエストのレイテンシ分布 |
+| `http_requests_in_flight` | Gauge | 現在処理中のリクエスト数 |
+| `http_response_size_bytes` | Histogram | レスポンスボディのサイズ |
 
 ## 別ポートでのメトリクス配信
 
@@ -167,7 +137,7 @@ scrape_configs:
       - targets: ["localhost:9090"]
 ```
 
-## Testing
+## テスト
 
 ```sh
 # Generate some traffic
@@ -177,7 +147,7 @@ curl http://localhost:8080/ping
 curl http://localhost:9090/metrics
 ```
 
-You should see output like:
+次のような出力が表示されます：
 
 ```
 # HELP http_requests_total Total number of HTTP requests

@@ -31,7 +31,7 @@ Gin menggabungkan kesederhanaan routing bergaya Express.js dengan karakteristik 
 
 ### Prasyarat
 
-- **Versi Go**: Gin membutuhkan [Go](https://go.dev/) versi [1.25](https://go.dev/doc/devel/release#go1.25) atau lebih baru
+- **Versi Go**: Gin membutuhkan [Go](https://go.dev/) versi [1.26](https://go.dev/doc/devel/release#go1.26.0) atau lebih baru
 - **Pengetahuan dasar Go**: Pemahaman tentang sintaks Go dan manajemen paket akan membantu
 
 ### Instalasi
@@ -117,7 +117,7 @@ Gin memiliki ekosistem middleware yang kaya untuk kebutuhan pengembangan web umu
 - **[gin-contrib](https://github.com/gin-contrib)** - Koleksi middleware resmi termasuk:
   - Autentikasi (JWT, Basic Auth, Sessions)
   - CORS, Rate limiting, Kompresi
-  - Logging, Metrics, Tracing
+  - Logging, Metrik, Tracing
   - Penyajian file statis, Mesin templat
 
 - **[gin-gonic/contrib](https://github.com/gin-gonic/contrib)** - Middleware komunitas tambahan

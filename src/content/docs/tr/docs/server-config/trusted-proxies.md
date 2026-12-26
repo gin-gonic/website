@@ -74,3 +74,45 @@ func main() {
   router.Run()
 }
 ```
+
+### İstek şemasını algılama (v1.13+)
+
+TLS bir proxy'de sonlandırıldığında, istemci HTTPS kullanmış olsa bile uygulamanız düz HTTP alır. `c.Scheme()`, özgün şemayı (`"http"` veya `"https"`) döndürür. Mutlak URL oluşturmak veya HTTPS'ye yönlendirmek için kullanın.
+
+`SetTrustedProxies` bu metodu da etkiler. Gin'e yapılan bağlantı TLS kullanıyorsa `c.Scheme()` `https` döndürür. Aksi takdirde, `X-Forwarded-Proto` gibi başlıkları yalnızca istek güvenilir bir proxy'den geldiğinde okur. Güvenilmeyen kaynaklar için bu başlıkları yok sayar ve `http` döndürür.
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // No proxy is trusted. Behind a proxy, pass its address instead:
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# Output: http
+```
+
+Tüm proxy'lere güvenen varsayılan Gin ayarlarında aynı istek `https` döndürür: herhangi bir istemci şemayı taklit edebilir.
+
+:::caution
+Proxy'niz `X-Forwarded-Proto` başlığının üzerine yazmalı ve eski `X-Forwarded-Protocol`, `X-Forwarded-Ssl` ve `X-Url-Scheme` başlıklarını kaldırmalıdır. Bunları olduğu gibi iletirse istemciler şemayı yine taklit edebilir.
+:::
+
+`TrustedPlatform` yalnızca `ClientIP()` metodunu etkiler. `c.Scheme()` sonucunu değiştirmez; bu nedenle CDN kullansanız bile `SetTrustedProxies` ayarını yapın.

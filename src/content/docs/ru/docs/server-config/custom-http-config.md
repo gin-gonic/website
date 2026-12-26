@@ -52,15 +52,28 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }
 ```
+
+## Тайм-аут чтения заголовков (v1.13+)
+
+Если нужно лишь ограничить время ожидания заголовков запроса, собственный `http.Server` не требуется. Задайте `Engine.ReadHeaderTimeout`: он применяется к серверам, запущенным через `Run`, `RunTLS`, `RunUnix` и `RunListener`:
+
+```go
+router := gin.Default()
+router.ReadHeaderTimeout = 5 * time.Second
+router.Run(":8080")
+```
+
+Значение по умолчанию — 10 секунд, что защищает от атак Slowloris. При нулевом или отрицательном значении также используется значение по умолчанию, поэтому отключить тайм-аут таким способом нельзя. Gin не применяет эту настройку к `http.Server`, созданному вами: задайте его поле `ReadHeaderTimeout`, как в примере выше.
 
 ## Тестирование
 

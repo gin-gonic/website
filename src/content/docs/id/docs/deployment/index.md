@@ -8,39 +8,39 @@ Proyek Gin dapat di-deploy dengan mudah di penyedia cloud mana pun.
 
 ## [Railway](https://www.railway.com)
 
-Railway is a cutting-edge cloud development platform for deploying, managing, and scaling applications and services. It simplifies your infrastructure stack from servers to observability with a single, scalable, easy-to-use platform.
+Railway adalah platform pengembangan cloud mutakhir untuk men-deploy, mengelola, dan menskalakan aplikasi serta layanan. Platform ini menyederhanakan stack infrastruktur Anda, dari server hingga observabilitas, dengan satu platform yang skalabel dan mudah digunakan.
 
-Follow the Railway [guide to deploy your Gin projects](https://docs.railway.com/guides/gin).
+Ikuti [panduan Railway untuk men-deploy proyek Gin Anda](https://docs.railway.com/guides/gin).
 
 ## [Seenode](https://seenode.com)
 
-Seenode is a modern cloud platform designed specifically for developers who want to deploy applications quickly and efficiently. It offers git-based deployment, automatic SSL certificates, built-in databases, and a streamlined interface that gets your Gin applications live in minutes.
+Seenode adalah platform cloud modern yang dirancang khusus untuk pengembang yang ingin men-deploy aplikasi dengan cepat dan efisien. Platform ini menawarkan deployment berbasis git, sertifikat SSL otomatis, database bawaan, dan antarmuka sederhana yang membuat aplikasi Gin Anda aktif dalam hitungan menit.
 
-Follow the Seenode [guide to deploy your Gin projects](https://seenode.com/docs/frameworks/go/gin).
+Ikuti [panduan Seenode untuk men-deploy proyek Gin Anda](https://seenode.com/docs/frameworks/go/gin).
 
 ## [Koyeb](https://www.koyeb.com)
 
-Koyeb is a developer-friendly serverless platform to deploy apps globally with git-based deployment, TLS encryption, native autoscaling, a global edge network, and built-in service mesh & discovery.
+Koyeb adalah platform serverless yang ramah pengembang untuk men-deploy aplikasi secara global dengan deployment berbasis git, enkripsi TLS, autoscaling native, jaringan edge global, serta service mesh & discovery bawaan.
 
-Follow the Koyeb [guide to deploy your Gin projects](https://www.koyeb.com/tutorials/deploy-go-gin-on-koyeb).
+Ikuti [panduan Koyeb untuk men-deploy proyek Gin Anda](https://www.koyeb.com/tutorials/deploy-go-gin-on-koyeb).
 
 ## [Qovery](https://www.qovery.com)
 
-Qovery provides free Cloud hosting with databases, SSL, a global CDN, and automatic deploys with Git.
+Qovery menyediakan hosting Cloud gratis dengan database, SSL, CDN global, dan deployment otomatis dengan Git.
 
-See [Qovery](https://hub.qovery.com/guides/getting-started/deploy-your-first-application/) for more information.
+Lihat [Qovery](https://hub.qovery.com/guides/getting-started/deploy-your-first-application/) untuk informasi lebih lanjut.
 
 ## [Render](https://render.com)
 
-Render is a modern cloud platform that offers native support for Go, fully managed SSL, databases, zero-downtime deploys, HTTP/2, and websocket support.
+Render adalah platform cloud modern yang menawarkan dukungan native untuk Go, SSL yang dikelola sepenuhnya, database, deployment tanpa downtime, HTTP/2, dan dukungan WebSocket.
 
-Follow the Render [guide to deploying Gin projects](https://render.com/docs/deploy-go-gin).
+Ikuti [panduan Render untuk men-deploy proyek Gin](https://render.com/docs/deploy-go-gin).
 
 ## [Google App Engine](https://cloud.google.com/appengine/)
 
-GAE has two ways to deploy Go applications. The standard environment is easier to use but less customizable and prevents [syscalls](https://github.com/gin-gonic/gin/issues/1639) for security reasons. The flexible environment can run any framework or library.
+GAE memiliki dua cara untuk men-deploy aplikasi Go. Lingkungan standar lebih mudah digunakan tetapi kurang dapat disesuaikan dan mencegah [syscall](https://github.com/gin-gonic/gin/issues/1639) karena alasan keamanan. Lingkungan fleksibel dapat menjalankan framework atau pustaka apa pun.
 
-Learn more and pick your preferred environment at [Go on Google App Engine](https://cloud.google.com/appengine/docs/go/).
+Pelajari lebih lanjut dan pilih lingkungan yang Anda inginkan di [Go di Google App Engine](https://cloud.google.com/appengine/docs/go/).
 
 ## Self Hosted
 

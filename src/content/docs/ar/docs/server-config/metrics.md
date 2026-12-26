@@ -6,39 +6,9 @@ sidebar:
 
 يتيح لك كشف مقاييس التطبيق مراقبة معدلات الطلبات والتأخيرات ومعدلات الأخطاء واستخدام الموارد في الإنتاج. [Prometheus](https://prometheus.io/) هو نظام المراقبة الأكثر شيوعاً المستخدم مع تطبيقات Go.
 
-## استخدام gin-contrib/openmetrics
-
-يوفر وسيط [gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) نقطة نهاية مقاييس Prometheus جاهزة للاستخدام:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## مقاييس Prometheus مخصصة
 
-لمزيد من التحكم، استخدم مكتبة [prometheus/client_golang](https://github.com/prometheus/client_golang) مباشرة:
+استخدم مكتبة [prometheus/client_golang](https://github.com/prometheus/client_golang) لتعريف مقاييسك الخاصة وكشفها:
 
 ```go
 package main

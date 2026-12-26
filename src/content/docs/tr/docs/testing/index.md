@@ -10,7 +10,9 @@ sidebar:
 
 ### Hata ayıklama çıktısını bastırma
 
-Testlerinizde yönlendiriciyi oluşturmadan önce `gin.SetMode(gin.TestMode)` çağrısı yapın. Bu, Gin'in varsayılan olarak yazdırdığı hata ayıklama düzeyindeki rota kayıt loglarını bastırarak test çıktınızı temiz tutar. Bunu `TestMain`'e yerleştirerek paketteki tüm testlere uygulanmasını sağlayabilirsiniz:
+v1.13'ten itibaren Gin, `go test` altında otomatik olarak test modunu kullanır. Bu, Gin'in varsayılan olarak yazdırdığı hata ayıklama düzeyindeki rota kayıt loglarını bastırır ve test çıktınızı temiz tutar; bu nedenle `gin.SetMode(gin.TestMode)` çağrısı isteğe bağlıdır.
+
+`GIN_MODE` ortam değişkeninin ayarlanmış olması bunun istisnasıdır: Gin bu durumda o modu kullanır. Her zaman test modunu kullanmak için veya daha eski bir sürüm kullanıyorsanız, yönlendiriciyi oluşturmadan önce `gin.SetMode` çağrısı yapın. Bunu `TestMain`'e yerleştirerek paketteki tüm testlere uygulanmasını sağlayabilirsiniz:
 
 ```go
 func TestMain(m *testing.M) {
