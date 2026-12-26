@@ -61,6 +61,10 @@ curl http://localhost:8080/
 # => ohai
 ```
 
+:::note
+Desde la v1.13, `gin.Recovery()` también añade el panic recuperado a `c.Errors`. Con `gin.CustomRecovery()`, tu handler lo controla: llama a `c.Error()` dentro de él si quieres registrar el panic. La excepción es una conexión de cliente interrumpida: en ese caso, Gin añade el error por sí mismo y no llama a tu handler. Solo el middleware registrado antes del middleware de recuperación puede leer esta entrada después de `c.Next()`, porque un panic omite el resto de cualquier middleware registrado después.
+:::
+
 ## Ver también
 
 - [Middleware personalizado](/es/docs/middleware/custom-middleware/)

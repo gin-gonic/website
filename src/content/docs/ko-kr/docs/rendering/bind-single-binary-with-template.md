@@ -75,4 +75,4 @@ func loadTemplate() (*template.Template, error) {
 }
 ```
 
-완전한 예제는 [assets-in-binary/example01](https://github.com/gin-gonic/examples/tree/master/assets-in-binary/example01) 디렉토리에서 확인하세요.
+완전한 예제는 [assets-in-binary](https://github.com/gin-gonic/examples/tree/master/assets-in-binary) 디렉토리에서 확인하세요.

@@ -61,6 +61,10 @@ curl http://localhost:8080/
 # => ohai
 ```
 
+:::note
+自 v1.13 起，`gin.Recovery()` 还会将捕获的 panic 添加到 `c.Errors`。使用 `gin.CustomRecovery()` 时，则由你的处理函数决定：如果要记录 panic，请在其中调用 `c.Error()`。唯一的例外是客户端连接中断，此时 Gin 会自行添加错误，并且不会调用你的处理函数。只有在 recovery 中间件之前注册的中间件，才能在 `c.Next()` 之后读到这条错误，因为 panic 会跳过在其后注册的中间件尚未执行的部分。
+:::
+
 ## 另请参阅
 
 - [自定义中间件](/zh-cn/docs/middleware/custom-middleware/)
