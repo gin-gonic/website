@@ -4,44 +4,44 @@ sidebar:
   order: 0
 ---
 
-Go [build tags](https://pkg.go.dev/go/build#hdr-Build_Constraints) (also called build constraints) are directives that tell the Go compiler to include or exclude files during compilation. Gin uses build tags to let you swap out internal implementations or disable optional features at compile time, without changing any application code.
+Goの[ビルドタグ](https://pkg.go.dev/go/build#hdr-Build_Constraints)（ビルド制約とも呼ばれます）は、コンパイル時にファイルを含めるか除外するかをGoコンパイラに指示するディレクティブです。Ginはビルドタグを使用しており、アプリケーションコードを変更せずに、コンパイル時に内部実装を差し替えたり、オプション機能を無効にしたりできます。
 
-This is useful in several scenarios:
+これは次のような場面で役立ちます：
 
-- **Performance optimization** -- Replace the default `encoding/json` package with a faster third-party encoder to speed up JSON serialization in your API.
-- **Binary size reduction** -- Strip out features you do not use, such as MsgPack rendering, to produce a smaller compiled binary.
-- **Deployment tuning** -- Choose different encoders for different environments (e.g., a high-throughput production build vs. a standard development build).
+- **パフォーマンスの最適化** -- デフォルトの`encoding/json`パッケージをより高速なサードパーティ製エンコーダーに置き換えて、APIのJSONシリアライズを高速化します。
+- **バイナリサイズの削減** -- MsgPackレンダリングなど使用しない機能を取り除き、コンパイル後のバイナリを小さくします。
+- **デプロイの調整** -- 環境ごとに異なるエンコーダーを選択します（例：高スループットの本番ビルドと標準の開発ビルド）。
 
-Build tags are passed to the Go toolchain with the `-tags` flag:
+ビルドタグは`-tags`フラグでGoツールチェーンに渡します：
 
 ```sh
 go build -tags=<tag_name> .
 ```
 
-You can combine multiple tags by separating them with commas:
+カンマで区切ると、複数のタグを組み合わせることができます：
 
 ```sh
 go build -tags=nomsgpack,go_json .
 ```
 
-### Available build tags
+### 利用可能なビルドタグ
 
-| Tag | Effect |
+| タグ | 効果 |
 |---|---|
-| `go_json` | Replaces `encoding/json` with [go-json](https://github.com/goccy/go-json) |
-| `jsoniter` | Replaces `encoding/json` with [jsoniter](https://github.com/json-iterator/go) |
+| `go_json` | `encoding/json`を[go-json](https://github.com/goccy/go-json)に置き換えます |
+| `jsoniter` | `encoding/json`を[jsoniter](https://github.com/json-iterator/go)に置き換えます |
 | `sonic` | `encoding/json`を[sonic](https://github.com/bytedance/sonic)に置き換えます（amd64とarm64で高速化） |
-| `nomsgpack` | Disables MsgPack rendering support |
+| `nomsgpack` | MsgPackレンダリングのサポートを無効にします |
 | `validator_novalidatefn` | `validateFn`バリデーションルールを無効にしてバイナリサイズを削減します（v1.13+） |
 
 :::note
-Build tags only affect how Gin is compiled. Your application code (route handlers, middleware, etc.) does not need to change when you switch tags.
+ビルドタグが影響するのは、Ginのコンパイル方法だけです。タグを切り替えても、アプリケーションコード（ルートハンドラ、ミドルウェアなど）を変更する必要はありません。
 :::
 
-## In this section
+## このセクションの内容
 
-The pages below cover each build tag in detail:
+以下のページで、各ビルドタグを詳しく説明します：
 
-- [**Build with JSON replacement**](./json-replacement/) -- Replace the default JSON encoder with go-json, jsoniter, or sonic for faster serialization.
-- [**Build without MsgPack**](./nomsgpack/) -- Disable MsgPack rendering with the `nomsgpack` build tag to reduce binary size.
+- [**JSON置き換えでビルド**](./json-replacement/) -- デフォルトのJSONエンコーダーをgo-json、jsoniter、またはsonicに置き換えて、シリアライズを高速化します。
+- [**MsgPackなしでビルド**](./nomsgpack/) -- `nomsgpack`ビルドタグでMsgPackレンダリングを無効にし、バイナリサイズを削減します。
 - [**validateFnルールなしでのビルド**](./without-validatefn/) -- `validator_novalidatefn`ビルドタグで`validateFn`ルールを無効にし、バイナリサイズを削減します（v1.13+）。

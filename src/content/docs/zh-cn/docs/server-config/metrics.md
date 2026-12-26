@@ -6,7 +6,7 @@ sidebar:
 
 暴露应用指标允许你在生产环境中监控请求速率、延迟、错误率和资源使用情况。[Prometheus](https://prometheus.io/) 是与 Go 应用一起使用的最常见监控系统。
 
-## Custom Prometheus metrics
+## 自定义 Prometheus 指标
 
 使用 [prometheus/client_golang](https://github.com/prometheus/client_golang) 库定义并暴露你自己的指标：
 
@@ -76,23 +76,23 @@ func main() {
 ```
 
 :::note
-Use `c.FullPath()` (e.g., `/user/:id`) instead of `c.Request.URL.Path` (e.g., `/user/123`) for the path label. This prevents high-cardinality labels that can overwhelm Prometheus.
+路径标签请使用 `c.FullPath()`（例如 `/user/:id`），而不是 `c.Request.URL.Path`（例如 `/user/123`）。这样可以避免产生可能压垮 Prometheus 的高基数标签。
 :::
 
-## Key metrics to monitor
+## 需要监控的关键指标
 
-For a production Gin application, track these metrics:
+对于生产环境中的 Gin 应用，请跟踪以下指标：
 
-| Metric | Type | Purpose |
+| 指标 | 类型 | 用途 |
 |--------|------|---------|
-| `http_requests_total` | Counter | Total request count by method, path, status |
-| `http_request_duration_seconds` | Histogram | Request latency distribution |
-| `http_requests_in_flight` | Gauge | Currently processing requests |
-| `http_response_size_bytes` | Histogram | Response body sizes |
+| `http_requests_total` | Counter | 按方法、路径和状态统计的请求总数 |
+| `http_request_duration_seconds` | Histogram | 请求延迟分布 |
+| `http_requests_in_flight` | Gauge | 当前正在处理的请求数 |
+| `http_response_size_bytes` | Histogram | 响应体大小 |
 
-## Serving metrics on a separate port
+## 在单独的端口上提供指标
 
-In production, serve metrics on a separate port to keep them internal:
+在生产环境中，请在单独的端口上提供指标，使其仅供内部访问：
 
 ```go
 package main
@@ -122,11 +122,11 @@ func main() {
 }
 ```
 
-This way, you can expose port 8080 publicly while keeping port 9090 internal to your infrastructure.
+这样，你可以公开 8080 端口，同时让 9090 端口仅在基础设施内部可用。
 
-## Prometheus scrape configuration
+## Prometheus 抓取配置
 
-Add your application to the Prometheus configuration:
+将你的应用添加到 Prometheus 配置中：
 
 ```yaml
 # prometheus.yml
@@ -137,7 +137,7 @@ scrape_configs:
       - targets: ["localhost:9090"]
 ```
 
-## Testing
+## 测试
 
 ```sh
 # Generate some traffic
@@ -147,7 +147,7 @@ curl http://localhost:8080/ping
 curl http://localhost:9090/metrics
 ```
 
-You should see output like:
+你应该会看到类似如下的输出：
 
 ```
 # HELP http_requests_total Total number of HTTP requests
@@ -160,7 +160,7 @@ http_request_duration_seconds_bucket{method="GET",path="/ping",le="0.005"} 1
 ...
 ```
 
-## See also
+## 另请参阅
 
-- [Health Checks](/zh-cn/docs/server-config/health-check/)
-- [Run multiple service](/zh-cn/docs/server-config/run-multiple-service/)
+- [健康检查](/zh-cn/docs/server-config/health-check/)
+- [运行多个服务](/zh-cn/docs/server-config/run-multiple-service/)

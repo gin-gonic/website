@@ -8,39 +8,39 @@ Ginプロジェクトはあらゆるクラウドプロバイダーに簡単に�
 
 ## [Railway](https://www.railway.com)
 
-Railway is a cutting-edge cloud development platform for deploying, managing, and scaling applications and services. It simplifies your infrastructure stack from servers to observability with a single, scalable, easy-to-use platform.
+Railwayは、アプリケーションやサービスのデプロイ、管理、スケーリングを行うための最先端のクラウド開発プラットフォームです。スケーラブルで使いやすい単一のプラットフォームで、サーバーからオブザーバビリティまでのインフラスタックをシンプルにします。
 
-Follow the Railway [guide to deploy your Gin projects](https://docs.railway.com/guides/gin).
+Railwayの[Ginプロジェクトのデプロイガイド](https://docs.railway.com/guides/gin)に従ってください。
 
 ## [Seenode](https://seenode.com)
 
-Seenode is a modern cloud platform designed specifically for developers who want to deploy applications quickly and efficiently. It offers git-based deployment, automatic SSL certificates, built-in databases, and a streamlined interface that gets your Gin applications live in minutes.
+Seenodeは、アプリケーションを迅速かつ効率的にデプロイしたい開発者向けに設計された、モダンなクラウドプラットフォームです。gitベースのデプロイ、SSL証明書の自動発行、組み込みのデータベース、そしてGinアプリケーションを数分で公開できる洗練されたインターフェースを提供します。
 
-Follow the Seenode [guide to deploy your Gin projects](https://seenode.com/docs/frameworks/go/gin).
+Seenodeの[Ginプロジェクトのデプロイガイド](https://seenode.com/docs/frameworks/go/gin)に従ってください。
 
 ## [Koyeb](https://www.koyeb.com)
 
-Koyeb is a developer-friendly serverless platform to deploy apps globally with git-based deployment, TLS encryption, native autoscaling, a global edge network, and built-in service mesh & discovery.
+Koyebは、アプリをグローバルにデプロイできる開発者向けのサーバーレスプラットフォームです。gitベースのデプロイ、TLS暗号化、ネイティブなオートスケーリング、グローバルなエッジネットワーク、組み込みのサービスメッシュとサービスディスカバリーを備えています。
 
-Follow the Koyeb [guide to deploy your Gin projects](https://www.koyeb.com/tutorials/deploy-go-gin-on-koyeb).
+Koyebの[Ginプロジェクトのデプロイガイド](https://www.koyeb.com/tutorials/deploy-go-gin-on-koyeb)に従ってください。
 
 ## [Qovery](https://www.qovery.com)
 
-Qovery provides free Cloud hosting with databases, SSL, a global CDN, and automatic deploys with Git.
+Qoveryは、データベース、SSL、グローバルCDN、Gitによる自動デプロイを備えた無料のクラウドホスティングを提供します。
 
-See [Qovery](https://hub.qovery.com/guides/getting-started/deploy-your-first-application/) for more information.
+詳細は[Qovery](https://hub.qovery.com/guides/getting-started/deploy-your-first-application/)を参照してください。
 
 ## [Render](https://render.com)
 
-Render is a modern cloud platform that offers native support for Go, fully managed SSL, databases, zero-downtime deploys, HTTP/2, and websocket support.
+Renderは、Goのネイティブサポート、フルマネージドSSL、データベース、ダウンタイムなしのデプロイ、HTTP/2、WebSocketサポートを提供するモダンなクラウドプラットフォームです。
 
-Follow the Render [guide to deploying Gin projects](https://render.com/docs/deploy-go-gin).
+Renderの[Ginプロジェクトのデプロイガイド](https://render.com/docs/deploy-go-gin)に従ってください。
 
 ## [Google App Engine](https://cloud.google.com/appengine/)
 
-GAE has two ways to deploy Go applications. The standard environment is easier to use but less customizable and prevents [syscalls](https://github.com/gin-gonic/gin/issues/1639) for security reasons. The flexible environment can run any framework or library.
+GAEでGoアプリケーションをデプロイする方法は2つあります。スタンダード環境は使いやすい一方でカスタマイズ性が低く、セキュリティ上の理由から[システムコール](https://github.com/gin-gonic/gin/issues/1639)が制限されます。フレキシブル環境では、任意のフレームワークやライブラリを実行できます。
 
-Learn more and pick your preferred environment at [Go on Google App Engine](https://cloud.google.com/appengine/docs/go/).
+詳細を確認して希望する環境を選択するには、[Google App EngineでのGo](https://cloud.google.com/appengine/docs/go/)を参照してください。
 
 ## セルフホスト
 
@@ -52,10 +52,10 @@ Ginプロジェクトのデプロイは、環境変数またはコード内で�
 
 Ginの設定に利用可能な環境変数は以下の通りです：
 
-| Environment Variable | Description                                                                                                                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PORT                 | The TCP port to listen on when starting the Gin server with `router.Run()` (i.e. without any arguments).                                                                                                      |
-| GIN_MODE             | Set to one of `debug`, `release`, or `test`. Handles management of Gin modes, such as when to emit debug outputs. Can also be set in code using `gin.SetMode(gin.ReleaseMode)` or `gin.SetMode(gin.TestMode)` |
+| 環境変数 | 説明 |
+| --- | --- |
+| PORT | `router.Run()`（引数なし）でGinサーバーを起動するときにリッスンするTCPポート。 |
+| GIN_MODE | `debug`、`release`、`test`のいずれかを設定します。デバッグ出力を行うタイミングなど、Ginのモードを管理します。コード内で`gin.SetMode(gin.ReleaseMode)`または`gin.SetMode(gin.TestMode)`を使用して設定することもできます。 |
 
 以下のコードでGinを設定できます。
 

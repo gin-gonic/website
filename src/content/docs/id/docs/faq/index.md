@@ -313,14 +313,14 @@ Lihat dokumentasi [Pengujian](/id/docs/testing/) untuk contoh lebih lanjut.
 
 ### Bagaimana cara mengoptimalkan Gin untuk lalu lintas tinggi?
 
-1. **Use Release Mode**: Set `GIN_MODE=release`
-2. **Disable unnecessary middleware**: Only use what you need
-3. **Use `gin.New()` instead of `gin.Default()`** for manual middleware control
-4. **Connection pooling**: Configure database connection pools (see [Database integration](/id/docs/server-config/database/))
-5. **Caching**: Implement caching for frequently accessed data
-6. **Load balancing**: Use reverse proxy (nginx, HAProxy)
-7. **Profiling**: Use Go's pprof to identify bottlenecks
-8. **Monitoring**: Set up [metrics and monitoring](/id/docs/server-config/metrics/) to track performance
+1. **Gunakan Mode Release**: Atur `GIN_MODE=release`
+2. **Nonaktifkan middleware yang tidak perlu**: Gunakan hanya yang Anda butuhkan
+3. **Gunakan `gin.New()` alih-alih `gin.Default()`** untuk mengontrol middleware secara manual
+4. **Connection pooling**: Konfigurasikan connection pool database (lihat [Integrasi Database](/id/docs/server-config/database/))
+5. **Caching**: Terapkan caching untuk data yang sering diakses
+6. **Load balancing**: Gunakan reverse proxy (nginx, HAProxy)
+7. **Profiling**: Gunakan pprof dari Go untuk menemukan bottleneck
+8. **Pemantauan**: Siapkan [Metrik dan Pemantauan](/id/docs/server-config/metrics/) untuk melacak performa
 
 ### Apakah Gin siap produksi?
 

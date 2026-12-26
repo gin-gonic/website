@@ -12,7 +12,7 @@ Gin mendukung tiga encoder JSON alternatif. Masing-masing mengimplementasikan an
 
 ### go-json
 
-[go-json](https://github.com/goccy/go-json) is a pure-Go JSON encoder that offers significant performance improvements over `encoding/json` while maintaining full compatibility. It works on all platforms and architectures.
+[go-json](https://github.com/goccy/go-json) adalah encoder JSON murni Go yang menawarkan peningkatan performa signifikan dibandingkan `encoding/json` dengan tetap menjaga kompatibilitas penuh. Encoder ini bekerja di semua platform dan arsitektur.
 
 ```sh
 go build -tags=go_json .
@@ -20,7 +20,7 @@ go build -tags=go_json .
 
 ### jsoniter
 
-[jsoniter](https://github.com/json-iterator/go) (json-iterator) is another pure-Go, high-performance JSON library. It is API-compatible with `encoding/json` and provides a flexible configuration system for advanced use cases.
+[jsoniter](https://github.com/json-iterator/go) (json-iterator) adalah pustaka JSON murni Go lainnya yang berperforma tinggi. API-nya kompatibel dengan `encoding/json` dan menyediakan sistem konfigurasi yang fleksibel untuk kasus penggunaan lanjutan.
 
 ```sh
 go build -tags=jsoniter .
@@ -28,7 +28,7 @@ go build -tags=jsoniter .
 
 ### sonic
 
-[sonic](https://github.com/bytedance/sonic) is a blazing-fast JSON encoder developed by ByteDance. It uses JIT compilation and SIMD instructions to achieve maximum throughput, making it the fastest option among the three.
+[sonic](https://github.com/bytedance/sonic) adalah encoder JSON super cepat yang dikembangkan oleh ByteDance. Encoder ini menggunakan kompilasi JIT dan instruksi SIMD untuk mencapai throughput maksimum, sehingga menjadi opsi tercepat di antara ketiganya.
 
 ```sh
 go build -tags=sonic .
@@ -42,11 +42,11 @@ Gin v1.13.0 bergantung pada sonic v1.15.0, yang juga menggunakan mode kompatibil
 
 ## Memilih pengganti
 
-| Encoder | Platform support | Key strength |
+| Encoder | Dukungan platform | Keunggulan utama |
 |---|---|---|
-| `encoding/json` (default) | All | Maximum compatibility, no extra dependency |
-| go-json | All | Good speedup, pure Go, broad compatibility |
-| jsoniter | All | Good speedup, flexible configuration |
+| `encoding/json` (default) | Semua | Kompatibilitas maksimum, tanpa dependensi tambahan |
+| go-json | Semua | Peningkatan kecepatan yang baik, murni Go, kompatibilitas luas |
+| jsoniter | Semua | Peningkatan kecepatan yang baik, konfigurasi fleksibel |
 | sonic | amd64 dan arm64 pada Linux, macOS, dan Windows (hingga Go 1.26 dengan sonic v1.15.0) | Throughput tertinggi melalui JIT dan SIMD |
 
 Untuk sebagian besar aplikasi, **go-json** adalah pilihan yang aman dan efektif -- bekerja di mana saja dan memberikan peningkatan performa yang berarti. Pilih **sonic** ketika Anda membutuhkan throughput JSON maksimum serta platform dan versi Go Anda mendukung akselerasinya. Pilih **jsoniter** jika Anda membutuhkan fitur konfigurasi spesifiknya atau sudah menggunakannya di tempat lain dalam kode Anda.
@@ -63,7 +63,7 @@ go build -tags=go_json -o myapp .
 go tool nm myapp | grep goccy
 ```
 
-The build tag also works with other Go commands:
+Tag build juga dapat digunakan dengan perintah Go lainnya:
 
 ```sh
 go run -tags=go_json .
@@ -71,5 +71,5 @@ go test -tags=go_json ./...
 ```
 
 :::note
-Only use one JSON replacement tag at a time. If you specify multiple JSON tags (e.g., `-tags=go_json,jsoniter`), the behavior is undefined. The `nomsgpack` tag can be safely combined with any JSON replacement tag.
+Gunakan hanya satu tag pengganti JSON pada satu waktu. Jika Anda menentukan beberapa tag JSON (mis., `-tags=go_json,jsoniter`), perilakunya tidak terdefinisi. Tag `nomsgpack` dapat digabungkan dengan aman bersama tag pengganti JSON mana pun.
 :::

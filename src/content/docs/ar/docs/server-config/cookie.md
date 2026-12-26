@@ -4,31 +4,31 @@ sidebar:
   order: 7
 ---
 
-Gin provides helpers to set and read HTTP cookies on the response and request.
+يوفر Gin دوال مساعدة لتعيين ملفات تعريف الارتباط (cookies) الخاصة بـ HTTP في الاستجابة وقراءتها من الطلب.
 
-### `SetCookie` parameters
+### معاملات `SetCookie`
 
-The `c.SetCookie()` method signature is:
+توقيع الدالة `c.SetCookie()` هو:
 
 ```go
 c.SetCookie(name, value string, maxAge int, path, domain string, secure, httpOnly bool)
 ```
 
-| Parameter  | Description |
+| المعامل | الوصف |
 |------------|-------------|
-| `name`     | The cookie name (key). |
-| `value`    | The cookie value. |
-| `maxAge`   | Time-to-live in **seconds**. Set to `-1` to delete the cookie, or `0` to make it a session cookie (deleted when the browser closes). |
-| `path`     | The URL path the cookie is valid for. Use `"/"` to make it available site-wide. |
-| `domain`   | The domain the cookie is scoped to (e.g., `"example.com"`). Use `"localhost"` during development. |
-| `secure`   | When `true`, the cookie is only sent over **HTTPS** connections. **Set this to `true` in production.** |
-| `httpOnly` | When `true`, the cookie is inaccessible to client-side JavaScript (`document.cookie`), which helps prevent XSS attacks. **Set this to `true` in production.** |
+| `name`     | اسم ملف تعريف الارتباط (المفتاح). |
+| `value`    | قيمة ملف تعريف الارتباط. |
+| `maxAge`   | مدة الصلاحية **بالثواني**. عيّنها إلى `-1` لحذف ملف تعريف الارتباط، أو إلى `0` لجعله ملف تعريف ارتباط للجلسة (يُحذف عند إغلاق المتصفح). |
+| `path`     | مسار URL الذي يكون ملف تعريف الارتباط صالحاً له. استخدم `"/"` لإتاحته في الموقع بأكمله. |
+| `domain`   | النطاق الذي يقتصر عليه ملف تعريف الارتباط (مثل `"example.com"`). استخدم `"localhost"` أثناء التطوير. |
+| `secure`   | عندما تكون القيمة `true`، يُرسَل ملف تعريف الارتباط عبر اتصالات **HTTPS** فقط. **عيّنها إلى `true` في الإنتاج.** |
+| `httpOnly` | عندما تكون القيمة `true`، لا يمكن لـ JavaScript من جانب العميل (`document.cookie`) الوصول إلى ملف تعريف الارتباط، مما يساعد على منع هجمات XSS. **عيّنها إلى `true` في الإنتاج.** |
 
-:::tip[Production recommendation]
-For production deployments, set `Secure: true`, `HttpOnly: true`, and `SameSite: Strict` (or `Lax`) to minimize exposure to cross-site request forgery (CSRF) and cross-site scripting (XSS) attacks.
+:::tip[توصية للإنتاج]
+في بيئات الإنتاج، عيّن `Secure: true` و`HttpOnly: true` و`SameSite: Strict` (أو `Lax`) لتقليل التعرض لهجمات تزوير الطلبات عبر المواقع (CSRF) والبرمجة النصية عبر المواقع (XSS).
 :::
 
-### Set and get a cookie
+### تعيين ملف تعريف الارتباط وقراءته
 
 ```go
 import (
@@ -57,7 +57,7 @@ func main() {
 }
 ```
 
-### Try it
+### جرّبها
 
 ```bash
 # First request -- no cookie sent, server sets one
@@ -69,17 +69,17 @@ curl -v --cookie "gin_cookie=test" http://localhost:8080/cookie
 # Server logs: Cookie value: test
 ```
 
-### Delete a cookie
+### حذف ملف تعريف الارتباط
 
-Delete a cookie by setting max age to `-1`.
+احذف ملف تعريف الارتباط بتعيين مدة الصلاحية إلى `-1`.
 
 ```go
 c.SetCookie("gin_cookie", "test", -1, "/", "localhost", false, true)
 ```
 
-### Set cookie via http.Cookie (v1.11+)
+### تعيين ملف تعريف الارتباط عبر http.Cookie (v1.11+)
 
-Gin also supports setting cookies using an `*http.Cookie`, giving access to fields like `Expires`, `MaxAge`, `SameSite`, and `Partitioned`.
+يدعم Gin أيضاً تعيين ملفات تعريف الارتباط باستخدام `*http.Cookie`، مما يتيح الوصول إلى حقول مثل `Expires` و`MaxAge` و`SameSite` و`Partitioned`.
 
 ```go
 import (
@@ -109,6 +109,6 @@ func main() {
 }
 ```
 
-## See also
+## انظر أيضاً
 
-- [Security headers](/ar/docs/middleware/security-headers/)
+- [ترويسات الأمان](/ar/docs/middleware/security-headers/)

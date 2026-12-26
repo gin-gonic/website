@@ -83,12 +83,12 @@ func main() {
 
 本番Ginアプリケーションでは、以下のメトリクスを追跡します：
 
-| Metric | Type | Purpose |
+| メトリクス | 種類 | 目的 |
 |--------|------|---------|
-| `http_requests_total` | Counter | Total request count by method, path, status |
-| `http_request_duration_seconds` | Histogram | Request latency distribution |
-| `http_requests_in_flight` | Gauge | Currently processing requests |
-| `http_response_size_bytes` | Histogram | Response body sizes |
+| `http_requests_total` | Counter | メソッド、パス、ステータスごとの総リクエスト数 |
+| `http_request_duration_seconds` | Histogram | リクエストのレイテンシ分布 |
+| `http_requests_in_flight` | Gauge | 現在処理中のリクエスト数 |
+| `http_response_size_bytes` | Histogram | レスポンスボディのサイズ |
 
 ## 別ポートでのメトリクス配信
 
@@ -137,7 +137,7 @@ scrape_configs:
       - targets: ["localhost:9090"]
 ```
 
-## Testing
+## テスト
 
 ```sh
 # Generate some traffic
@@ -147,7 +147,7 @@ curl http://localhost:8080/ping
 curl http://localhost:9090/metrics
 ```
 
-You should see output like:
+次のような出力が表示されます：
 
 ```
 # HELP http_requests_total Total number of HTTP requests

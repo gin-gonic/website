@@ -117,7 +117,7 @@ Gin memiliki ekosistem middleware yang kaya untuk kebutuhan pengembangan web umu
 - **[gin-contrib](https://github.com/gin-contrib)** - Koleksi middleware resmi termasuk:
   - Autentikasi (JWT, Basic Auth, Sessions)
   - CORS, Rate limiting, Kompresi
-  - Logging, Metrics, Tracing
+  - Logging, Metrik, Tracing
   - Penyajian file statis, Mesin templat
 
 - **[gin-gonic/contrib](https://github.com/gin-gonic/contrib)** - Middleware komunitas tambahan

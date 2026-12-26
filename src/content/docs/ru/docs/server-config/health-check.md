@@ -184,10 +184,10 @@ func (h *HealthChecker) CheckHealth(c *gin.Context) {
 ```
 
 :::note
-Always set a timeout on health check handlers. A hanging database connection should not block the health check indefinitely — return unhealthy instead.
+Всегда задавайте тайм-аут для обработчиков проверки состояния. Зависшее соединение с базой данных не должно бесконечно блокировать проверку — вместо этого верните статус неисправности.
 :::
 
-## Testing
+## Тестирование
 
 ```sh
 # Check liveness
@@ -197,7 +197,7 @@ curl -i http://localhost:8080/healthz
 curl -i http://localhost:8080/readyz
 ```
 
-Expected output:
+Ожидаемый вывод:
 
 ```
 HTTP/1.1 200 OK
@@ -206,7 +206,7 @@ Content-Type: application/json; charset=utf-8
 {"status":"ready"}
 ```
 
-## See also
+## Смотрите также
 
-- [Graceful restart or stop](/ru/docs/server-config/graceful-restart-or-stop/)
-- [Deployment](/ru/docs/deployment/)
+- [Плавная перезагрузка или остановка](/ru/docs/server-config/graceful-restart-or-stop/)
+- [Развёртывание](/ru/docs/deployment/)

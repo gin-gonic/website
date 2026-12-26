@@ -6,7 +6,7 @@ sidebar:
 
 Mengekspos metrik aplikasi memungkinkan Anda memantau tingkat permintaan, latensi, tingkat error, dan penggunaan sumber daya di produksi. [Prometheus](https://prometheus.io/) adalah sistem pemantauan paling umum yang digunakan dengan aplikasi Go.
 
-## Custom Prometheus metrics
+## Metrik Prometheus kustom
 
 Gunakan pustaka [prometheus/client_golang](https://github.com/prometheus/client_golang) untuk mendefinisikan dan mengekspos metrik Anda sendiri:
 
@@ -76,23 +76,23 @@ func main() {
 ```
 
 :::note
-Use `c.FullPath()` (e.g., `/user/:id`) instead of `c.Request.URL.Path` (e.g., `/user/123`) for the path label. This prevents high-cardinality labels that can overwhelm Prometheus.
+Gunakan `c.FullPath()` (mis., `/user/:id`) alih-alih `c.Request.URL.Path` (mis., `/user/123`) untuk label path. Ini mencegah label berkardinalitas tinggi yang dapat membebani Prometheus.
 :::
 
-## Key metrics to monitor
+## Metrik utama yang perlu dipantau
 
-For a production Gin application, track these metrics:
+Untuk aplikasi Gin di produksi, lacak metrik berikut:
 
-| Metric | Type | Purpose |
+| Metrik | Tipe | Tujuan |
 |--------|------|---------|
-| `http_requests_total` | Counter | Total request count by method, path, status |
-| `http_request_duration_seconds` | Histogram | Request latency distribution |
-| `http_requests_in_flight` | Gauge | Currently processing requests |
-| `http_response_size_bytes` | Histogram | Response body sizes |
+| `http_requests_total` | Counter | Jumlah total permintaan berdasarkan metode, path, dan status |
+| `http_request_duration_seconds` | Histogram | Distribusi latensi permintaan |
+| `http_requests_in_flight` | Gauge | Permintaan yang sedang diproses |
+| `http_response_size_bytes` | Histogram | Ukuran body respons |
 
-## Serving metrics on a separate port
+## Menyajikan metrik di port terpisah
 
-In production, serve metrics on a separate port to keep them internal:
+Di produksi, sajikan metrik di port terpisah agar tetap internal:
 
 ```go
 package main
@@ -122,11 +122,11 @@ func main() {
 }
 ```
 
-This way, you can expose port 8080 publicly while keeping port 9090 internal to your infrastructure.
+Dengan cara ini, Anda dapat mengekspos port 8080 ke publik sambil menjaga port 9090 tetap internal di infrastruktur Anda.
 
-## Prometheus scrape configuration
+## Konfigurasi scrape Prometheus
 
-Add your application to the Prometheus configuration:
+Tambahkan aplikasi Anda ke konfigurasi Prometheus:
 
 ```yaml
 # prometheus.yml
@@ -137,7 +137,7 @@ scrape_configs:
       - targets: ["localhost:9090"]
 ```
 
-## Testing
+## Pengujian
 
 ```sh
 # Generate some traffic
@@ -147,7 +147,7 @@ curl http://localhost:8080/ping
 curl http://localhost:9090/metrics
 ```
 
-You should see output like:
+Anda akan melihat output seperti:
 
 ```
 # HELP http_requests_total Total number of HTTP requests
@@ -160,7 +160,7 @@ http_request_duration_seconds_bucket{method="GET",path="/ping",le="0.005"} 1
 ...
 ```
 
-## See also
+## Lihat juga
 
-- [Health Checks](/id/docs/server-config/health-check/)
-- [Run multiple service](/id/docs/server-config/run-multiple-service/)
+- [Pemeriksaan Kesehatan](/id/docs/server-config/health-check/)
+- [Menjalankan beberapa layanan](/id/docs/server-config/run-multiple-service/)

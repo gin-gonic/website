@@ -42,9 +42,9 @@ func main() {
 }
 ```
 
-**Notice:** If you are using a CDN service, you can set the `Engine.TrustedPlatform`
-to skip TrustedProxies check, it has a higher priority than TrustedProxies.
-Look at the example below:
+**주의:** CDN 서비스를 사용하는 경우 `Engine.TrustedPlatform`을 설정하여
+TrustedProxies 검사를 건너뛸 수 있습니다. 이 설정은 TrustedProxies보다 우선순위가 높습니다.
+아래 예제를 참고하세요:
 
 ```go
 import (
