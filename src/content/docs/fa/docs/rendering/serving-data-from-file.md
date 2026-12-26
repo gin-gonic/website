@@ -52,7 +52,7 @@ curl -v http://localhost:8080/download --output report.xlsx
 curl http://localhost:8080/local/file
 ```
 
-برای جریان‌سازی داده‌ها از `io.Reader` (مانند URL راه دور یا محتوای تولید شده به صورت پویا)، به جای آن از `c.DataFromReader()` استفاده کنید. برای جزئیات [ارائه داده از reader](/en/docs/rendering/serving-data-from-reader/) را ببینید.
+برای جریان‌سازی داده‌ها از `io.Reader` (مانند URL راه دور یا محتوای تولید شده به صورت پویا)، به جای آن از `c.DataFromReader()` استفاده کنید. برای جزئیات [ارائه داده از reader](/fa/docs/rendering/serving-data-from-reader/) را ببینید.
 
 :::caution[امنیت: پیمایش مسیر]
 هرگز ورودی کاربر را مستقیماً به `c.File()` یا `c.FileAttachment()` ارسال نکنید. یک مهاجم می‌تواند مسیری مانند `../../etc/passwd` ارائه دهد تا فایل‌های دلخواه روی سرور شما را بخواند. همیشه مسیرهای فایل را اعتبارسنجی و پاکسازی کنید، یا از `c.FileFromFS()` با `http.FileSystem` محدود شده استفاده کنید که دسترسی را به یک دایرکتوری خاص محدود می‌کند.

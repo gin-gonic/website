@@ -316,11 +316,11 @@ Lihat dokumentasi [Pengujian](/id/docs/testing/) untuk contoh lebih lanjut.
 1. **Use Release Mode**: Set `GIN_MODE=release`
 2. **Disable unnecessary middleware**: Only use what you need
 3. **Use `gin.New()` instead of `gin.Default()`** for manual middleware control
-4. **Connection pooling**: Configure database connection pools (see [Database integration](/en/docs/server-config/database/))
+4. **Connection pooling**: Configure database connection pools (see [Database integration](/id/docs/server-config/database/))
 5. **Caching**: Implement caching for frequently accessed data
 6. **Load balancing**: Use reverse proxy (nginx, HAProxy)
 7. **Profiling**: Use Go's pprof to identify bottlenecks
-8. **Monitoring**: Set up [metrics and monitoring](/en/docs/server-config/metrics/) to track performance
+8. **Monitoring**: Set up [metrics and monitoring](/id/docs/server-config/metrics/) to track performance
 
 ### Apakah Gin siap produksi?
 

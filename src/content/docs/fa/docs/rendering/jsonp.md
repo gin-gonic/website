@@ -58,7 +58,7 @@ curl "http://localhost:8080/JSONP"
 
 ## همچنین ببینید
 
-- [رندرینگ XML/JSON/YAML/ProtoBuf](/en/docs/rendering/rendering/)
-- [SecureJSON](/en/docs/rendering/secure-json/)
-- [AsciiJSON](/en/docs/rendering/ascii-json/)
-- [PureJSON](/en/docs/rendering/pure-json/)
+- [رندرینگ XML/JSON/YAML/ProtoBuf](/fa/docs/rendering/rendering/)
+- [SecureJSON](/fa/docs/rendering/secure-json/)
+- [AsciiJSON](/fa/docs/rendering/ascii-json/)
+- [PureJSON](/fa/docs/rendering/pure-json/)

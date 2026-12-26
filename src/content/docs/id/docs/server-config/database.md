@@ -333,6 +333,6 @@ GORM's `Transaction` method handles `Begin`, `Commit`, and `Rollback` automatica
 
 ## See also
 
-- [Custom HTTP configuration](/en/docs/server-config/custom-http-config/)
-- [Custom Middleware](/en/docs/middleware/custom-middleware/)
-- [Using middleware](/en/docs/middleware/using-middleware/)
+- [Custom HTTP configuration](/id/docs/server-config/custom-http-config/)
+- [Custom Middleware](/id/docs/middleware/custom-middleware/)
+- [Using middleware](/id/docs/middleware/using-middleware/)

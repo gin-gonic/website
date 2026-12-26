@@ -239,7 +239,7 @@ c.Header("X-Content-Type-Options", "nosniff")
 
 ## میان‌افزار هدرهای امنیتی
 
-اضافه کردن هدرهای امنیتی یکی از ساده‌ترین و مؤثرترین گام‌های سخت‌سازی است. صفحه کامل [هدرهای امنیتی](/en/docs/middleware/security-headers/) را برای مثال دقیق ببینید. در زیر خلاصه‌ای از هدرهای ضروری آمده است.
+اضافه کردن هدرهای امنیتی یکی از ساده‌ترین و مؤثرترین گام‌های سخت‌سازی است. صفحه کامل [هدرهای امنیتی](/fa/docs/middleware/security-headers/) را برای مثال دقیق ببینید. در زیر خلاصه‌ای از هدرهای ضروری آمده است.
 
 ```go
 func SecurityHeaders() gin.HandlerFunc {
@@ -273,7 +273,7 @@ func SecurityHeaders() gin.HandlerFunc {
 router.SetTrustedProxies([]string{"10.0.0.1", "192.168.1.0/24"})
 ```
 
-صفحه [پروکسی‌های مورد اعتماد](/en/docs/server-config/trusted-proxies/) را برای توضیح کامل و گزینه‌های پیکربندی ببینید.
+صفحه [پروکسی‌های مورد اعتماد](/fa/docs/server-config/trusted-proxies/) را برای توضیح کامل و گزینه‌های پیکربندی ببینید.
 
 ## HTTPS و TLS
 
@@ -289,7 +289,7 @@ func main() {
 }
 ```
 
-صفحه [پشتیبانی از Let's Encrypt](/en/docs/server-config/support-lets-encrypt/) را برای دستورالعمل‌های کامل راه‌اندازی شامل مدیران گواهی سفارشی ببینید.
+صفحه [پشتیبانی از Let's Encrypt](/fa/docs/server-config/support-lets-encrypt/) را برای دستورالعمل‌های کامل راه‌اندازی شامل مدیران گواهی سفارشی ببینید.
 
 :::note
 همیشه HTTPS را با هدر `Strict-Transport-Security` (HSTS) ترکیب کنید تا از حملات تنزل پروتکل جلوگیری شود. وقتی هدر HSTS تنظیم شود، مرورگرها از اتصال از طریق HTTP ساده خودداری خواهند کرد.
@@ -297,8 +297,8 @@ func main() {
 
 ## همچنین ببینید
 
-- [هدرهای امنیتی](/en/docs/middleware/security-headers/)
-- [پروکسی‌های مورد اعتماد](/en/docs/server-config/trusted-proxies/)
-- [پشتیبانی از Let's Encrypt](/en/docs/server-config/support-lets-encrypt/)
-- [میان‌افزار سفارشی](/en/docs/middleware/custom-middleware/)
-- [اتصال و اعتبارسنجی](/en/docs/binding/binding-and-validation/)
+- [هدرهای امنیتی](/fa/docs/middleware/security-headers/)
+- [پروکسی‌های مورد اعتماد](/fa/docs/server-config/trusted-proxies/)
+- [پشتیبانی از Let's Encrypt](/fa/docs/server-config/support-lets-encrypt/)
+- [میان‌افزار سفارشی](/fa/docs/middleware/custom-middleware/)
+- [اتصال و اعتبارسنجی](/fa/docs/binding/binding-and-validation/)

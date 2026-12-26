@@ -208,5 +208,5 @@ Content-Type: application/json; charset=utf-8
 
 ## See also
 
-- [Graceful restart or stop](/en/docs/server-config/graceful-restart-or-stop/)
-- [Deployment](/en/docs/deployment/)
+- [Graceful restart or stop](/zh-cn/docs/server-config/graceful-restart-or-stop/)
+- [Deployment](/zh-cn/docs/deployment/)

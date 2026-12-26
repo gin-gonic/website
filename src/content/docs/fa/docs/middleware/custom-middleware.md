@@ -73,6 +73,6 @@ curl http://localhost:8080/test
 
 ## همچنین ببینید
 
-- [میان‌افزار مدیریت خطا](/en/docs/middleware/error-handling-middleware/)
-- [استفاده از میان‌افزار](/en/docs/middleware/using-middleware/)
+- [میان‌افزار مدیریت خطا](/fa/docs/middleware/error-handling-middleware/)
+- [استفاده از میان‌افزار](/fa/docs/middleware/using-middleware/)
 
