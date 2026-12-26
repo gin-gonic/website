@@ -113,24 +113,24 @@
 </ul>
 <p>Tag build diteruskan ke toolchain Go dengan flag <code dir="auto">-tags</code>:</p>
 <div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.746c4.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#B392F0;--1:#6F42C1">go</span><span style="--0:#E1E4E8;--1:#24292E"> </span><span style="--0:#9ECBFF;--1:#032F62">build</span><span style="--0:#E1E4E8;--1:#24292E"> </span><span style="--0:#79B8FF;--1:#005CC5">-tags=&lt;tag_name&gt;</span><span style="--0:#E1E4E8;--1:#24292E"> </span><span style="--0:#9ECBFF;--1:#032F62">.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="go build -tags=<tag_name> ."><div></div></button></div></figure></div>
-<p>You can combine multiple tags by separating them with commas:</p>
+<p>Anda dapat menggabungkan beberapa tag dengan memisahkannya menggunakan koma:</p>
 <div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#B392F0;--1:#6F42C1">go</span><span style="--0:#E1E4E8;--1:#24292E"> </span><span style="--0:#9ECBFF;--1:#032F62">build</span><span style="--0:#E1E4E8;--1:#24292E"> </span><span style="--0:#79B8FF;--1:#005CC5">-tags=nomsgpack,go_json</span><span style="--0:#E1E4E8;--1:#24292E"> </span><span style="--0:#9ECBFF;--1:#032F62">.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="go build -tags=nomsgpack,go_json ."><div></div></button></div></figure></div>
 <div class="sl-heading-wrapper level-h3"><h3 id="tag-build-yang-tersedia">Tag build yang tersedia</h3><a class="sl-anchor-link" href="#tag-build-yang-tersedia"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tag build yang tersedia”</span></a></div>
 <table>
 <thead>
 <tr>
 <th>Tag</th>
-<th>Effect</th>
+<th>Efek</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code dir="auto">go_json</code></td>
-<td>Replaces <code dir="auto">encoding/json</code> with <a href="https://github.com/goccy/go-json">go-json</a></td>
+<td>Mengganti <code dir="auto">encoding/json</code> dengan <a href="https://github.com/goccy/go-json">go-json</a></td>
 </tr>
 <tr>
 <td><code dir="auto">jsoniter</code></td>
-<td>Replaces <code dir="auto">encoding/json</code> with <a href="https://github.com/json-iterator/go">jsoniter</a></td>
+<td>Mengganti <code dir="auto">encoding/json</code> dengan <a href="https://github.com/json-iterator/go">jsoniter</a></td>
 </tr>
 <tr>
 <td><code dir="auto">sonic</code></td>
@@ -138,7 +138,7 @@
 </tr>
 <tr>
 <td><code dir="auto">nomsgpack</code></td>
-<td>Disables MsgPack rendering support</td>
+<td>Menonaktifkan dukungan rendering MsgPack</td>
 </tr>
 <tr>
 <td><code dir="auto">validator_novalidatefn</code></td>
@@ -154,4 +154,4 @@
 <li><a href="./nomsgpack/"><strong>Build tanpa MsgPack</strong></a> – Nonaktifkan rendering MsgPack dengan tag build <code dir="auto">nomsgpack</code> untuk mengurangi ukuran binary.</li>
 <li><a href="./without-validatefn/"><strong>Build tanpa aturan validateFn</strong></a> – Nonaktifkan aturan <code dir="auto">validateFn</code> dengan build tag <code dir="auto">validator_novalidatefn</code> untuk mengurangi ukuran binary (v1.13+).</li>
 </ul>
-</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/gin-gonic/website/edit/master/src/content/docs/id/docs/build-tags/index.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit halaman</a><p>Terakhir diperbaharui: <time datetime="2026-12-26T08:05:54.000Z">26 Des 2026</time></p></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/id/docs/deployment/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Sebelumnya<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Deployment</span></span></a><a href="/id/docs/build-tags/json-replacement/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Selanjutnya<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Build dengan penggantian JSON</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/gin-gonic/website/edit/master/src/content/docs/id/docs/build-tags/index.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit halaman</a><p>Terakhir diperbaharui: <time datetime="2026-12-26T08:31:19.000Z">26 Des 2026</time></p></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/id/docs/deployment/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Sebelumnya<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Deployment</span></span></a><a href="/id/docs/build-tags/json-replacement/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Selanjutnya<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Build dengan penggantian JSON</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
