@@ -84,3 +84,45 @@ func main() {
   router.Run()
 }
 ```
+
+### Определение схемы запроса (v1.13+)
+
+Когда TLS завершается на прокси, ваше приложение получает обычный HTTP, даже если клиент использовал HTTPS. `c.Scheme()` возвращает исходную схему: `"http"` или `"https"`. Используйте этот метод для построения абсолютных URL или перенаправления на HTTPS.
+
+`SetTrustedProxies` влияет и на этот метод. Если соединение с Gin использует TLS, `c.Scheme()` возвращает `https`. В противном случае он читает такие заголовки, как `X-Forwarded-Proto`, только если запрос пришёл от доверенного прокси. Для недоверенных источников он игнорирует эти заголовки и возвращает `http`.
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // No proxy is trusted. Behind a proxy, pass its address instead:
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# Output: http
+```
+
+С настройками Gin по умолчанию, при которых доверенными считаются все прокси, тот же запрос возвращает `https`: любой клиент может подделать схему.
+
+:::caution
+Ваш прокси должен перезаписывать `X-Forwarded-Proto` и удалять устаревшие заголовки `X-Forwarded-Protocol`, `X-Forwarded-Ssl` и `X-Url-Scheme`. Если он передаёт их без изменений, клиенты по-прежнему могут подделать схему.
+:::
+
+`TrustedPlatform` влияет только на `ClientIP()`. Он не меняет результат `c.Scheme()`, поэтому настраивайте `SetTrustedProxies`, даже если используете CDN.

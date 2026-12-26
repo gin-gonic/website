@@ -1,7 +1,7 @@
 ---
 title: "Configuración del servidor"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin ofrece opciones flexibles de configuración del servidor. Dado que `gin.Engine` implementa la interfaz `http.Handler`, puedes usarlo con el `net/http.Server` estándar de Go para controlar tiempos de espera, TLS y otras configuraciones directamente.
@@ -18,11 +18,12 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }

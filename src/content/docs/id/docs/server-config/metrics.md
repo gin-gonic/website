@@ -6,39 +6,9 @@ sidebar:
 
 Mengekspos metrik aplikasi memungkinkan Anda memantau tingkat permintaan, latensi, tingkat error, dan penggunaan sumber daya di produksi. [Prometheus](https://prometheus.io/) adalah sistem pemantauan paling umum yang digunakan dengan aplikasi Go.
 
-## Using gin-contrib/openmetrics
+## Metrik Prometheus kustom
 
-The [gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) middleware provides a ready-to-use Prometheus metrics endpoint:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
-## Custom Prometheus metrics
-
-For more control, use the [prometheus/client_golang](https://github.com/prometheus/client_golang) library directly:
+Gunakan pustaka [prometheus/client_golang](https://github.com/prometheus/client_golang) untuk mendefinisikan dan mengekspos metrik Anda sendiri:
 
 ```go
 package main
@@ -106,23 +76,23 @@ func main() {
 ```
 
 :::note
-Use `c.FullPath()` (e.g., `/user/:id`) instead of `c.Request.URL.Path` (e.g., `/user/123`) for the path label. This prevents high-cardinality labels that can overwhelm Prometheus.
+Gunakan `c.FullPath()` (mis., `/user/:id`) alih-alih `c.Request.URL.Path` (mis., `/user/123`) untuk label path. Ini mencegah label berkardinalitas tinggi yang dapat membebani Prometheus.
 :::
 
-## Key metrics to monitor
+## Metrik utama yang perlu dipantau
 
-For a production Gin application, track these metrics:
+Untuk aplikasi Gin di produksi, lacak metrik berikut:
 
-| Metric | Type | Purpose |
+| Metrik | Tipe | Tujuan |
 |--------|------|---------|
-| `http_requests_total` | Counter | Total request count by method, path, status |
-| `http_request_duration_seconds` | Histogram | Request latency distribution |
-| `http_requests_in_flight` | Gauge | Currently processing requests |
-| `http_response_size_bytes` | Histogram | Response body sizes |
+| `http_requests_total` | Counter | Jumlah total permintaan berdasarkan metode, path, dan status |
+| `http_request_duration_seconds` | Histogram | Distribusi latensi permintaan |
+| `http_requests_in_flight` | Gauge | Permintaan yang sedang diproses |
+| `http_response_size_bytes` | Histogram | Ukuran body respons |
 
-## Serving metrics on a separate port
+## Menyajikan metrik di port terpisah
 
-In production, serve metrics on a separate port to keep them internal:
+Di produksi, sajikan metrik di port terpisah agar tetap internal:
 
 ```go
 package main
@@ -152,11 +122,11 @@ func main() {
 }
 ```
 
-This way, you can expose port 8080 publicly while keeping port 9090 internal to your infrastructure.
+Dengan cara ini, Anda dapat mengekspos port 8080 ke publik sambil menjaga port 9090 tetap internal di infrastruktur Anda.
 
-## Prometheus scrape configuration
+## Konfigurasi scrape Prometheus
 
-Add your application to the Prometheus configuration:
+Tambahkan aplikasi Anda ke konfigurasi Prometheus:
 
 ```yaml
 # prometheus.yml
@@ -167,7 +137,7 @@ scrape_configs:
       - targets: ["localhost:9090"]
 ```
 
-## Testing
+## Pengujian
 
 ```sh
 # Generate some traffic
@@ -177,7 +147,7 @@ curl http://localhost:8080/ping
 curl http://localhost:9090/metrics
 ```
 
-You should see output like:
+Anda akan melihat output seperti:
 
 ```
 # HELP http_requests_total Total number of HTTP requests
@@ -190,7 +160,7 @@ http_request_duration_seconds_bucket{method="GET",path="/ping",le="0.005"} 1
 ...
 ```
 
-## See also
+## Lihat juga
 
-- [Health Checks](/en/docs/server-config/health-check/)
-- [Run multiple service](/en/docs/server-config/run-multiple-service/)
+- [Pemeriksaan Kesehatan](/id/docs/server-config/health-check/)
+- [Menjalankan beberapa layanan](/id/docs/server-config/run-multiple-service/)

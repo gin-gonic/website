@@ -1,7 +1,7 @@
 ---
 title: "Rendering"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin supports rendering responses in multiple formats including JSON, XML, YAML, ProtoBuf, HTML, and more. Every rendering method follows the same pattern: call a method on `*gin.Context` with an HTTP status code and the data to serialize. Gin handles content-type headers, serialization, and writing the response automatically.
@@ -59,3 +59,4 @@ func main() {
 - [**HTML rendering**](./html-rendering/) -- Render HTML templates with dynamic data
 - [**Multiple templates**](./multiple-template/) -- Use multiple template sets in a single application
 - [**Bind single binary with template**](./bind-single-binary-with-template/) -- Embed templates into your compiled binary
+- [**PDF rendering**](./pdf/) -- Send PDF data with the correct content type (v1.13+)

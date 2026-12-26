@@ -1,7 +1,7 @@
 ---
 title: "İşleme (Rendering)"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin, JSON, XML, YAML, ProtoBuf, HTML ve daha fazlası dahil olmak üzere birden fazla formatta yanıt işlemeyi destekler. Her işleme metodu aynı kalıbı izler: `*gin.Context` üzerinde bir HTTP durum kodu ve serileştirilecek veri ile bir metod çağırın. Gin, content-type başlıklarını, serileştirmeyi ve yanıt yazmayı otomatik olarak işler.
@@ -59,3 +59,4 @@ func main() {
 - [**HTML işleme**](./html-rendering/) -- Dinamik veri ile HTML şablonlarını işleme
 - [**Çoklu şablon**](./multiple-template/) -- Tek bir uygulamada birden fazla şablon seti kullanma
 - [**Şablonlu tekli ikili oluşturma**](./bind-single-binary-with-template/) -- Şablonları derlenmiş ikili dosyanıza gömme
+- [**PDF işleme**](./pdf/) -- PDF verisini doğru içerik türüyle gönderin (v1.13+)

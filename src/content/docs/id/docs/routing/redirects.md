@@ -11,7 +11,7 @@ Gin mendukung redirect HTTP (mengirim klien ke URL berbeda) dan redirect router 
 Gunakan `c.Redirect` dengan kode status HTTP yang sesuai untuk mengarahkan klien:
 
 - **301 (`http.StatusMovedPermanently`)** — sumber daya telah pindah secara permanen. Peramban dan mesin pencari memperbarui cache mereka.
-- **302 (`http.StatusFound`)** — redirect sementara. Peramban mengikuti tetapi tidak menyimpan URL baru di cache.
+- **302 (`http.StatusFound`)** — redirect sementara. Peramban mengikuti tetapi tidak menyimpan URL baru di cache. Setelah POST, peramban biasanya beralih ke GET, jadi gunakan untuk mengarahkan pengguna ke halaman hasil.
 - **307 (`http.StatusTemporaryRedirect`)** — seperti 302, tetapi peramban harus mempertahankan metode HTTP asli (berguna untuk redirect POST).
 - **308 (`http.StatusPermanentRedirect`)** — seperti 301, tetapi peramban harus mempertahankan metode HTTP asli.
 
@@ -32,7 +32,7 @@ func main() {
     c.Redirect(http.StatusMovedPermanently, "https://www.google.com/")
   })
 
-  // Redirect dari POST -- gunakan 302 atau 307 untuk mempertahankan perilaku
+  // Redirect from POST to a result page -- browsers follow a 302 with GET
   router.POST("/submit", func(c *gin.Context) {
     c.Redirect(http.StatusFound, "/result")
   })
@@ -74,7 +74,7 @@ curl http://localhost:8080/test
 ```
 
 :::caution
-Saat melakukan redirect dari handler POST, gunakan `302` atau `307` sebagai pengganti `301`. Redirect `301` dapat menyebabkan beberapa browser mengubah metode dari POST ke GET, yang dapat menyebabkan perilaku yang tidak diharapkan.
+Saat melakukan redirect dari handler POST, gunakan `307` atau `308` jika klien harus mengulangi permintaan dengan metode dan body yang sama. Browser biasanya mengubah POST menjadi GET setelah `301` atau `302` dan membuang body-nya. Gunakan `302` hanya jika itu yang Anda inginkan, misalnya untuk menampilkan halaman hasil setelah pengiriman formulir.
 :::
 
 :::tip

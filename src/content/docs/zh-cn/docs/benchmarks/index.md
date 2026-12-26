@@ -71,7 +71,7 @@ sidebar:
 | GorillaMux | 599,496 |
 | GoRestful | 819,704 |
 
-### GitHub API Routes: 203
+### GitHub API 路由：203
 
 | Router | Bytes |
 | :--- | ---: |
@@ -88,7 +88,7 @@ sidebar:
 | GoRestful | 1,270,848 |
 | GorillaMux | 1,319,696 |
 
-### Google+ API Routes: 13
+### Google+ API 路由：13
 
 | Router | Bytes |
 | :--- | ---: |
@@ -105,7 +105,7 @@ sidebar:
 | GorillaMux | 68,000 |
 | GoRestful | 72,536 |
 
-### Parse API Routes: 26
+### Parse API 路由：26
 
 | Router | Bytes |
 | :--- | ---: |

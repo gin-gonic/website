@@ -1,7 +1,7 @@
 ---
 title: "伺服器配置"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin 提供靈活的伺服器配置選項。由於 `gin.Engine` 實作了 `http.Handler` 介面，你可以將其與 Go 的標準 `net/http.Server` 一起使用，直接控制逾時、TLS 和其他設定。
@@ -18,11 +18,12 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }

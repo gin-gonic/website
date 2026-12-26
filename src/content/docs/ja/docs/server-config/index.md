@@ -1,7 +1,7 @@
 ---
 title: "サーバー設定"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Ginは柔軟なサーバー設定オプションを提供しています。`gin.Engine`は`http.Handler`インターフェースを実装しているため、Goの標準`net/http.Server`と組み合わせてタイムアウト、TLS、その他の設定を直接制御できます。
@@ -18,11 +18,12 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }

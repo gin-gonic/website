@@ -1,7 +1,7 @@
 ---
 title: "تكوين الخادم"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 يوفر Gin خيارات تكوين خادم مرنة. نظراً لأن `gin.Engine` ينفّذ واجهة `http.Handler`، يمكنك استخدامه مع `net/http.Server` القياسي في Go للتحكم في المهل الزمنية وTLS والإعدادات الأخرى مباشرة.
@@ -18,11 +18,12 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }

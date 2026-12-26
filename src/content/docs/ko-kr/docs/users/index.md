@@ -17,7 +17,7 @@ Gin은 모든 규모의 기업과 오픈소스 프로젝트에서 프로덕션�
 - [cds](https://github.com/ovh/cds): 엔터프라이즈급 지속적 배포 및 DevOps 자동화 오픈소스 플랫폼.
 - [drone](https://github.com/harness/drone): Go로 구축된 컨테이너 네이티브 지속적 배포 플랫폼.
 - [go-admin](https://github.com/GoAdminGroup/go-admin): Go를 위한 데이터 시각화 및 관리자 패널 프레임워크.
-- [room](https://github.com/andreimerlescu/room): A drop in _waiting room_ middleware for high throughput web applications.
+- [room](https://github.com/andreimerlescu/room): 처리량이 많은 웹 애플리케이션을 위한, 바로 적용할 수 있는 _대기실_ 미들웨어.
 
 ## 프로젝트 제출
 

@@ -52,15 +52,28 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }
 ```
+
+## Başlık okuma zaman aşımı (v1.13+)
+
+Yalnızca sunucunun istek başlıklarını ne kadar bekleyeceğini sınırlamanız gerekiyorsa kendi `http.Server`'ınıza ihtiyacınız yoktur. `Run`, `RunTLS`, `RunUnix` ve `RunListener` ile başlatılan sunuculara uygulanan `Engine.ReadHeaderTimeout` değerini ayarlayın:
+
+```go
+router := gin.Default()
+router.ReadHeaderTimeout = 5 * time.Second
+router.Run(":8080")
+```
+
+Varsayılan değer 10 saniyedir ve Slowloris saldırılarına karşı korur. Sıfır veya negatif değer de varsayılanı kullanır; bu nedenle zaman aşımını bu şekilde devre dışı bırakamazsınız. Gin bu ayarı kendi oluşturduğunuz `http.Server`'a uygulamaz: yukarıdaki örnekte olduğu gibi onun `ReadHeaderTimeout` alanını ayarlayın.
 
 ## Test et
 

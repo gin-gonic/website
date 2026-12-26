@@ -1,7 +1,7 @@
 ---
 title: "Binding"
 sidebar:
-  order: 4
+  order: 0
 ---
 
 Gin provides a powerful binding system that parses request data into Go structs and validates it automatically. Instead of manually calling `c.PostForm()` or reading `c.Request.Body`, you define a struct with tags and let Gin do the work.

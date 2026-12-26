@@ -52,15 +52,28 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }
 ```
+
+## Header read timeout (v1.13+)
+
+If you only need to limit how long the server waits for request headers, you do not need your own `http.Server`. Set `Engine.ReadHeaderTimeout`, which applies to servers started with `Run`, `RunTLS`, `RunUnix`, and `RunListener`:
+
+```go
+router := gin.Default()
+router.ReadHeaderTimeout = 5 * time.Second
+router.Run(":8080")
+```
+
+The default is 10 seconds, which protects against Slowloris attacks. Zero or a negative value also uses the default, so you cannot disable the timeout this way. Gin does not apply this setting to an `http.Server` you create yourself: set its `ReadHeaderTimeout` field, as in the example above.
 
 ## Test it
 

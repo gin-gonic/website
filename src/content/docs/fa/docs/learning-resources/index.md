@@ -52,7 +52,7 @@ sidebar:
     <div class="video-container">
       <video controls width="100%">
         <source src="https://github.com/user-attachments/assets/23468aab-a032-4326-9d05-84de86c9128c" type="video/mp4">
-        Your browser does not support the video tag.
+        مرورگر شما از تگ video پشتیبانی نمی‌کند.
       </video>
       <p class="video-caption">معرفی مختصر پلتفرم Go Interview Practice</p>
     </div>
