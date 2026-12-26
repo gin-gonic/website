@@ -8,7 +8,7 @@ sidebar:
 
 ## Предварительные требования
 
-- **Версия Go**: Gin требует [Go](https://go.dev/) версии [1.25](https://go.dev/doc/devel/release#go1.25) или выше
+- **Версия Go**: Gin требует [Go](https://go.dev/) версии [1.26](https://go.dev/doc/devel/release#go1.26.0) или выше
 - Убедитесь, что Go находится в вашем `PATH` и доступен из терминала. Для помощи по установке Go [смотрите официальную документацию](https://go.dev/doc/install).
 
 ---

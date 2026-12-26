@@ -8,7 +8,7 @@ sidebar:
 
 ## پیش‌نیازها
 
-- **نسخه Go**: Gin به [Go](https://go.dev/) نسخه [1.25](https://go.dev/doc/devel/release#go1.25) یا بالاتر نیاز دارد
+- **نسخه Go**: Gin به [Go](https://go.dev/) نسخه [1.26](https://go.dev/doc/devel/release#go1.26.0) یا بالاتر نیاز دارد
 - مطمئن شوید Go در `PATH` شما قرار دارد و از ترمینال قابل استفاده است. برای کمک در نصب Go، [مستندات رسمی را ببینید](https://go.dev/doc/install).
 
 ---

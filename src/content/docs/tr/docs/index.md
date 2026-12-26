@@ -31,7 +31,7 @@ Gin, Express.js tarzı yönlendirmenin basitliğini Go'nun performans özellikle
 
 ### Ön Koşullar
 
-- **Go sürümü**: Gin, [Go](https://go.dev/) sürüm [1.25](https://go.dev/doc/devel/release#go1.25) veya üstünü gerektirir
+- **Go sürümü**: Gin, [Go](https://go.dev/) sürüm [1.26](https://go.dev/doc/devel/release#go1.26.0) veya üstünü gerektirir
 - **Temel Go bilgisi**: Go sözdizimi ve paket yönetimi hakkında bilgi sahibi olmak faydalıdır
 
 ### Kurulum

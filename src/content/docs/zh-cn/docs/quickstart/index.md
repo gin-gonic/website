@@ -8,7 +8,7 @@ sidebar:
 
 ## 前置条件
 
-- **Go 版本**：Gin 需要 [Go](https://go.dev/) [1.25](https://go.dev/doc/devel/release#go1.25) 或更高版本
+- **Go 版本**：Gin 需要 [Go](https://go.dev/) [1.26](https://go.dev/doc/devel/release#go1.26.0) 或更高版本
 - 确认 Go 在你的 `PATH` 中并且可以从终端使用。有关 Go 安装帮助，[请参阅官方文档](https://go.dev/doc/install)。
 
 ---
