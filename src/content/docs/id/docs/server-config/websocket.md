@@ -6,17 +6,17 @@ sidebar:
 
 Gin tidak menyertakan implementasi WebSocket bawaan, tetapi terintegrasi dengan mulus dengan paket [gorilla/websocket](https://github.com/gorilla/websocket). Karena handler Gin menerima `http.ResponseWriter` dan `*http.Request` yang mendasari, Anda dapat meng-upgrade rute Gin mana pun ke koneksi WebSocket dengan usaha minimal.
 
-## Installation
+## Instalasi
 
-Install the `gorilla/websocket` package:
+Instal paket `gorilla/websocket`:
 
 ```bash
 go get github.com/gorilla/websocket
 ```
 
-## Basic Echo Server
+## Server Echo Dasar
 
-The simplest WebSocket server reads a message from the client and echoes it back. This is a good starting point for understanding the upgrade process.
+Server WebSocket paling sederhana membaca pesan dari klien lalu mengirimkannya kembali. Ini adalah titik awal yang baik untuk memahami proses upgrade.
 
 ```go
 package main
@@ -66,9 +66,9 @@ func main() {
 }
 ```
 
-## Chat Broadcast Example
+## Contoh Siaran Chat
 
-A more practical example: a simple chat server that broadcasts every incoming message to all connected clients.
+Contoh yang lebih praktis: server chat sederhana yang menyiarkan setiap pesan masuk ke semua klien yang terhubung.
 
 ```go
 package main
@@ -149,11 +149,11 @@ func main() {
 }
 ```
 
-> **Note:** The broadcast example above writes to multiple connections while holding a read lock. For production use, consider sending messages through a channel per client to avoid blocking the broadcast loop on a slow connection. See the [gorilla/websocket chat example](https://github.com/gorilla/websocket/tree/main/examples/chat) for a production-ready pattern.
+> **Catatan:** Contoh siaran di atas menulis ke beberapa koneksi sambil memegang read lock. Untuk penggunaan produksi, pertimbangkan mengirim pesan melalui satu channel per klien agar koneksi yang lambat tidak memblokir loop siaran. Lihat [contoh chat gorilla/websocket](https://github.com/gorilla/websocket/tree/main/examples/chat) untuk pola yang siap produksi.
 
-## Connection Upgrade and Configuration
+## Upgrade dan Konfigurasi Koneksi
 
-The `websocket.Upgrader` controls how HTTP connections are upgraded to WebSocket. Key fields:
+`websocket.Upgrader` mengontrol cara koneksi HTTP di-upgrade ke WebSocket. Field utama:
 
 ```go
 var upgrader = websocket.Upgrader{
@@ -174,7 +174,7 @@ var upgrader = websocket.Upgrader{
 }
 ```
 
-You can also set response headers during the upgrade:
+Anda juga dapat mengatur header respons saat proses upgrade:
 
 ```go
 func handleWebSocket(c *gin.Context) {
@@ -191,11 +191,11 @@ func handleWebSocket(c *gin.Context) {
 }
 ```
 
-## Best Practices
+## Praktik Terbaik
 
-### Ping/Pong for Connection Health
+### Ping/Pong untuk Kesehatan Koneksi
 
-WebSocket connections can go stale silently. Use ping/pong frames to detect dead connections:
+Koneksi WebSocket dapat terputus tanpa pemberitahuan. Gunakan frame ping/pong untuk mendeteksi koneksi yang mati:
 
 ```go
 import "time"
@@ -240,44 +240,44 @@ func handleWebSocket(c *gin.Context) {
 }
 ```
 
-### Connection Cleanup
+### Pembersihan Koneksi
 
-Always close connections and release resources when done:
+Selalu tutup koneksi dan lepaskan sumber daya setelah selesai:
 
-- Use `defer conn.Close()` immediately after a successful upgrade.
-- Remove connections from any shared data structures (such as the hub in the chat example) when the read loop exits.
-- Set read and write deadlines to prevent goroutine leaks from idle connections.
+- Gunakan `defer conn.Close()` segera setelah upgrade berhasil.
+- Hapus koneksi dari semua struktur data bersama (seperti hub dalam contoh chat) saat loop pembacaan berakhir.
+- Tetapkan batas waktu baca dan tulis untuk mencegah kebocoran goroutine dari koneksi yang menganggur.
 
-### Concurrent Writes
+### Penulisan Bersamaan
 
-The `gorilla/websocket` package does **not** support concurrent writes to a single connection. If multiple goroutines need to write, serialize access with one of these approaches:
+Paket `gorilla/websocket` **tidak** mendukung penulisan bersamaan ke satu koneksi. Jika beberapa goroutine perlu menulis, serialkan akses dengan salah satu pendekatan berikut:
 
-- **Mutex:** Protect writes with a `sync.Mutex`.
-- **Channel:** Funnel all outgoing messages through a single channel consumed by one writer goroutine.
+- **Mutex:** Lindungi penulisan dengan `sync.Mutex`.
+- **Channel:** Salurkan semua pesan keluar melalui satu channel yang dikonsumsi oleh satu goroutine penulis.
 
-The channel approach is generally preferred because it naturally handles back-pressure and keeps the writing logic in one place.
+Pendekatan channel umumnya lebih disukai karena secara alami menangani back-pressure dan menjaga logika penulisan di satu tempat.
 
-## Testing
+## Pengujian
 
-### Using wscat
+### Menggunakan wscat
 
-[wscat](https://github.com/websockets/wscat) is a command-line WebSocket client. Install it with npm:
+[wscat](https://github.com/websockets/wscat) adalah klien WebSocket baris perintah. Instal dengan npm:
 
 ```bash
 npm install -g wscat
 ```
 
-Connect to your server:
+Hubungkan ke server Anda:
 
 ```bash
 wscat -c ws://localhost:8080/ws
 ```
 
-Type a message and press Enter. The echo server will send it back.
+Ketik pesan lalu tekan Enter. Server echo akan mengirimkannya kembali.
 
-### Using curl
+### Menggunakan curl
 
-curl 7.86+ supports WebSocket. Send a message to the echo server:
+curl 7.86+ mendukung WebSocket. Hubungkan ke server echo:
 
 ```bash
 curl --include \
@@ -289,11 +289,11 @@ curl --include \
   http://localhost:8080/ws
 ```
 
-> For interactive testing, `wscat` is more convenient than curl because it handles the WebSocket framing protocol automatically.
+> Untuk pengujian interaktif, `wscat` lebih praktis daripada curl karena menangani protokol framing WebSocket secara otomatis.
 
-## See Also
+## Lihat juga
 
-- [gorilla/websocket documentation](https://pkg.go.dev/github.com/gorilla/websocket)
-- [gorilla/websocket chat example](https://github.com/gorilla/websocket/tree/main/examples/chat) -- production-ready chat with per-client write goroutines
-- [RFC 6455 -- The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)
-- [Custom HTTP configuration](/id/docs/server-config/custom-http-config/) -- customizing the underlying HTTP server used with Gin
+- [Dokumentasi gorilla/websocket](https://pkg.go.dev/github.com/gorilla/websocket)
+- [Contoh chat gorilla/websocket](https://github.com/gorilla/websocket/tree/main/examples/chat) -- chat siap produksi dengan goroutine penulis per klien
+- [RFC 6455 -- Protokol WebSocket](https://datatracker.ietf.org/doc/html/rfc6455)
+- [Konfigurasi HTTP kustom](/id/docs/server-config/custom-http-config/) -- menyesuaikan server HTTP dasar yang digunakan dengan Gin

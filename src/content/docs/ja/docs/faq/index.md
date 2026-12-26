@@ -123,7 +123,7 @@ See the [Upload file](/ja/docs/routing/upload-file/) documentation for more deta
 
 ### JWTで認証を実装するには？
 
-Use [appleboy/gin-jwt](https://github.com/appleboy/gin-jwt) or implement custom middleware. Here's a minimal example:
+[appleboy/gin-jwt](https://github.com/appleboy/gin-jwt)を使用するか、カスタムミドルウェアを実装します。最小限の例を次に示します：
 
 ```go
 package main
@@ -175,7 +175,7 @@ func AuthMiddleware() gin.HandlerFunc {
 }
 ```
 
-For session-based authentication, see [Session management](/ja/docs/middleware/session-management/).
+セッションベースの認証については、[セッション管理](/ja/docs/middleware/session-management/)を参照してください。
 
 ### リクエストロギングを設定するには？
 
