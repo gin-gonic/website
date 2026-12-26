@@ -10,27 +10,27 @@ sidebar:
 
 開発中の自動ライブリロードには[Air](https://github.com/air-verse/air)を使用します。Airはファイルを監視し、変更が検出されるとアプリケーションを自動的にリビルド/リスタートします。
 
-**Installation:**
+**インストール：**
 
 ```sh
 go install github.com/air-verse/air@latest
 ```
 
-**Setup:**
+**セットアップ：**
 
-Create a `.air.toml` configuration file in your project root:
+プロジェクトのルートに`.air.toml`設定ファイルを作成します：
 
 ```sh
 air init
 ```
 
-Then run `air` in your project directory instead of `go run`:
+次に、プロジェクトディレクトリで`go run`の代わりに`air`を実行します：
 
 ```sh
 air
 ```
 
-Air will watch your `.go` files and automatically rebuild/restart your Gin application on changes. See the [Air documentation](https://github.com/air-verse/air) for configuration options.
+Airは`.go`ファイルを監視し、変更があるとGinアプリケーションを自動的にリビルドして再起動します。設定オプションについては、[Airのドキュメント](https://github.com/air-verse/air)を参照してください。
 
 ### GinでCORSを処理するには？
 
@@ -70,11 +70,11 @@ func main() {
 }
 ```
 
-For a complete security overview, see [Security best practices](/ja/docs/middleware/security-guide/).
+セキュリティの全体像については、[セキュリティのベストプラクティス](/ja/docs/middleware/security-guide/)を参照してください。
 
 ### 静的ファイルを配信するには？
 
-Use `Static()` or `StaticFS()` to serve static files:
+静的ファイルを配信するには、`Static()`または`StaticFS()`を使用します：
 
 ```go
 func main() {
@@ -93,11 +93,11 @@ func main() {
 }
 ```
 
-See [Serving data from file](/ja/docs/rendering/serving-data-from-file/) for more details.
+詳細は[ファイルからのデータ配信](/ja/docs/rendering/serving-data-from-file/)を参照してください。
 
 ### ファイルアップロードを処理するには？
 
-Use `FormFile()` for single files or `MultipartForm()` for multiple files:
+単一のファイルには`FormFile()`を、複数のファイルには`MultipartForm()`を使用します：
 
 ```go
 // Single file upload
@@ -119,11 +119,11 @@ r.POST("/upload-multiple", func(c *gin.Context) {
 })
 ```
 
-See the [Upload file](/ja/docs/routing/upload-file/) documentation for more details.
+詳細は[ファイルアップロード](/ja/docs/routing/upload-file/)のドキュメントを参照してください。
 
 ### JWTで認証を実装するには？
 
-Use [appleboy/gin-jwt](https://github.com/appleboy/gin-jwt) or implement custom middleware. Here's a minimal example:
+[appleboy/gin-jwt](https://github.com/appleboy/gin-jwt)を使用するか、カスタムミドルウェアを実装します。最小限の例を次に示します：
 
 ```go
 package main
@@ -175,13 +175,13 @@ func AuthMiddleware() gin.HandlerFunc {
 }
 ```
 
-For session-based authentication, see [Session management](/ja/docs/middleware/session-management/).
+セッションベースの認証については、[セッション管理](/ja/docs/middleware/session-management/)を参照してください。
 
 ### リクエストロギングを設定するには？
 
-Gin includes a default logger middleware via `gin.Default()`. For structured JSON logging in production, see [Structured logging](/ja/docs/logging/structured-logging/).
+Ginには、`gin.Default()`で有効になるデフォルトのロガーミドルウェアが含まれています。本番環境での構造化JSONロギングについては、[構造化ロギング](/ja/docs/logging/structured-logging/)を参照してください。
 
-For basic log customization:
+基本的なログのカスタマイズ：
 
 ```go
 r := gin.New()
@@ -191,15 +191,15 @@ r.Use(gin.LoggerWithConfig(gin.LoggerConfig{
 r.Use(gin.Recovery())
 ```
 
-See the [Logging](/ja/docs/logging/) section for all options including custom formats, file output, and skipping query strings.
+カスタムフォーマット、ファイル出力、クエリ文字列のスキップなど、すべてのオプションについては[ロギング](/ja/docs/logging/)セクションを参照してください。
 
 ### グレースフルシャットダウンを処理するには？
 
-See [Graceful restart or stop](/ja/docs/server-config/graceful-restart-or-stop/) for a complete guide with code examples.
+コード例を含む完全なガイドについては、[グレースフルリスタートまたは停止](/ja/docs/server-config/graceful-restart-or-stop/)を参照してください。
 
 ### "405 Method Not Allowed"の代わりに"404 Not Found"が返されるのはなぜ？
 
-By default, Gin returns 404 for routes that don't support the requested HTTP method. Set `HandleMethodNotAllowed = true` to return 405 instead:
+デフォルトでは、リクエストされたHTTPメソッドをルートがサポートしていない場合、Ginは404を返します。代わりに405を返すには、`HandleMethodNotAllowed = true`を設定します：
 
 ```go
 r := gin.Default()
@@ -221,7 +221,7 @@ Allow: GET
 
 ### クエリパラメータとPOSTデータを一緒にバインドするには？
 
-Use `ShouldBind()` which automatically selects the binding based on content type:
+コンテンツタイプに基づいてバインディングを自動的に選択する`ShouldBind()`を使用します：
 
 ```go
 type User struct {
@@ -240,11 +240,11 @@ r.POST("/user", func(c *gin.Context) {
 })
 ```
 
-See the [Binding](/ja/docs/binding/) section for all binding options.
+すべてのバインディングオプションについては、[バインディング](/ja/docs/binding/)セクションを参照してください。
 
 ### リクエストデータをバリデーションするには？
 
-Gin uses [go-playground/validator](https://github.com/go-playground/validator) for validation. Add validation tags to your structs:
+Ginはバリデーションに[go-playground/validator](https://github.com/go-playground/validator)を使用します。構造体にバリデーションタグを追加してください：
 
 ```go
 type User struct {
@@ -263,11 +263,11 @@ r.POST("/user", func(c *gin.Context) {
 })
 ```
 
-See [Binding and validation](/ja/docs/binding/binding-and-validation/) for custom validators and advanced usage.
+カスタムバリデーターと高度な使い方については、[モデルバインディングとバリデーション](/ja/docs/binding/binding-and-validation/)を参照してください。
 
 ### Ginを本番モードで実行するには？
 
-Set the `GIN_MODE` environment variable to `release`:
+`GIN_MODE`環境変数を`release`に設定します：
 
 ```sh
 export GIN_MODE=release
@@ -275,21 +275,21 @@ export GIN_MODE=release
 GIN_MODE=release ./your-app
 ```
 
-Or set it programmatically:
+または、プログラムから設定します：
 
 ```go
 gin.SetMode(gin.ReleaseMode)
 ```
 
-Release mode disables debug logging and improves performance.
+リリースモードではデバッグログが無効になり、パフォーマンスが向上します。
 
 ### Ginでデータベース接続を処理するには？
 
-See [Database integration](/ja/docs/server-config/database/) for a complete guide covering `database/sql`, GORM, connection pooling, and dependency injection patterns.
+`database/sql`、GORM、コネクションプーリング、依存性注入パターンを扱う完全なガイドについては、[データベース統合](/ja/docs/server-config/database/)を参照してください。
 
 ### Ginハンドラをテストするには？
 
-Use `net/http/httptest` to test your routes:
+ルートをテストするには、`net/http/httptest`を使用します：
 
 ```go
 func TestPingRoute(t *testing.T) {
@@ -307,20 +307,20 @@ func TestPingRoute(t *testing.T) {
 }
 ```
 
-See the [Testing](/ja/docs/testing/) documentation for more examples.
+その他の例については、[テスト](/ja/docs/testing/)のドキュメントを参照してください。
 
 ## パフォーマンスに関する質問
 
 ### 高トラフィック向けにGinを最適化するには？
 
-1. **Use Release Mode**: Set `GIN_MODE=release`
-2. **Disable unnecessary middleware**: Only use what you need
-3. **Use `gin.New()` instead of `gin.Default()`** for manual middleware control
-4. **Connection pooling**: Configure database connection pools (see [Database integration](/ja/docs/server-config/database/))
-5. **Caching**: Implement caching for frequently accessed data
-6. **Load balancing**: Use reverse proxy (nginx, HAProxy)
-7. **Profiling**: Use Go's pprof to identify bottlenecks
-8. **Monitoring**: Set up [metrics and monitoring](/ja/docs/server-config/metrics/) to track performance
+1. **リリースモードを使用する**：`GIN_MODE=release`を設定します
+2. **不要なミドルウェアを無効にする**：必要なものだけを使用します
+3. ミドルウェアを手動で制御するには、**`gin.Default()`の代わりに`gin.New()`を使用します**
+4. **コネクションプーリング**：データベースのコネクションプールを設定します（[データベース統合](/ja/docs/server-config/database/)を参照）
+5. **キャッシュ**：頻繁にアクセスされるデータにキャッシュを実装します
+6. **ロードバランシング**：リバースプロキシ（nginx、HAProxy）を使用します
+7. **プロファイリング**：Goのpprofを使用してボトルネックを特定します
+8. **モニタリング**：[メトリクスとモニタリング](/ja/docs/server-config/metrics/)を設定してパフォーマンスを追跡します
 
 ### Ginは本番環境で使えますか？
 
@@ -330,7 +330,7 @@ See the [Testing](/ja/docs/testing/) documentation for more examples.
 
 ### ルートパラメータが動作しないのはなぜ？
 
-Ensure route parameters use `:` syntax and are properly extracted:
+ルートパラメータに`:`構文を使用し、正しく取得していることを確認してください：
 
 ```go
 // Correct
@@ -342,11 +342,11 @@ r.GET("/user/:id", func(c *gin.Context) {
 // Not: /user/{id} or /user/<id>
 ```
 
-See [Parameters in path](/ja/docs/routing/param-in-path/) for details.
+詳細は[パス内のパラメータ](/ja/docs/routing/param-in-path/)を参照してください。
 
 ### ミドルウェアが実行されないのはなぜ？
 
-Middleware must be registered before routes or route groups:
+ミドルウェアは、ルートまたはルートグループより前に登録する必要があります：
 
 ```go
 // Correct order
@@ -362,16 +362,16 @@ auth.Use(AuthMiddleware()) // Middleware for this group
 }
 ```
 
-See [Using middleware](/ja/docs/middleware/using-middleware/) for details.
+詳細は[ミドルウェアの使用](/ja/docs/middleware/using-middleware/)を参照してください。
 
 ### リクエストバインディングが失敗するのはなぜ？
 
-Common reasons:
+よくある原因：
 
-1. **Missing binding tags**: Add `json:"field"` or `form:"field"` tags
-2. **Content-Type mismatch**: Ensure client sends correct Content-Type header
-3. **Validation errors**: Check validation tags and requirements
-4. **Unexported fields**: Only exported (capitalized) struct fields are bound
+1. **バインディングタグがない**：`json:"field"`または`form:"field"`タグを追加します
+2. **Content-Typeの不一致**：クライアントが正しいContent-Typeヘッダーを送信していることを確認します
+3. **バリデーションエラー**：バリデーションタグと要件を確認します
+4. **エクスポートされていないフィールド**：エクスポートされた（大文字で始まる）構造体フィールドだけがバインドされます
 
 ```go
 type User struct {
@@ -381,4 +381,4 @@ type User struct {
 }
 ```
 
-See [Binding and validation](/ja/docs/binding/binding-and-validation/) for details.
+詳細は[モデルバインディングとバリデーション](/ja/docs/binding/binding-and-validation/)を参照してください。

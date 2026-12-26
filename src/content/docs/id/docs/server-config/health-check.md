@@ -6,9 +6,9 @@ sidebar:
 
 Endpoint pemeriksaan kesehatan memungkinkan load balancer, orkestrator seperti Kubernetes, dan sistem pemantauan untuk memverifikasi bahwa aplikasi Anda berjalan dan siap melayani lalu lintas. Pengaturan tipikal mencakup dua endpoint: **liveness** (apakah prosesnya hidup?) dan **readiness** (apakah siap menerima permintaan?).
 
-## Basic health check
+## Pemeriksaan kesehatan dasar
 
-A simple health endpoint that returns 200 OK:
+Endpoint kesehatan sederhana yang mengembalikan 200 OK:
 
 ```go
 package main
@@ -36,10 +36,10 @@ func main() {
 
 ## Liveness vs readiness
 
-In Kubernetes and similar environments, you typically need two types of health checks:
+Di Kubernetes dan lingkungan serupa, Anda biasanya memerlukan dua jenis pemeriksaan kesehatan:
 
-- **Liveness probe** — checks if the application process is alive. If it fails, the container is restarted.
-- **Readiness probe** — checks if the application is ready to handle traffic. If it fails, traffic is temporarily stopped but the container is not restarted.
+- **Liveness probe** — memeriksa apakah proses aplikasi masih hidup. Jika gagal, container akan di-restart.
+- **Readiness probe** — memeriksa apakah aplikasi siap menangani lalu lintas. Jika gagal, lalu lintas dihentikan sementara tetapi container tidak di-restart.
 
 ```go
 package main
@@ -95,9 +95,9 @@ func main() {
 }
 ```
 
-## Kubernetes configuration
+## Konfigurasi Kubernetes
 
-Configure probes in your Kubernetes deployment manifest:
+Konfigurasikan probe di manifest deployment Kubernetes Anda:
 
 ```yaml
 apiVersion: apps/v1
@@ -126,9 +126,9 @@ spec:
             periodSeconds: 5
 ```
 
-## Checking multiple dependencies
+## Memeriksa beberapa dependensi
 
-For applications with multiple dependencies, check each one and report detailed status:
+Untuk aplikasi dengan beberapa dependensi, periksa masing-masing dan laporkan status terperinci:
 
 ```go
 package main
@@ -184,10 +184,10 @@ func (h *HealthChecker) CheckHealth(c *gin.Context) {
 ```
 
 :::note
-Always set a timeout on health check handlers. A hanging database connection should not block the health check indefinitely — return unhealthy instead.
+Selalu tetapkan batas waktu pada handler pemeriksaan kesehatan. Koneksi database yang menggantung tidak boleh memblokir pemeriksaan kesehatan tanpa batas waktu — kembalikan status tidak sehat sebagai gantinya.
 :::
 
-## Testing
+## Pengujian
 
 ```sh
 # Check liveness
@@ -197,7 +197,7 @@ curl -i http://localhost:8080/healthz
 curl -i http://localhost:8080/readyz
 ```
 
-Expected output:
+Output yang diharapkan:
 
 ```
 HTTP/1.1 200 OK
@@ -206,7 +206,7 @@ Content-Type: application/json; charset=utf-8
 {"status":"ready"}
 ```
 
-## See also
+## Lihat juga
 
-- [Graceful restart or stop](/id/docs/server-config/graceful-restart-or-stop/)
+- [Restart atau stop graceful](/id/docs/server-config/graceful-restart-or-stop/)
 - [Deployment](/id/docs/deployment/)

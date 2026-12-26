@@ -6,9 +6,9 @@ sidebar:
 
 Sebagian besar aplikasi Gin dunia nyata membutuhkan database. Panduan ini membahas cara menyusun akses database secara bersih, mengonfigurasi connection pooling, dan menerapkan pola yang menjaga handler Anda dapat diuji dan koneksi Anda sehat.
 
-## Using database/sql with Gin
+## Menggunakan database/sql dengan Gin
 
-The Go standard library `database/sql` package works well with Gin. Open the connection once in `main` and pass it to your handlers.
+Paket `database/sql` dari pustaka standar Go bekerja dengan baik bersama Gin. Buka koneksi satu kali di `main` lalu teruskan ke handler Anda.
 
 ```go
 package main
@@ -54,11 +54,11 @@ func main() {
 }
 ```
 
-Always pass `c.Request.Context()` to database calls so that queries are cancelled automatically when the client disconnects.
+Selalu teruskan `c.Request.Context()` ke pemanggilan database agar kueri dibatalkan secara otomatis saat klien terputus.
 
-## Connection pooling configuration
+## Konfigurasi connection pooling
 
-The `database/sql` package maintains a pool of connections internally. For production workloads, configure the pool to match your database and traffic profile.
+Paket `database/sql` mengelola pool koneksi secara internal. Untuk beban kerja produksi, konfigurasikan pool agar sesuai dengan database dan profil lalu lintas Anda.
 
 ```go
 db, err := sql.Open("postgres", dsn)
@@ -79,16 +79,16 @@ db.SetConnMaxLifetime(5 * time.Minute)
 db.SetConnMaxIdleTime(1 * time.Minute)
 ```
 
-- `SetMaxOpenConns` prevents your application from overwhelming the database server under high load.
-- `SetMaxIdleConns` keeps warm connections ready so new requests avoid the cost of dialling.
-- `SetConnMaxLifetime` rotates connections so your app picks up DNS changes and does not hold stale server-side sessions.
-- `SetConnMaxIdleTime` closes connections that have been idle too long, freeing resources on both sides.
+- `SetMaxOpenConns` mencegah aplikasi Anda membebani server database secara berlebihan saat beban tinggi.
+- `SetMaxIdleConns` menjaga koneksi tetap siap digunakan sehingga permintaan baru tidak perlu menanggung biaya pembuatan koneksi.
+- `SetConnMaxLifetime` merotasi koneksi agar aplikasi Anda mengikuti perubahan DNS dan tidak menahan sesi sisi server yang sudah usang.
+- `SetConnMaxIdleTime` menutup koneksi yang terlalu lama menganggur, sehingga membebaskan sumber daya di kedua sisi.
 
-## Dependency injection patterns
+## Pola dependency injection
 
 ### Closure
 
-The simplest approach is to close over the `*sql.DB` in your handler functions.
+Pendekatan paling sederhana adalah menggunakan closure atas `*sql.DB` di fungsi handler Anda.
 
 ```go
 package main
@@ -138,7 +138,7 @@ func main() {
 
 ### Middleware
 
-Store the connection in the Gin context so any handler can retrieve it.
+Simpan koneksi di context Gin agar handler mana pun dapat mengambilnya.
 
 ```go
 func DatabaseMiddleware(db *sql.DB) gin.HandlerFunc {
@@ -165,9 +165,9 @@ func main() {
 }
 ```
 
-### Struct with methods
+### Struct dengan method
 
-Group related handlers into a struct that holds the database handle. This approach scales well when you have many handlers that share the same dependencies.
+Kelompokkan handler terkait ke dalam struct yang menyimpan handle database. Pendekatan ini cocok saat Anda memiliki banyak handler yang berbagi dependensi yang sama.
 
 ```go
 type UserHandler struct {
@@ -196,11 +196,11 @@ func main() {
 }
 ```
 
-The closure and struct patterns are generally preferred over middleware because they provide compile-time type safety and avoid type assertions at runtime.
+Pola closure dan struct umumnya lebih disukai daripada middleware karena memberikan keamanan tipe pada waktu kompilasi dan menghindari type assertion saat runtime.
 
-## Using GORM with Gin
+## Menggunakan GORM dengan Gin
 
-[GORM](https://gorm.io) is a popular Go ORM. It wraps `database/sql` and adds migrations, associations, and a query builder.
+[GORM](https://gorm.io) adalah ORM Go yang populer. GORM membungkus `database/sql` serta menambahkan migrasi, asosiasi, dan pembangun kueri.
 
 ```go
 package main
@@ -257,11 +257,11 @@ func main() {
 }
 ```
 
-## Transaction handling in request handlers
+## Penanganan transaksi di handler permintaan
 
-When a request needs to perform multiple writes that must succeed or fail together, use a database transaction.
+Ketika sebuah permintaan perlu melakukan beberapa penulisan yang harus berhasil atau gagal bersama-sama, gunakan transaksi database.
 
-### With database/sql
+### Dengan database/sql
 
 ```go
 r.POST("/transfer", func(c *gin.Context) {
@@ -296,7 +296,7 @@ r.POST("/transfer", func(c *gin.Context) {
 })
 ```
 
-### With GORM
+### Dengan GORM
 
 ```go
 r.POST("/transfer", func(c *gin.Context) {
@@ -320,19 +320,19 @@ r.POST("/transfer", func(c *gin.Context) {
 })
 ```
 
-GORM's `Transaction` method handles `Begin`, `Commit`, and `Rollback` automatically based on the returned error.
+Method `Transaction` dari GORM menangani `Begin`, `Commit`, dan `Rollback` secara otomatis berdasarkan error yang dikembalikan.
 
-## Best practices
+## Praktik terbaik
 
-- **Initialize the database connection in `main`** and share it via closures, a struct, or middleware. Never open a new connection per request.
-- **Always use parameterized queries.** Pass user input as arguments (`$1`, `?`) rather than concatenating strings. This prevents SQL injection.
-- **Configure the connection pool for production.** Set `MaxOpenConns`, `MaxIdleConns`, and `ConnMaxLifetime` to values that match your database server limits and expected traffic.
-- **Handle connection errors gracefully.** Call `db.Ping()` at startup to fail fast. In handlers, return meaningful HTTP status codes and avoid leaking internal error details to clients.
-- **Pass the request context to queries.** Use `c.Request.Context()` so that long-running queries are cancelled when the client disconnects or a timeout fires.
-- **Close `*sql.Rows` with `defer`.** Failing to close rows leaks connections back to the pool.
+- **Inisialisasi koneksi database di `main`** dan bagikan melalui closure, struct, atau middleware. Jangan pernah membuka koneksi baru untuk setiap permintaan.
+- **Selalu gunakan kueri berparameter.** Berikan input pengguna sebagai argumen (`$1`, `?`), bukan dengan menggabungkan string. Ini mencegah SQL injection.
+- **Konfigurasikan connection pool untuk produksi.** Atur `MaxOpenConns`, `MaxIdleConns`, dan `ConnMaxLifetime` ke nilai yang sesuai dengan batas server database dan lalu lintas yang Anda perkirakan.
+- **Tangani error koneksi dengan baik.** Panggil `db.Ping()` saat startup agar kegagalan segera terdeteksi. Di handler, kembalikan kode status HTTP yang bermakna dan hindari membocorkan detail error internal ke klien.
+- **Teruskan context permintaan ke kueri.** Gunakan `c.Request.Context()` agar kueri yang berjalan lama dibatalkan saat klien terputus atau waktu tunggu habis.
+- **Tutup `*sql.Rows` dengan `defer`.** Jika baris tidak ditutup, koneksi akan bocor dan tidak kembali ke pool.
 
-## See also
+## Lihat juga
 
-- [Custom HTTP configuration](/id/docs/server-config/custom-http-config/)
-- [Custom Middleware](/id/docs/middleware/custom-middleware/)
-- [Using middleware](/id/docs/middleware/using-middleware/)
+- [Konfigurasi HTTP kustom](/id/docs/server-config/custom-http-config/)
+- [Middleware Kustom](/id/docs/middleware/custom-middleware/)
+- [Menggunakan middleware](/id/docs/middleware/using-middleware/)

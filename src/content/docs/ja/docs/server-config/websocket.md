@@ -149,7 +149,7 @@ func main() {
 }
 ```
 
-> **Note:** The broadcast example above writes to multiple connections while holding a read lock. For production use, consider sending messages through a channel per client to avoid blocking the broadcast loop on a slow connection. See the [gorilla/websocket chat example](https://github.com/gorilla/websocket/tree/main/examples/chat) for a production-ready pattern.
+> **注意：** 上記のブロードキャストの例は、読み取りロックを保持したまま複数の接続に書き込みます。本番環境では、遅い接続によってブロードキャストループがブロックされないように、クライアントごとのチャネルを介してメッセージを送信することを検討してください。本番環境向けのパターンについては、[gorilla/websocketのチャット例](https://github.com/gorilla/websocket/tree/main/examples/chat)を参照してください。
 
 ## 接続アップグレードと設定
 
@@ -174,7 +174,7 @@ var upgrader = websocket.Upgrader{
 }
 ```
 
-You can also set response headers during the upgrade:
+アップグレード時にレスポンスヘッダーを設定することもできます：
 
 ```go
 func handleWebSocket(c *gin.Context) {
@@ -293,7 +293,7 @@ curl --include \
 
 ## 関連項目
 
-- [gorilla/websocket documentation](https://pkg.go.dev/github.com/gorilla/websocket)
-- [gorilla/websocket chat example](https://github.com/gorilla/websocket/tree/main/examples/chat) -- production-ready chat with per-client write goroutines
-- [RFC 6455 -- The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)
-- [Custom HTTP configuration](/ja/docs/server-config/custom-http-config/) -- customizing the underlying HTTP server used with Gin
+- [gorilla/websocketのドキュメント](https://pkg.go.dev/github.com/gorilla/websocket)
+- [gorilla/websocketのチャット例](https://github.com/gorilla/websocket/tree/main/examples/chat) -- クライアントごとの書き込みゴルーチンを備えた、本番環境向けのチャット
+- [RFC 6455 -- WebSocketプロトコル](https://datatracker.ietf.org/doc/html/rfc6455)
+- [カスタムHTTP設定](/ja/docs/server-config/custom-http-config/) -- Ginで使用する基盤のHTTPサーバーのカスタマイズ

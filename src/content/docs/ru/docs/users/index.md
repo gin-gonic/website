@@ -17,7 +17,7 @@ Gin используется в продакшене компаниями и п�
 - [cds](https://github.com/ovh/cds): Платформа с открытым исходным кодом корпоративного уровня для непрерывной доставки и DevOps-автоматизации.
 - [drone](https://github.com/harness/drone): Платформа непрерывной доставки на основе контейнеров, построенная на Go.
 - [go-admin](https://github.com/GoAdminGroup/go-admin): Фреймворк визуализации данных и админ-панели для Go.
-- [room](https://github.com/andreimerlescu/room): A drop in _waiting room_ middleware for high throughput web applications.
+- [room](https://github.com/andreimerlescu/room): Готовый к подключению middleware _комнаты ожидания_ для высоконагруженных веб-приложений.
 
 ## Добавьте свой проект
 

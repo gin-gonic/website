@@ -103,7 +103,7 @@ Permintaan `GET`, `HEAD`, dan `OPTIONS` selalu diizinkan, sehingga handler untuk
 Perlindungan CSRF sangat penting untuk aplikasi yang menggunakan autentikasi berbasis cookie. API yang hanya mengandalkan header `Authorization` (mis., Bearer token) tidak rentan terhadap CSRF karena browser tidak melampirkan header tersebut secara otomatis.
 :::
 
-## Rate limiting
+## Pembatasan laju permintaan
 
 Rate limiting mencegah penyalahgunaan, serangan brute-force, dan kehabisan sumber daya. Anda dapat menggunakan paket `golang.org/x/time/rate` dari pustaka standar untuk membuat rate limiter per-klien sederhana sebagai middleware.
 

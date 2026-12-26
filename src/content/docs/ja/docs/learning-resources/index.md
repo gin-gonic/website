@@ -8,59 +8,59 @@ sidebar:
 
 これらはGinチームによって管理されており、最も信頼性の高い情報源です。
 
-- **[Gin GitHub Repository](https://github.com/gin-gonic/gin)** -- Source code, issue tracker, and the latest release notes.
-- **[Gin Examples Repository](https://github.com/gin-gonic/examples)** -- A collection of self-contained example projects covering common use cases such as file uploads, graceful shutdown, JWT authentication, and more.
-- **[Gin API Reference (pkg.go.dev)](https://pkg.go.dev/github.com/gin-gonic/gin)** -- Auto-generated API documentation for every exported type and function.
+- **[Gin GitHubリポジトリ](https://github.com/gin-gonic/gin)** -- ソースコード、イシュートラッカー、最新のリリースノート。
+- **[Gin Examplesリポジトリ](https://github.com/gin-gonic/examples)** -- ファイルアップロード、グレースフルシャットダウン、JWT認証など、一般的なユースケースを扱う独立したサンプルプロジェクト集。
+- **[Gin APIリファレンス（pkg.go.dev）](https://pkg.go.dev/github.com/gin-gonic/gin)** -- エクスポートされたすべての型と関数の自動生成APIドキュメント。
 
 ## Go言語リソース
 
 Go自体をしっかり理解することで、Ginの使用がはるかに容易になります。
 
-- **[A Tour of Go](https://go.dev/tour/)** -- The official interactive introduction to Go.
-- **[Effective Go](https://go.dev/doc/effective_go)** -- Best practices and idiomatic patterns for writing Go code.
-- **[Go by Example](https://gobyexample.com/)** -- Annotated example programs covering Go fundamentals.
-- **[Go Standard Library Documentation](https://pkg.go.dev/std)** -- Reference for every package in the standard library, including `net/http`, which Gin builds on.
+- **[A Tour of Go](https://go.dev/tour/)** -- Goの公式インタラクティブ入門。
+- **[Effective Go](https://go.dev/doc/effective_go)** -- Goコードを書くためのベストプラクティスと慣用的なパターン。
+- **[Go by Example](https://gobyexample.com/)** -- Goの基礎を扱う注釈付きのサンプルプログラム。
+- **[Go標準ライブラリのドキュメント](https://pkg.go.dev/std)** -- Ginの基盤である`net/http`を含む、標準ライブラリの全パッケージのリファレンス。
 
 ## チュートリアルと記事
 
 Ginで実際のアプリケーションを構築する手順を説明するコミュニティ作成のガイド。
 
-- **[Building a RESTful API with Go and Gin (Go.dev)](https://go.dev/doc/tutorial/web-service-gin)** -- An official Go tutorial that uses Gin to build a simple web service.
-- **[Build a REST API with Go, Gin, and GORM (Digital Ocean)](https://www.digitalocean.com/community/tutorials/how-to-build-and-deploy-a-go-application)** -- Covers project layout, database integration, and deployment.
+- **[GoとGinによるRESTful APIの構築（Go.dev）](https://go.dev/doc/tutorial/web-service-gin)** -- Ginを使用してシンプルなWebサービスを構築する、Goの公式チュートリアル。
+- **[Go、Gin、GORMによるREST APIの構築（Digital Ocean）](https://www.digitalocean.com/community/tutorials/how-to-build-and-deploy-a-go-application)** -- プロジェクト構成、データベース連携、デプロイを扱います。
 
 ## インタラクティブ学習プラットフォーム
 
 実践的なエクササイズを通じてGinの概念を学びたいですか？コミュニティ主導の学習リソースをいくつかご紹介します：
 
-### Go Interview Practice - Gin Challenges
+### Go Interview Practice - Ginチャレンジ
 
-A comprehensive platform offering progressive Gin challenges that complement the official documentation:
+公式ドキュメントを補完する、段階的なGinチャレンジを提供する総合的なプラットフォームです：
 
 <div class="learning-platform-showcase">
   <div class="platform-features">
-    <h4>What You'll Learn:</h4>
+    <h4>学習内容：</h4>
     <ul>
-      <li>Basic routing and HTTP methods</li>
-      <li>Middleware implementation and patterns</li>
-      <li>Request validation and error handling</li>
-      <li>Authentication and security practices</li>
+      <li>基本的なルーティングとHTTPメソッド</li>
+      <li>ミドルウェアの実装とパターン</li>
+      <li>リクエストのバリデーションとエラー処理</li>
+      <li>認証とセキュリティのプラクティス</li>
     </ul>
   </div>
 
   <div class="platform-demo">
-    <h4>See It In Action:</h4>
+    <h4>実際の動作を見る：</h4>
     <div class="video-container">
       <video controls width="100%">
         <source src="https://github.com/user-attachments/assets/23468aab-a032-4326-9d05-84de86c9128c" type="video/mp4">
-        Your browser does not support the video tag.
+        お使いのブラウザはvideoタグをサポートしていません。
       </video>
-      <p class="video-caption">A brief introduction to the Go Interview Practice platform</p>
+      <p class="video-caption">Go Interview Practiceプラットフォームの簡単な紹介</p>
     </div>
   </div>
 
   <div class="platform-cta">
     <a href="https://github.com/RezaSi/go-interview-practice" class="btn btn-primary" target="_blank" rel="noopener">
-      Explore Gin Challenges →
+      Ginチャレンジを見る →
     </a>
   </div>
 </div>

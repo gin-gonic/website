@@ -103,7 +103,7 @@ Requisições `GET`, `HEAD` e `OPTIONS` são sempre permitidas, então os handle
 A proteção CSRF é crítica para aplicações que usam autenticação baseada em cookies. APIs que dependem exclusivamente de headers `Authorization` (ex.: Bearer tokens) não são vulneráveis a CSRF porque os navegadores não anexam esses headers automaticamente.
 :::
 
-## Rate limiting
+## Limitação de taxa
 
 Rate limiting previne abuso, ataques de força bruta e exaustão de recursos. Você pode usar o pacote `golang.org/x/time/rate` da biblioteca padrão para construir um rate limiter simples por cliente como middleware.
 

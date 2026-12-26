@@ -18,7 +18,7 @@ Tag build diteruskan ke toolchain Go dengan flag `-tags`:
 go build -tags=<tag_name> .
 ```
 
-You can combine multiple tags by separating them with commas:
+Anda dapat menggabungkan beberapa tag dengan memisahkannya menggunakan koma:
 
 ```sh
 go build -tags=nomsgpack,go_json .
@@ -26,12 +26,12 @@ go build -tags=nomsgpack,go_json .
 
 ### Tag build yang tersedia
 
-| Tag | Effect |
+| Tag | Efek |
 |---|---|
-| `go_json` | Replaces `encoding/json` with [go-json](https://github.com/goccy/go-json) |
-| `jsoniter` | Replaces `encoding/json` with [jsoniter](https://github.com/json-iterator/go) |
+| `go_json` | Mengganti `encoding/json` dengan [go-json](https://github.com/goccy/go-json) |
+| `jsoniter` | Mengganti `encoding/json` dengan [jsoniter](https://github.com/json-iterator/go) |
 | `sonic` | Mengganti `encoding/json` dengan [sonic](https://github.com/bytedance/sonic) (dipercepat pada amd64 dan arm64) |
-| `nomsgpack` | Disables MsgPack rendering support |
+| `nomsgpack` | Menonaktifkan dukungan rendering MsgPack |
 | `validator_novalidatefn` | Menonaktifkan aturan validasi `validateFn` untuk mengurangi ukuran binary (v1.13+) |
 
 :::note

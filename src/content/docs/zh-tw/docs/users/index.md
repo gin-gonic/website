@@ -17,7 +17,7 @@ Gin 被各種規模的企業和開源專案在正式環境中使用。以下是�
 - [cds](https://github.com/ovh/cds)：企業級持續交付和 DevOps 自動化開源平台。
 - [drone](https://github.com/harness/drone)：一個基於 Go 建構的容器原生持續交付平台。
 - [go-admin](https://github.com/GoAdminGroup/go-admin)：一個 Go 的資料視覺化和管理面板框架。
-- [room](https://github.com/andreimerlescu/room): A drop in _waiting room_ middleware for high throughput web applications.
+- [room](https://github.com/andreimerlescu/room)：適用於高吞吐量 Web 應用程式的隨插即用*等候室*中介軟體。
 
 ## 提交你的專案
 

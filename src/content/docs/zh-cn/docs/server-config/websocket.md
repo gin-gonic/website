@@ -14,9 +14,9 @@ Gin 不包含内置的 WebSocket 实现，但可以与 [gorilla/websocket](https
 go get github.com/gorilla/websocket
 ```
 
-## Basic Echo Server
+## 基本回显服务器
 
-The simplest WebSocket server reads a message from the client and echoes it back. This is a good starting point for understanding the upgrade process.
+最简单的 WebSocket 服务器从客户端读取一条消息，然后原样返回。这是理解升级过程的良好起点。
 
 ```go
 package main
@@ -66,9 +66,9 @@ func main() {
 }
 ```
 
-## Chat Broadcast Example
+## 聊天广播示例
 
-A more practical example: a simple chat server that broadcasts every incoming message to all connected clients.
+一个更实用的示例：一个简单的聊天服务器，将收到的每条消息广播给所有已连接的客户端。
 
 ```go
 package main
@@ -149,11 +149,11 @@ func main() {
 }
 ```
 
-> **Note:** The broadcast example above writes to multiple connections while holding a read lock. For production use, consider sending messages through a channel per client to avoid blocking the broadcast loop on a slow connection. See the [gorilla/websocket chat example](https://github.com/gorilla/websocket/tree/main/examples/chat) for a production-ready pattern.
+> **注意：** 上面的广播示例在持有读锁的同时向多个连接写入。在生产环境中，请考虑为每个客户端使用一个 channel 发送消息，以免慢速连接阻塞广播循环。生产级的实现模式请参阅 [gorilla/websocket 聊天示例](https://github.com/gorilla/websocket/tree/main/examples/chat)。
 
-## Connection Upgrade and Configuration
+## 连接升级与配置
 
-The `websocket.Upgrader` controls how HTTP connections are upgraded to WebSocket. Key fields:
+`websocket.Upgrader` 控制如何将 HTTP 连接升级为 WebSocket。主要字段如下：
 
 ```go
 var upgrader = websocket.Upgrader{
@@ -174,7 +174,7 @@ var upgrader = websocket.Upgrader{
 }
 ```
 
-You can also set response headers during the upgrade:
+你还可以在升级过程中设置响应头：
 
 ```go
 func handleWebSocket(c *gin.Context) {
@@ -191,11 +191,11 @@ func handleWebSocket(c *gin.Context) {
 }
 ```
 
-## Best Practices
+## 最佳实践
 
-### Ping/Pong for Connection Health
+### 使用 Ping/Pong 检查连接健康状况
 
-WebSocket connections can go stale silently. Use ping/pong frames to detect dead connections:
+WebSocket 连接可能会在没有任何提示的情况下失效。使用 ping/pong 帧来检测已断开的连接：
 
 ```go
 import "time"
@@ -240,44 +240,44 @@ func handleWebSocket(c *gin.Context) {
 }
 ```
 
-### Connection Cleanup
+### 连接清理
 
-Always close connections and release resources when done:
+使用完毕后，务必关闭连接并释放资源：
 
-- Use `defer conn.Close()` immediately after a successful upgrade.
-- Remove connections from any shared data structures (such as the hub in the chat example) when the read loop exits.
-- Set read and write deadlines to prevent goroutine leaks from idle connections.
+- 升级成功后立即使用 `defer conn.Close()`。
+- 读取循环退出时，从所有共享数据结构（例如聊天示例中的 hub）中移除连接。
+- 设置读写截止时间，防止空闲连接导致 goroutine 泄漏。
 
-### Concurrent Writes
+### 并发写入
 
-The `gorilla/websocket` package does **not** support concurrent writes to a single connection. If multiple goroutines need to write, serialize access with one of these approaches:
+`gorilla/websocket` 包**不支持**对单个连接进行并发写入。如果多个 goroutine 需要写入，请使用以下方法之一将访问串行化：
 
-- **Mutex:** Protect writes with a `sync.Mutex`.
-- **Channel:** Funnel all outgoing messages through a single channel consumed by one writer goroutine.
+- **Mutex：** 使用 `sync.Mutex` 保护写入操作。
+- **Channel：** 将所有传出消息汇集到一个 channel，由单个写入 goroutine 消费。
 
-The channel approach is generally preferred because it naturally handles back-pressure and keeps the writing logic in one place.
+通常推荐使用 channel 方法，因为它能自然地处理背压，并将写入逻辑集中在一处。
 
-## Testing
+## 测试
 
-### Using wscat
+### 使用 wscat
 
-[wscat](https://github.com/websockets/wscat) is a command-line WebSocket client. Install it with npm:
+[wscat](https://github.com/websockets/wscat) 是一个命令行 WebSocket 客户端。使用 npm 安装：
 
 ```bash
 npm install -g wscat
 ```
 
-Connect to your server:
+连接到你的服务器：
 
 ```bash
 wscat -c ws://localhost:8080/ws
 ```
 
-Type a message and press Enter. The echo server will send it back.
+输入一条消息并按 Enter 键，回显服务器会将其返回。
 
-### Using curl
+### 使用 curl
 
-curl 7.86+ supports WebSocket. Send a message to the echo server:
+curl 7.86+ 支持 WebSocket。连接到回显服务器：
 
 ```bash
 curl --include \
@@ -289,11 +289,11 @@ curl --include \
   http://localhost:8080/ws
 ```
 
-> For interactive testing, `wscat` is more convenient than curl because it handles the WebSocket framing protocol automatically.
+> 对于交互式测试，`wscat` 比 curl 更方便，因为它会自动处理 WebSocket 帧协议。
 
-## See Also
+## 另请参阅
 
-- [gorilla/websocket documentation](https://pkg.go.dev/github.com/gorilla/websocket)
-- [gorilla/websocket chat example](https://github.com/gorilla/websocket/tree/main/examples/chat) -- production-ready chat with per-client write goroutines
-- [RFC 6455 -- The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)
-- [Custom HTTP configuration](/zh-cn/docs/server-config/custom-http-config/) -- customizing the underlying HTTP server used with Gin
+- [gorilla/websocket 文档](https://pkg.go.dev/github.com/gorilla/websocket)
+- [gorilla/websocket 聊天示例](https://github.com/gorilla/websocket/tree/main/examples/chat) -- 生产级聊天示例，每个客户端使用独立的写入 goroutine
+- [RFC 6455 -- WebSocket 协议](https://datatracker.ietf.org/doc/html/rfc6455)
+- [自定义 HTTP 配置](/zh-cn/docs/server-config/custom-http-config/) -- 自定义与 Gin 配合使用的底层 HTTP 服务器

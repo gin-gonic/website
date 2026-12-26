@@ -32,7 +32,7 @@ Guias escritos pela comunidade que orientam a construção de aplicações reais
 
 Quer praticar conceitos do Gin através de exercícios práticos? Aqui estão alguns recursos de aprendizado da comunidade:
 
-### Go Interview Practice - Gin Challenges
+### Go Interview Practice - Desafios de Gin
 
 Uma plataforma abrangente que oferece desafios progressivos do Gin que complementam a documentação oficial:
 
