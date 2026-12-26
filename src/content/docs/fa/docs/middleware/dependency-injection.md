@@ -1,7 +1,7 @@
 ---
 title: "الگوهای تزریق وابستگی"
 sidebar:
-  order: 10
+  order: 12
 ---
 
 با رشد برنامه Gin شما، نیاز به روشی تمیز برای اشتراک وابستگی‌ها مانند اتصالات پایگاه داده، پیکربندی و سرویس‌ها در بین handlerها دارید. سادگی Go الگوهای ساده را به جای فریم‌ورک‌های سنگین DI تشویق می‌کند.
@@ -190,6 +190,6 @@ func TestGetUser(t *testing.T) {
 
 ## همچنین ببینید
 
-- [یکپارچه‌سازی پایگاه داده](/en/docs/server-config/database/)
-- [تست](/en/docs/testing/)
-- [استفاده از میان‌افزار](/en/docs/middleware/using-middleware/)
+- [یکپارچه‌سازی پایگاه داده](/fa/docs/server-config/database/)
+- [تست](/fa/docs/testing/)
+- [استفاده از میان‌افزار](/fa/docs/middleware/using-middleware/)

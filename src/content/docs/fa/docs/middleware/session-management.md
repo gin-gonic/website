@@ -1,7 +1,7 @@
 ---
 title: "مدیریت نشست"
 sidebar:
-  order: 9
+  order: 11
 ---
 
 نشست‌ها به شما اجازه می‌دهند داده‌های خاص کاربر را در چندین درخواست HTTP ذخیره کنید. از آنجا که HTTP بدون حالت است، نشست‌ها از کوکی‌ها یا مکانیزم‌های دیگر برای شناسایی کاربران بازگشتی و بازیابی داده‌های ذخیره شده آن‌ها استفاده می‌کنند.
@@ -83,7 +83,7 @@ func main() {
   r := gin.Default()
 
   // Connect to Redis for session storage
-  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", []byte("secret"))
+  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", "", []byte("secret"))
   if err != nil {
     panic(err)
   }
@@ -156,6 +156,6 @@ session.Options(sessions.Options{
 
 ## همچنین ببینید
 
-- [مدیریت کوکی](/en/docs/server-config/cookie/)
-- [بهترین روش‌های امنیتی](/en/docs/middleware/security-guide/)
-- [استفاده از میان‌افزار](/en/docs/middleware/using-middleware/)
+- [مدیریت کوکی](/fa/docs/server-config/cookie/)
+- [بهترین روش‌های امنیتی](/fa/docs/middleware/security-guide/)
+- [استفاده از میان‌افزار](/fa/docs/middleware/using-middleware/)

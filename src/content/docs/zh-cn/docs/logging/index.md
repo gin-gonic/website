@@ -1,7 +1,7 @@
 ---
 title: "日志"
 sidebar:
-  order: 7
+  order: 0
 ---
 
 Gin 包含一个内置的日志中间件，记录每个 HTTP 请求的详细信息，包括状态码、HTTP 方法、路径和延迟。

@@ -1,7 +1,7 @@
 ---
 title: "Gerenciamento de Sessões"
 sidebar:
-  order: 9
+  order: 11
 ---
 
 Sessões permitem armazenar dados específicos do usuário entre múltiplas requisições HTTP. Como HTTP é stateless, sessões usam cookies ou outros mecanismos para identificar usuários que retornam e recuperar seus dados armazenados.
@@ -83,7 +83,7 @@ func main() {
   r := gin.Default()
 
   // Connect to Redis for session storage
-  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", []byte("secret"))
+  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", "", []byte("secret"))
   if err != nil {
     panic(err)
   }

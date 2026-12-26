@@ -38,6 +38,7 @@ func main() {
 The pages below cover each routing topic in detail:
 
 - [**Using HTTP method**](./http-method/) -- Register routes for GET, POST, PUT, DELETE, PATCH, HEAD, and OPTIONS.
+- [**Using the QUERY method**](./query-method/) -- Send a query in the request body with the QUERY method (v1.13+).
 - [**Parameters in path**](./param-in-path/) -- Capture dynamic segments from URL paths (e.g. `/user/:name`).
 - [**Querystring parameters**](./querystring-param/) -- Read query string values from the request URL.
 - [**Query and post form**](./query-and-post-form/) -- Access both query string and POST form data in the same handler.

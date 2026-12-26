@@ -4,40 +4,40 @@ sidebar:
   order: 2
 ---
 
-[MsgPack](https://msgpack.org/) (MessagePack) is a compact binary serialization format -- think of it as a faster, smaller alternative to JSON. Gin includes MsgPack rendering and binding support by default, which means your application can accept and return MsgPack-encoded data out of the box using `c.Bind()` and `c.Render()` with the appropriate content type.
+[MsgPack](https://msgpack.org/)（MessagePack）はコンパクトなバイナリシリアライズ形式で、JSONより高速で小さい代替と考えることができます。GinにはデフォルトでMsgPackのレンダリングとバインディングのサポートが含まれているため、アプリケーションは適切なコンテンツタイプを指定して`c.Bind()`と`c.Render()`を使用するだけで、MsgPackでエンコードされたデータを送受信できます。
 
-However, many applications only use JSON and never need MsgPack. In that case, the MsgPack dependency adds unnecessary weight to your compiled binary. You can strip it out with the `nomsgpack` build tag.
+しかし、多くのアプリケーションはJSONだけを使用し、MsgPackを必要としません。その場合、MsgPackの依存関係はコンパイル後のバイナリを不必要に大きくします。`nomsgpack`ビルドタグを使用すると、これを取り除くことができます。
 
-## Building without MsgPack
+## MsgPackなしでのビルド
 
-Pass the `nomsgpack` tag to `go build`:
+`go build`に`nomsgpack`タグを渡します：
 
 ```sh
 go build -tags=nomsgpack .
 ```
 
-This also works with other Go commands:
+他のGoコマンドでも使用できます：
 
 ```sh
 go run -tags=nomsgpack .
 go test -tags=nomsgpack ./...
 ```
 
-## What changes
+## 変更点
 
-When you build with `nomsgpack`, Gin excludes the MsgPack rendering and binding code at compile time. This has a few practical effects:
+`nomsgpack`を付けてビルドすると、Ginはコンパイル時にMsgPackのレンダリングとバインディングのコードを除外します。これには次のような実際の影響があります：
 
-- The compiled binary is smaller because the MsgPack serialization library is not linked in.
-- Any handler that attempts to render or bind MsgPack data will no longer work. If you use `c.ProtoBuf()` or other non-MsgPack renderers, those are unaffected.
-- All JSON, XML, YAML, TOML, and ProtoBuf features continue to work normally.
+- MsgPackのシリアライズライブラリがリンクされないため、コンパイル後のバイナリが小さくなります。
+- MsgPackデータをレンダリングまたはバインドしようとするハンドラは動作しなくなります。`c.ProtoBuf()`など、MsgPack以外のレンダラーには影響しません。
+- JSON、XML、YAML、TOML、ProtoBufのすべての機能は引き続き通常どおり動作します。
 
 :::note
-If your API does not serve MsgPack responses and you do not call `c.MsgPack()` anywhere, it is safe to use this tag. Your existing JSON and HTML handlers will behave identically.
+APIがMsgPackレスポンスを提供せず、どこからも`c.MsgPack()`を呼び出していなければ、このタグを安全に使用できます。既存のJSONハンドラとHTMLハンドラの動作は変わりません。
 :::
 
-## Verifying the result
+## 結果の確認
 
-You can confirm the binary size reduction by comparing builds:
+ビルド結果を比較すると、バイナリサイズの削減を確認できます：
 
 ```sh
 # Standard build
@@ -49,4 +49,4 @@ go build -tags=nomsgpack -o gin-app-nomsgpack .
 ls -lh gin-app-nomsgpack
 ```
 
-The exact savings depend on your application, but removing MsgPack typically shaves a small amount off the final binary. For more background, see the [original pull request](https://github.com/gin-gonic/gin/pull/1852).
+実際の削減量はアプリケーションによって異なりますが、通常、MsgPackを取り除くと最終的なバイナリが少し小さくなります。詳しい背景については、[元のプルリクエスト](https://github.com/gin-gonic/gin/pull/1852)を参照してください。

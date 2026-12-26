@@ -38,6 +38,7 @@ func main() {
 以下のページでは各ルーティングトピックを詳しく説明します：
 
 - [**HTTPメソッドの使用**](./http-method/) -- GET、POST、PUT、DELETE、PATCH、HEAD、OPTIONSのルートを登録します。
+- [**QUERYメソッドの使用**](./query-method/) -- QUERYメソッドでリクエストボディにクエリを含めて送信します（v1.13+）。
 - [**パス内のパラメータ**](./param-in-path/) -- URLパスから動的セグメントをキャプチャします（例：`/user/:name`）。
 - [**クエリ文字列パラメータ**](./querystring-param/) -- リクエストURLからクエリ文字列の値を読み取ります。
 - [**クエリとポストフォーム**](./query-and-post-form/) -- 同じハンドラ内でクエリ文字列とPOSTフォームデータの両方にアクセスします。

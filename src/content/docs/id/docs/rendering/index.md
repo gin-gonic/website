@@ -1,7 +1,7 @@
 ---
 title: "Rendering"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin mendukung rendering respons dalam berbagai format termasuk JSON, XML, YAML, ProtoBuf, HTML, dan lainnya. Setiap metode rendering mengikuti pola yang sama: panggil metode pada `*gin.Context` dengan kode status HTTP dan data yang akan diserialisasi. Gin menangani header content-type, serialisasi, dan penulisan respons secara otomatis.
@@ -59,3 +59,4 @@ func main() {
 - [**Rendering HTML**](./html-rendering/) -- Render template HTML dengan data dinamis
 - [**Template ganda**](./multiple-template/) -- Menggunakan beberapa set template dalam satu aplikasi
 - [**Bind binary tunggal dengan template**](./bind-single-binary-with-template/) -- Menyematkan template ke dalam binary yang dikompilasi
+- [**Rendering PDF**](./pdf/) -- Kirim data PDF dengan content type yang benar (v1.13+)

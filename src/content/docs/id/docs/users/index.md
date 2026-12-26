@@ -8,16 +8,16 @@ Gin digunakan di produksi oleh perusahaan dan proyek open-source dari berbagai u
 
 ## Daftar Proyek Luar Biasa
 
-- [gorush](https://github.com/appleboy/gorush): A push notification server written in Go.
-- [fnproject](https://github.com/fnproject/fn): The container native, cloud agnostic serverless platform.
-- [photoprism](https://github.com/photoprism/photoprism): AI-Powered Photos App for the Decentralized Web.
-- [lura](https://github.com/luraproject/lura): Ultra performant API Gateway with middlewares.
-- [picfit](https://github.com/thoas/picfit): An image resizing server written in Go.
-- [gotify](https://github.com/gotify/server): A simple server for sending and receiving messages in real-time per WebSocket.
-- [cds](https://github.com/ovh/cds): Enterprise-Grade Continuous Delivery & DevOps Automation Open Source Platform.
-- [drone](https://github.com/harness/drone): A container-native, Continuous Delivery platform built on Go.
-- [go-admin](https://github.com/GoAdminGroup/go-admin): A data visualization and admin panel framework for Go.
-- [room](https://github.com/andreimerlescu/room): A drop in _waiting room_ middleware for high throughput web applications.
+- [gorush](https://github.com/appleboy/gorush): Server notifikasi push yang ditulis dalam Go.
+- [fnproject](https://github.com/fnproject/fn): Platform serverless native container yang tidak terikat pada cloud tertentu.
+- [photoprism](https://github.com/photoprism/photoprism): Aplikasi foto bertenaga AI untuk Web Terdesentralisasi.
+- [lura](https://github.com/luraproject/lura): API Gateway berperforma sangat tinggi dengan middleware.
+- [picfit](https://github.com/thoas/picfit): Server pengubah ukuran gambar yang ditulis dalam Go.
+- [gotify](https://github.com/gotify/server): Server sederhana untuk mengirim dan menerima pesan secara real-time melalui WebSocket.
+- [cds](https://github.com/ovh/cds): Platform open source kelas enterprise untuk Continuous Delivery & otomatisasi DevOps.
+- [drone](https://github.com/harness/drone): Platform Continuous Delivery native container yang dibangun dengan Go.
+- [go-admin](https://github.com/GoAdminGroup/go-admin): Framework visualisasi data dan panel admin untuk Go.
+- [room](https://github.com/andreimerlescu/room): Middleware _ruang tunggu_ siap pakai untuk aplikasi web ber-throughput tinggi.
 
 ## Kirim proyek Anda
 

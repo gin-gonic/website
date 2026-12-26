@@ -1,7 +1,7 @@
 ---
 title: "세션 관리"
 sidebar:
-  order: 9
+  order: 11
 ---
 
 세션을 사용하면 여러 HTTP 요청에 걸쳐 사용자별 데이터를 저장할 수 있습니다. HTTP는 무상태이므로, 세션은 쿠키나 다른 메커니즘을 사용하여 재방문 사용자를 식별하고 저장된 데이터를 가져옵니다.
@@ -83,7 +83,7 @@ func main() {
   r := gin.Default()
 
   // 세션 저장을 위해 Redis에 연결
-  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", []byte("secret"))
+  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", "", []byte("secret"))
   if err != nil {
     panic(err)
   }

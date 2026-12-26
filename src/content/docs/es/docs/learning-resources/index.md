@@ -52,7 +52,7 @@ Una plataforma completa que ofrece desafíos progresivos de Gin que complementan
     <div class="video-container">
       <video controls width="100%">
         <source src="https://github.com/user-attachments/assets/23468aab-a032-4326-9d05-84de86c9128c" type="video/mp4">
-        Your browser does not support the video tag.
+        Tu navegador no admite la etiqueta de video.
       </video>
       <p class="video-caption">Una breve introducción a la plataforma Go Interview Practice</p>
     </div>

@@ -1,7 +1,7 @@
 ---
 title: "بهترین روش‌های امنیتی"
 sidebar:
-  order: 8
+  order: 10
 ---
 
 برنامه‌های وب هدف اصلی مهاجمان هستند. یک برنامه Gin که ورودی کاربر را مدیریت می‌کند، داده‌ها را ذخیره می‌کند یا پشت یک پروکسی معکوس اجرا می‌شود، قبل از رفتن به تولید نیاز به پیکربندی امنیتی عمدی دارد. این راهنما مهم‌ترین دفاع‌ها را پوشش می‌دهد و نحوه اعمال هر کدام را با میان‌افزار Gin و کتابخانه‌های استاندارد Go نشان می‌دهد.
@@ -54,44 +54,50 @@ func main() {
 
 جعل درخواست بین‌سایتی مرورگر کاربر احراز هویت شده را فریب می‌دهد تا درخواست‌های ناخواسته به برنامه شما ارسال کند. هر نقطه پایانی تغییردهنده وضعیت (POST، PUT، DELETE) که برای احراز هویت بر کوکی‌ها تکیه دارد نیاز به محافظت CSRF دارد.
 
-از میان‌افزار [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) برای اضافه کردن محافظت مبتنی بر توکن استفاده کنید.
+از Go 1.25، کتابخانه استاندارد شامل [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection) است. متد `Check` آن را در یک میان‌افزار فراخوانی کنید تا درخواست‌های cross-origin مرورگرها رد شوند:
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // Optional: allow another origin that you control
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+این روش مبدأ درخواست را بررسی می‌کند، نه یک توکن را، بنابراین فرم‌های شما به فیلد مخفی CSRF نیاز ندارند. از هدر `Sec-Fetch-Site` استفاده می‌کند یا اگر این هدر وجود نداشته باشد، `Origin` را با `Host` مقایسه می‌کند. درخواست‌هایی که هیچ‌کدام از این دو هدر را ندارند مجاز هستند، زیرا فرض می‌شود از همان مبدأ یا از کلاینت‌های غیرمرورگری مانند curl آمده‌اند.
+
+:::caution
+درخواست‌های `GET`، `HEAD` و `OPTIONS` همیشه مجاز هستند، بنابراین handlerهای این متدها هرگز نباید وضعیت را تغییر دهند. `QUERY` در این فهرست نیست: با اینکه متدی امن است، درخواست‌های cross-origin با متد `QUERY` رد می‌شوند، مگر اینکه به مبدأ آن‌ها اعتماد کنید.
+:::
 
 :::note
 محافظت CSRF برای برنامه‌هایی که از احراز هویت مبتنی بر کوکی استفاده می‌کنند حیاتی است. APIهایی که تنها بر هدرهای `Authorization` (مثلاً توکن‌های Bearer) تکیه دارند در برابر CSRF آسیب‌پذیر نیستند زیرا مرورگرها آن هدرها را به طور خودکار ضمیمه نمی‌کنند.
@@ -233,7 +239,7 @@ c.Header("X-Content-Type-Options", "nosniff")
 
 ## میان‌افزار هدرهای امنیتی
 
-اضافه کردن هدرهای امنیتی یکی از ساده‌ترین و مؤثرترین گام‌های سخت‌سازی است. صفحه کامل [هدرهای امنیتی](/en/docs/middleware/security-headers/) را برای مثال دقیق ببینید. در زیر خلاصه‌ای از هدرهای ضروری آمده است.
+اضافه کردن هدرهای امنیتی یکی از ساده‌ترین و مؤثرترین گام‌های سخت‌سازی است. صفحه کامل [هدرهای امنیتی](/fa/docs/middleware/security-headers/) را برای مثال دقیق ببینید. در زیر خلاصه‌ای از هدرهای ضروری آمده است.
 
 ```go
 func SecurityHeaders() gin.HandlerFunc {
@@ -267,7 +273,7 @@ func SecurityHeaders() gin.HandlerFunc {
 router.SetTrustedProxies([]string{"10.0.0.1", "192.168.1.0/24"})
 ```
 
-صفحه [پروکسی‌های مورد اعتماد](/en/docs/server-config/trusted-proxies/) را برای توضیح کامل و گزینه‌های پیکربندی ببینید.
+صفحه [پروکسی‌های مورد اعتماد](/fa/docs/server-config/trusted-proxies/) را برای توضیح کامل و گزینه‌های پیکربندی ببینید.
 
 ## HTTPS و TLS
 
@@ -283,7 +289,7 @@ func main() {
 }
 ```
 
-صفحه [پشتیبانی از Let's Encrypt](/en/docs/server-config/support-lets-encrypt/) را برای دستورالعمل‌های کامل راه‌اندازی شامل مدیران گواهی سفارشی ببینید.
+صفحه [پشتیبانی از Let's Encrypt](/fa/docs/server-config/support-lets-encrypt/) را برای دستورالعمل‌های کامل راه‌اندازی شامل مدیران گواهی سفارشی ببینید.
 
 :::note
 همیشه HTTPS را با هدر `Strict-Transport-Security` (HSTS) ترکیب کنید تا از حملات تنزل پروتکل جلوگیری شود. وقتی هدر HSTS تنظیم شود، مرورگرها از اتصال از طریق HTTP ساده خودداری خواهند کرد.
@@ -291,8 +297,8 @@ func main() {
 
 ## همچنین ببینید
 
-- [هدرهای امنیتی](/en/docs/middleware/security-headers/)
-- [پروکسی‌های مورد اعتماد](/en/docs/server-config/trusted-proxies/)
-- [پشتیبانی از Let's Encrypt](/en/docs/server-config/support-lets-encrypt/)
-- [میان‌افزار سفارشی](/en/docs/middleware/custom-middleware/)
-- [اتصال و اعتبارسنجی](/en/docs/binding/binding-and-validation/)
+- [هدرهای امنیتی](/fa/docs/middleware/security-headers/)
+- [پروکسی‌های مورد اعتماد](/fa/docs/server-config/trusted-proxies/)
+- [پشتیبانی از Let's Encrypt](/fa/docs/server-config/support-lets-encrypt/)
+- [میان‌افزار سفارشی](/fa/docs/middleware/custom-middleware/)
+- [اتصال و اعتبارسنجی](/fa/docs/binding/binding-and-validation/)

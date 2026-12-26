@@ -31,7 +31,7 @@ O Gin combina a simplicidade do roteamento no estilo Express.js com as caracter�
 
 ### Pré-requisitos
 
-- **Versão do Go**: O Gin requer [Go](https://go.dev/) versão [1.25](https://go.dev/doc/devel/release#go1.25) ou superior
+- **Versão do Go**: O Gin requer [Go](https://go.dev/) versão [1.26](https://go.dev/doc/devel/release#go1.26.0) ou superior
 - **Conhecimento básico de Go**: Familiaridade com a sintaxe do Go e gerenciamento de pacotes é útil
 
 ### Instalação

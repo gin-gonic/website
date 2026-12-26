@@ -6,7 +6,7 @@ sidebar:
 
 JSONP (JSON with Padding) adalah teknik untuk membuat permintaan cross-domain dari browser yang belum mendukung CORS. Cara kerjanya adalah membungkus respons JSON dalam pemanggilan fungsi JavaScript. Browser memuat respons melalui tag `<script>`, yang tidak tunduk pada kebijakan same-origin, dan fungsi pembungkus dieksekusi dengan data sebagai argumennya.
 
-Ketika Anda memanggil `c.JSONP()`, Gin memeriksa parameter query `callback`. Jika ada, body respons dibungkus sebagai `callbackName({"foo":"bar"})` dengan `Content-Type` berupa `application/javascript`. Jika tidak ada callback, respons berperilaku seperti pemanggilan `c.JSON()` standar.
+Ketika Anda memanggil `c.JSONP()`, Gin memeriksa parameter query `callback`. Jika ada, body respons dibungkus sebagai `callbackName({"foo":"bar"});` dengan `Content-Type` berupa `application/javascript`. Jika tidak ada callback, respons berperilaku seperti pemanggilan `c.JSON()` standar.
 
 :::note
 JSONP adalah teknik lama. Untuk aplikasi modern, gunakan [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) sebagai gantinya. CORS lebih aman, mendukung semua metode HTTP (bukan hanya GET), dan tidak memerlukan pembungkusan respons dalam callback. Gunakan JSONP hanya ketika Anda perlu mendukung browser sangat lama atau mengintegrasikan dengan sistem pihak ketiga yang memerlukannya.
@@ -31,7 +31,7 @@ func main() {
 
     // The callback name is read from the query string, e.g.:
     // GET /JSONP?callback=x
-    // Will output  :   x({\"foo\":\"bar\"})
+    // Will output  :   x({"foo":"bar"});
     c.JSONP(http.StatusOK, data)
   })
 

@@ -38,6 +38,7 @@ func main() {
 Aşağıdaki sayfalar her yönlendirme konusunu ayrıntılı olarak kapsar:
 
 - [**HTTP metodu kullanımı**](./http-method/) -- GET, POST, PUT, DELETE, PATCH, HEAD ve OPTIONS için rota kaydetme.
+- [**QUERY metodu kullanımı**](./query-method/) -- QUERY metoduyla sorguyu istek gövdesinde gönderin (v1.13+).
 - [**Yol parametreleri**](./param-in-path/) -- URL yollarından dinamik segmentleri yakalama (ör. `/user/:name`).
 - [**Sorgu dizesi parametreleri**](./querystring-param/) -- İstek URL'sinden sorgu dizesi değerlerini okuma.
 - [**Sorgu ve post formu**](./query-and-post-form/) -- Aynı işleyicide hem sorgu dizesi hem de POST form verilerine erişme.

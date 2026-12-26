@@ -1,7 +1,7 @@
 ---
 title: "セッション管理"
 sidebar:
-  order: 9
+  order: 11
 ---
 
 セッションを使用すると、複数のHTTPリクエストにまたがってユーザー固有のデータを保存できます。HTTPはステートレスであるため、セッションはCookieやその他のメカニズムを使用してリターンユーザーを識別し、保存されたデータを取得します。
@@ -83,7 +83,7 @@ func main() {
   r := gin.Default()
 
   // セッションストレージ用にRedisに接続
-  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", []byte("secret"))
+  store, err := redis.NewStore(10, "tcp", "localhost:6379", "", "", []byte("secret"))
   if err != nil {
     panic(err)
   }
