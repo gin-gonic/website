@@ -61,6 +61,10 @@ curl http://localhost:8080/
 # => ohai
 ```
 
+:::note
+v1.13'ten itibaren `gin.Recovery()`, yakalanan panic'i `c.Errors` içine de ekler. `gin.CustomRecovery()` kullanırken bunu işleyiciniz belirler: panic'in kaydedilmesini istiyorsanız işleyicinin içinde `c.Error()` çağırın. Bunun istisnası kopmuş istemci bağlantısıdır: bu durumda Gin hatayı kendisi ekler ve işleyicinizi çağırmaz. Bu kaydı `c.Next()` sonrasında yalnızca kurtarma ara katmanından önce kaydedilen ara katmanlar okuyabilir, çünkü panic daha sonra kaydedilen ara katmanların kalan kısmını atlar.
+:::
+
 ## Ayrıca bakınız
 
 - [Özel ara katman](/tr/docs/middleware/custom-middleware/)
