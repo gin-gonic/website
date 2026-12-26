@@ -38,6 +38,7 @@ func main() {
 Halaman-halaman di bawah ini membahas setiap topik routing secara detail:
 
 - [**Menggunakan metode HTTP**](./http-method/) -- Mendaftarkan rute untuk GET, POST, PUT, DELETE, PATCH, HEAD, dan OPTIONS.
+- [**Menggunakan metode QUERY**](./query-method/) -- Kirim query di dalam body permintaan dengan metode QUERY (v1.13+).
 - [**Parameter di path**](./param-in-path/) -- Menangkap segmen dinamis dari path URL (misal `/user/:name`).
 - [**Parameter querystring**](./querystring-param/) -- Membaca nilai query string dari URL permintaan.
 - [**Query dan post form**](./query-and-post-form/) -- Mengakses data query string dan POST form dalam handler yang sama.

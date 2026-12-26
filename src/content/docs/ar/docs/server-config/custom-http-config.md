@@ -52,15 +52,28 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }
 ```
+
+## مهلة قراءة الترويسات (v1.13+)
+
+إذا كنت تحتاج فقط إلى تحديد مدة انتظار الخادم لترويسات الطلب، فلا حاجة إلى إنشاء `http.Server` خاص بك. اضبط `Engine.ReadHeaderTimeout`، الذي ينطبق على الخوادم التي تبدأ عبر `Run` و`RunTLS` و`RunUnix` و`RunListener`:
+
+```go
+router := gin.Default()
+router.ReadHeaderTimeout = 5 * time.Second
+router.Run(":8080")
+```
+
+القيمة الافتراضية هي 10 ثوانٍ، وهي تحمي من هجمات Slowloris. تستخدم القيمة صفر أو أي قيمة سالبة القيمة الافتراضية أيضاً، لذلك لا يمكنك تعطيل المهلة بهذه الطريقة. لا يطبّق Gin هذا الإعداد على `http.Server` الذي تنشئه بنفسك: اضبط حقل `ReadHeaderTimeout` الخاص به كما في المثال أعلاه.
 
 ## اختبره
 

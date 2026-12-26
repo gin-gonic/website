@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | Replaces `encoding/json` with [go-json](https://github.com/goccy/go-json) |
 | `jsoniter` | Replaces `encoding/json` with [jsoniter](https://github.com/json-iterator/go) |
-| `sonic avx` | Replaces `encoding/json` with [sonic](https://github.com/bytedance/sonic) (requires AVX CPU instructions) |
+| `sonic` | Replaces `encoding/json` with [sonic](https://github.com/bytedance/sonic) (accelerated on amd64 and arm64) |
 | `nomsgpack` | Disables MsgPack rendering support |
+| `validator_novalidatefn` | Disables the `validateFn` validation rule to reduce binary size (v1.13+) |
 
 :::note
 Build tags only affect how Gin is compiled. Your application code (route handlers, middleware, etc.) does not need to change when you switch tags.
@@ -43,3 +44,4 @@ The pages below cover each build tag in detail:
 
 - [**Build with JSON replacement**](./json-replacement/) -- Replace the default JSON encoder with go-json, jsoniter, or sonic for faster serialization.
 - [**Build without MsgPack**](./nomsgpack/) -- Disable MsgPack rendering with the `nomsgpack` build tag to reduce binary size.
+- [**Build without the validateFn rule**](./without-validatefn/) -- Disable the `validateFn` rule with the `validator_novalidatefn` build tag to reduce binary size (v1.13+).

@@ -73,3 +73,45 @@ func main() {
   router.Run()
 }
 ```
+
+### 偵測請求的 scheme（v1.13+）
+
+當代理負責終止 TLS 時，即使客戶端使用 HTTPS，你的應用程式收到的仍是一般 HTTP。`c.Scheme()` 會回傳原始的 scheme，也就是 `"http"` 或 `"https"`。你可以用它建立絕對 URL，或重新導向到 HTTPS。
+
+`SetTrustedProxies` 也會影響此方法。如果與 Gin 的連線使用 TLS，`c.Scheme()` 會回傳 `https`。否則，只有當請求來自受信任的代理時，它才會讀取 `X-Forwarded-Proto` 等標頭。對於不受信任的來源，它會忽略這些標頭並回傳 `http`。
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // No proxy is trusted. Behind a proxy, pass its address instead:
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# Output: http
+```
+
+Gin 的預設設定會信任所有代理，此時同樣的請求會回傳 `https`：任何客戶端都能偽造 scheme。
+
+:::caution
+你的代理必須覆寫 `X-Forwarded-Proto`，並移除舊式的 `X-Forwarded-Protocol`、`X-Forwarded-Ssl` 和 `X-Url-Scheme` 標頭。如果代理直接轉送這些標頭，客戶端仍然可以偽造 scheme。
+:::
+
+`TrustedPlatform` 只影響 `ClientIP()`，不會改變 `c.Scheme()` 的結果。因此即使使用 CDN，也請設定 `SetTrustedProxies`。

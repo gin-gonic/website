@@ -38,6 +38,7 @@ func main() {
 As páginas abaixo cobrem cada tópico de roteamento em detalhes:
 
 - [**Usando métodos HTTP**](./http-method/) -- Registre rotas para GET, POST, PUT, DELETE, PATCH, HEAD e OPTIONS.
+- [**Usando o método QUERY**](./query-method/) -- Envie uma consulta no corpo da requisição com o método QUERY (v1.13+).
 - [**Parâmetros no caminho**](./param-in-path/) -- Capture segmentos dinâmicos dos caminhos de URL (ex.: `/user/:name`).
 - [**Parâmetros de querystring**](./querystring-param/) -- Leia valores de query string da URL da requisição.
 - [**Query e formulário post**](./query-and-post-form/) -- Acesse tanto dados de query string quanto de formulário POST no mesmo handler.

@@ -59,3 +59,4 @@ func main() {
 - [**HTML 渲染**](./html-rendering/) -- 使用動態資料渲染 HTML 模板
 - [**多重模板**](./multiple-template/) -- 在單一應用程式中使用多組模板
 - [**將模板綁定到單一二進位檔**](./bind-single-binary-with-template/) -- 將模板嵌入編譯後的二進位檔
+- [**PDF 渲染**](./pdf/) -- 以正確的內容類型傳送 PDF 資料（v1.13+）

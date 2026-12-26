@@ -38,6 +38,7 @@ func main() {
 Las siguientes páginas cubren cada tema de enrutamiento en detalle:
 
 - [**Uso de métodos HTTP**](./http-method/) -- Registrar rutas para GET, POST, PUT, DELETE, PATCH, HEAD y OPTIONS.
+- [**Uso del método QUERY**](./query-method/) -- Envía una consulta en el cuerpo de la solicitud con el método QUERY (v1.13+).
 - [**Parámetros en la ruta**](./param-in-path/) -- Capturar segmentos dinámicos de las rutas URL (ej. `/user/:name`).
 - [**Parámetros de cadena de consulta**](./querystring-param/) -- Leer valores de la cadena de consulta de la URL de la solicitud.
 - [**Consulta y formulario post**](./query-and-post-form/) -- Acceder tanto a la cadena de consulta como a los datos del formulario POST en el mismo handler.

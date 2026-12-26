@@ -15,6 +15,7 @@ Gin menyediakan metode yang memetakan langsung ke kata kerja HTTP, membuatnya mu
 | **DELETE**  | Menghapus sumber daya                 |
 | **HEAD**    | Sama seperti GET tetapi tanpa body    |
 | **OPTIONS** | Menjelaskan opsi komunikasi           |
+| **QUERY**   | Query aman dengan body permintaan (v1.13+) |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [Parameter di path](/id/docs/routing/param-in-path/)
 - [Mengelompokkan rute](/id/docs/routing/grouping-routes/)
 - [Parameter query string](/id/docs/routing/querystring-param/)
+- [Menggunakan metode QUERY](/id/docs/routing/query-method/)

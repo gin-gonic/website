@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | `encoding/json`을 [go-json](https://github.com/goccy/go-json)으로 교체 |
 | `jsoniter` | `encoding/json`을 [jsoniter](https://github.com/json-iterator/go)로 교체 |
-| `sonic avx` | `encoding/json`을 [sonic](https://github.com/bytedance/sonic)으로 교체 (AVX CPU 명령어 필요) |
+| `sonic` | `encoding/json`을 [sonic](https://github.com/bytedance/sonic)으로 교체 (amd64 및 arm64에서 가속) |
 | `nomsgpack` | MsgPack 렌더링 지원 비활성화 |
+| `validator_novalidatefn` | `validateFn` 유효성 검사 규칙을 비활성화하여 바이너리 크기 감소 (v1.13+) |
 
 :::note
 빌드 태그는 Gin이 컴파일되는 방식에만 영향을 줍니다. 애플리케이션 코드(라우트 핸들러, 미들웨어 등)는 태그를 전환할 때 변경할 필요가 없습니다.
@@ -43,3 +44,4 @@ go build -tags=nomsgpack,go_json .
 
 - [**JSON 교체로 빌드**](./json-replacement/) -- 기본 JSON 인코더를 go-json, jsoniter 또는 sonic으로 교체하여 더 빠른 직렬화를 달성합니다.
 - [**MsgPack 없이 빌드**](./nomsgpack/) -- `nomsgpack` 빌드 태그로 MsgPack 렌더링을 비활성화하여 바이너리 크기를 줄입니다.
+- [**validateFn 규칙 없이 빌드**](./without-validatefn/) -- `validator_novalidatefn` 빌드 태그로 `validateFn` 규칙을 비활성화하여 바이너리 크기를 줄입니다 (v1.13+).

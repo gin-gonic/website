@@ -52,15 +52,28 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }
 ```
+
+## 请求头读取超时（v1.13+）
+
+如果只需要限制服务器等待请求头的时间，不必自行创建 `http.Server`。设置 `Engine.ReadHeaderTimeout` 即可，它适用于通过 `Run`、`RunTLS`、`RunUnix` 和 `RunListener` 启动的服务器：
+
+```go
+router := gin.Default()
+router.ReadHeaderTimeout = 5 * time.Second
+router.Run(":8080")
+```
+
+默认值为 10 秒，可防范 Slowloris 攻击。零或负值也会使用默认值，因此无法用这种方式禁用超时。Gin 不会将此设置应用到你自行创建的 `http.Server`：请像上面的示例那样设置它的 `ReadHeaderTimeout` 字段。
 
 ## 测试
 

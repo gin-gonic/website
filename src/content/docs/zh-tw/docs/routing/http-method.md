@@ -15,6 +15,7 @@ Gin 提供了直接對應 HTTP 動詞的方法，讓建構 RESTful API 變得簡
 | **DELETE**  | 刪除資源                            |
 | **HEAD**    | 與 GET 相同但不含回應主體           |
 | **OPTIONS** | 描述通訊選項                        |
+| **QUERY**   | 帶有請求主體的安全查詢（v1.13+） |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [路徑參數](/zh-tw/docs/routing/param-in-path/)
 - [路由分組](/zh-tw/docs/routing/grouping-routes/)
 - [查詢字串參數](/zh-tw/docs/routing/querystring-param/)
+- [使用 QUERY 方法](/zh-tw/docs/routing/query-method/)

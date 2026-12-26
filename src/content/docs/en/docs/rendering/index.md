@@ -59,3 +59,4 @@ func main() {
 - [**HTML rendering**](./html-rendering/) -- Render HTML templates with dynamic data
 - [**Multiple templates**](./multiple-template/) -- Use multiple template sets in a single application
 - [**Bind single binary with template**](./bind-single-binary-with-template/) -- Embed templates into your compiled binary
+- [**PDF rendering**](./pdf/) -- Send PDF data with the correct content type (v1.13+)

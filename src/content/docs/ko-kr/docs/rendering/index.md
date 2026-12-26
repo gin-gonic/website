@@ -59,3 +59,4 @@ func main() {
 - [**HTML 렌더링**](./html-rendering/) -- 동적 데이터로 HTML 템플릿 렌더링
 - [**다중 템플릿**](./multiple-template/) -- 단일 애플리케이션에서 여러 템플릿 세트 사용
 - [**단일 바이너리에 템플릿 바인딩**](./bind-single-binary-with-template/) -- 컴파일된 바이너리에 템플릿 임베드
+- [**PDF 렌더링**](./pdf/) -- 올바른 콘텐츠 타입으로 PDF 데이터를 전송합니다 (v1.13+)

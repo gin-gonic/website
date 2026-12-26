@@ -30,8 +30,9 @@ go build -tags=nomsgpack,go_json .
 |---|---|
 | `go_json` | 将 `encoding/json` 替换为 [go-json](https://github.com/goccy/go-json) |
 | `jsoniter` | 将 `encoding/json` 替换为 [jsoniter](https://github.com/json-iterator/go) |
-| `sonic avx` | 将 `encoding/json` 替换为 [sonic](https://github.com/bytedance/sonic)（需要 AVX CPU 指令集） |
+| `sonic` | 将 `encoding/json` 替换为 [sonic](https://github.com/bytedance/sonic)（在 amd64 和 arm64 上有加速） |
 | `nomsgpack` | 禁用 MsgPack 渲染支持 |
+| `validator_novalidatefn` | 禁用 `validateFn` 验证规则以减小二进制文件体积（v1.13+） |
 
 :::note
 构建标签仅影响 Gin 的编译方式。你的应用代码（路由处理函数、中间件等）在切换标签时不需要更改。
@@ -43,3 +44,4 @@ go build -tags=nomsgpack,go_json .
 
 - [**使用 JSON 替换构建**](./json-replacement/) -- 用 go-json、jsoniter 或 sonic 替换默认的 JSON 编码器以加速序列化。
 - [**不使用 MsgPack 构建**](./nomsgpack/) -- 使用 `nomsgpack` 构建标签禁用 MsgPack 渲染以减小二进制体积。
+- [**不使用 validateFn 规则构建**](./without-validatefn/) -- 使用 `validator_novalidatefn` 构建标签禁用 `validateFn` 规则，以减小二进制文件体积（v1.13+）。

@@ -10,7 +10,9 @@ The `net/http/httptest` package is the preferred way for HTTP testing.
 
 ### Suppress debug output
 
-Call `gin.SetMode(gin.TestMode)` before creating the router in your tests. This suppresses the debug-level route registration logs that Gin prints by default, keeping your test output clean. You can place this in `TestMain` so it applies to all tests in the package:
+Since v1.13, Gin uses test mode automatically under `go test`. This suppresses the debug-level route registration logs that Gin prints by default and keeps your test output clean, so calling `gin.SetMode(gin.TestMode)` is optional.
+
+The exception is when the `GIN_MODE` environment variable is set: Gin then uses that mode. To always use test mode, or if you use an earlier version, call `gin.SetMode` before creating the router. You can place this in `TestMain` so it applies to all tests in the package:
 
 ```go
 func TestMain(m *testing.M) {

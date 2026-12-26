@@ -59,3 +59,4 @@ func main() {
 - [**HTML 渲染**](./html-rendering/) -- 使用动态数据渲染 HTML 模板
 - [**多模板**](./multiple-template/) -- 在单个应用中使用多个模板集
 - [**将模板绑定到单一二进制文件**](./bind-single-binary-with-template/) -- 将模板嵌入编译后的二进制文件
+- [**PDF 渲染**](./pdf/) -- 以正确的内容类型发送 PDF 数据（v1.13+）

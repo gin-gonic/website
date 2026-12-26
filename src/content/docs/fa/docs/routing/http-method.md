@@ -15,6 +15,7 @@ Gin متدهایی ارائه می‌دهد که مستقیماً به افعا�
 | **DELETE**  | حذف یک منبع                          |
 | **HEAD**    | مانند GET اما بدون بدنه              |
 | **OPTIONS** | توصیف گزینه‌های ارتباط               |
+| **QUERY**   | پرس‌وجوی امن با بدنه درخواست (v1.13+) |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [پارامترها در مسیر](/en/docs/routing/param-in-path/)
 - [گروه‌بندی مسیرها](/en/docs/routing/grouping-routes/)
 - [پارامترهای رشته پرس‌وجو](/en/docs/routing/querystring-param/)
+- [استفاده از متد QUERY](/fa/docs/routing/query-method/)

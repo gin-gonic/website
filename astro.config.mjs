@@ -152,6 +152,7 @@ export default defineConfig({
               },
               items: [
                 { slug: "docs/routing/http-method" },
+                { slug: "docs/routing/query-method" },
                 { slug: "docs/routing/param-in-path" },
                 { slug: "docs/routing/querystring-param" },
                 { slug: "docs/routing" },

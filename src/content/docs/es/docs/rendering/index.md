@@ -59,3 +59,4 @@ func main() {
 - [**Renderizado HTML**](./html-rendering/) -- Renderizar plantillas HTML con datos dinámicos
 - [**Múltiples plantillas**](./multiple-template/) -- Usar múltiples conjuntos de plantillas en una sola aplicación
 - [**Incluir plantillas en un solo binario**](./bind-single-binary-with-template/) -- Incrustar plantillas en tu binario compilado
+- [**Renderizado de PDF**](./pdf/) -- Envía datos PDF con el tipo de contenido correcto (v1.13+)
