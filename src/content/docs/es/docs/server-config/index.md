@@ -1,7 +1,7 @@
 ---
 title: "Configuración del servidor"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin ofrece opciones flexibles de configuración del servidor. Dado que `gin.Engine` implementa la interfaz `http.Handler`, puedes usarlo con el `net/http.Server` estándar de Go para controlar tiempos de espera, TLS y otras configuraciones directamente.

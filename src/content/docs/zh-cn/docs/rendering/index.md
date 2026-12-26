@@ -1,7 +1,7 @@
 ---
 title: "渲染"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin 支持以多种格式渲染响应，包括 JSON、XML、YAML、ProtoBuf、HTML 等。每种渲染方法都遵循相同的模式：在 `*gin.Context` 上调用一个方法，传入 HTTP 状态码和要序列化的数据。Gin 会自动处理 Content-Type 头、序列化和写入响应。

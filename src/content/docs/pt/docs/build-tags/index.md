@@ -1,7 +1,7 @@
 ---
 title: "Tags de Build"
 sidebar:
-  order: 11
+  order: 0
 ---
 
 As [tags de build](https://pkg.go.dev/go/build#hdr-Build_Constraints) do Go (também chamadas de restrições de build) são diretivas que dizem ao compilador Go para incluir ou excluir arquivos durante a compilação. O Gin usa tags de build para permitir trocar implementações internas ou desabilitar recursos opcionais em tempo de compilação, sem alterar nenhum código da aplicação.

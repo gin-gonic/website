@@ -1,7 +1,7 @@
 ---
 title: "伺服器配置"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin 提供靈活的伺服器配置選項。由於 `gin.Engine` 實作了 `http.Handler` 介面，你可以將其與 Go 的標準 `net/http.Server` 一起使用，直接控制逾時、TLS 和其他設定。

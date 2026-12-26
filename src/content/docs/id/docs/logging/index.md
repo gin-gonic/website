@@ -1,7 +1,7 @@
 ---
 title: "Logging"
 sidebar:
-  order: 7
+  order: 0
 ---
 
 Gin menyertakan middleware logger bawaan yang mencatat detail tentang setiap permintaan HTTP, termasuk kode status, metode HTTP, path, dan latensi.

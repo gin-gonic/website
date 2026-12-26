@@ -1,7 +1,7 @@
 ---
 title: "Loglama"
 sidebar:
-  order: 7
+  order: 0
 ---
 
 Gin, durum kodu, HTTP metodu, yol ve gecikme dahil olmak üzere her HTTP isteği hakkında ayrıntıları kaydeden yerleşik bir logger ara katmanı içerir.

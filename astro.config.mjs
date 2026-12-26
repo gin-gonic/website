@@ -38,6 +38,7 @@ export default defineConfig({
         fa: {
           label: "Persian",
           lang: "fa",
+          dir: "rtl",
         },
         id: {
           label: "Bahasa Indonesia",
@@ -74,6 +75,7 @@ export default defineConfig({
         ar: {
           label: "عربي",
           lang: "ar",
+          dir: "rtl",
         },
       },
 
@@ -151,11 +153,11 @@ export default defineConfig({
                 ar: "التوجيه",
               },
               items: [
+                { slug: "docs/routing" },
                 { slug: "docs/routing/http-method" },
                 { slug: "docs/routing/query-method" },
                 { slug: "docs/routing/param-in-path" },
                 { slug: "docs/routing/querystring-param" },
-                { slug: "docs/routing" },
                 { slug: "docs/routing/multipart-urlencoded-form" },
                 { slug: "docs/routing/query-and-post-form" },
                 { slug: "docs/routing/map-as-querystring-or-postform" },

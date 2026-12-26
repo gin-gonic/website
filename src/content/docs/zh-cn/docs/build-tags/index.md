@@ -1,7 +1,7 @@
 ---
 title: "构建标签"
 sidebar:
-  order: 11
+  order: 0
 ---
 
 Go [构建标签](https://pkg.go.dev/go/build#hdr-Build_Constraints)（也称为构建约束）是告诉 Go 编译器在编译期间包含或排除文件的指令。Gin 使用构建标签让你可以在编译时替换内部实现或禁用可选功能，而无需更改任何应用代码。
