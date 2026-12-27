@@ -26,7 +26,6 @@ Pemahaman yang kuat tentang Go itu sendiri akan membuat bekerja dengan Gin jauh 
 Panduan yang ditulis komunitas yang memandu pembuatan aplikasi nyata dengan Gin.
 
 - **[Membangun RESTful API dengan Go dan Gin (Go.dev)](https://go.dev/doc/tutorial/web-service-gin)** -- Tutorial resmi Go yang menggunakan Gin untuk membangun layanan web sederhana.
-- **[Membangun REST API dengan Go, Gin, dan GORM (Digital Ocean)](https://www.digitalocean.com/community/tutorials/how-to-build-and-deploy-a-go-application)** -- Mencakup tata letak proyek, integrasi database, dan deployment.
 
 ## Platform Belajar Interaktif
 
