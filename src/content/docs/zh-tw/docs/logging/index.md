@@ -1,7 +1,7 @@
 ---
 title: "日誌記錄"
 sidebar:
-  order: 7
+  order: 0
 ---
 
 Gin 內含一個日誌記錄中介軟體，記錄每個 HTTP 請求的詳細資訊，包括狀態碼、HTTP 方法、路徑和延遲時間。

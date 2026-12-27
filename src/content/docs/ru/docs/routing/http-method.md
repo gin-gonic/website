@@ -15,6 +15,7 @@ Gin предоставляет методы, которые напрямую с�
 | **DELETE**  | Удаление ресурса                  |
 | **HEAD**    | То же, что GET, но без тела       |
 | **OPTIONS** | Описание параметров взаимодействия|
+| **QUERY**   | Безопасный запрос данных с телом (v1.13+) |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [Параметры в пути](/ru/docs/routing/param-in-path/)
 - [Группировка маршрутов](/ru/docs/routing/grouping-routes/)
 - [Параметры строки запроса](/ru/docs/routing/querystring-param/)
+- [Использование метода QUERY](/ru/docs/routing/query-method/)

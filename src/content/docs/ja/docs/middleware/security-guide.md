@@ -54,44 +54,50 @@ func main() {
 
 クロスサイトリクエストフォージェリは、認証済みユーザーのブラウザを騙してアプリケーションに不要なリクエストを送信させます。認証にCookieを使用するすべての状態変更エンドポイント（POST、PUT、DELETE）にはCSRF保護が必要です。
 
-[`gin-contrib/csrf`](https://github.com/gin-contrib/csrf)ミドルウェアを使用してトークンベースの保護を追加します。
+Go 1.25以降、標準ライブラリには[`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection)が含まれています。ミドルウェアで`Check`メソッドを呼び出し、ブラウザからのクロスオリジンリクエストを拒否します：
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // 任意: 自分が管理する別のオリジンを許可する
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+これはトークンではなくリクエストの送信元を検査するため、フォームに隠しCSRFフィールドは必要ありません。`Sec-Fetch-Site`ヘッダーを使用し、このヘッダーがない場合は`Origin`と`Host`を比較します。どちらのヘッダーもないリクエストは、同一オリジンか、curlなどブラウザ以外のクライアントからのものとみなされ、許可されます。
+
+:::caution
+`GET`、`HEAD`、`OPTIONS`リクエストは常に許可されるため、これらのメソッドのハンドラで状態を変更してはいけません。`QUERY`はこのリストに含まれません。安全なメソッドですが、オリジンを信頼していない限り、クロスオリジンの`QUERY`リクエストは拒否されます。
+:::
 
 :::note
 CSRF保護はCookieベースの認証を使用するアプリケーションに不可欠です。`Authorization`ヘッダー（例：Bearerトークン）のみに依存するAPIは、ブラウザがそれらのヘッダーを自動的に付与しないため、CSRFに対して脆弱ではありません。

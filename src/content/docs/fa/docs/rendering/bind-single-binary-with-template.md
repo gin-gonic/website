@@ -75,4 +75,4 @@ func loadTemplate() (*template.Template, error) {
 }
 ```
 
-یک مثال کامل در دایرکتوری [assets-in-binary/example01](https://github.com/gin-gonic/examples/tree/master/assets-in-binary/example01) ببینید.
+یک مثال کامل در دایرکتوری [assets-in-binary](https://github.com/gin-gonic/examples/tree/master/assets-in-binary) ببینید.

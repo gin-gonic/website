@@ -6,39 +6,9 @@ sidebar:
 
 Exponer métricas de la aplicación te permite monitorear tasas de solicitudes, latencias, tasas de error y uso de recursos en producción. [Prometheus](https://prometheus.io/) es el sistema de monitoreo más común usado con aplicaciones Go.
 
-## Usando gin-contrib/openmetrics
-
-El middleware [gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) proporciona un endpoint de métricas Prometheus listo para usar:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## Métricas Prometheus personalizadas
 
-Para más control, usa la biblioteca [prometheus/client_golang](https://github.com/prometheus/client_golang) directamente:
+Usa la biblioteca [prometheus/client_golang](https://github.com/prometheus/client_golang) para definir y exponer tus propias métricas:
 
 ```go
 package main

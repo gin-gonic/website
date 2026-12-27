@@ -52,15 +52,28 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }
 ```
+
+## 헤더 읽기 타임아웃 (v1.13+)
+
+서버가 요청 헤더를 기다리는 시간만 제한하면 된다면 `http.Server`를 직접 만들 필요가 없습니다. `Engine.ReadHeaderTimeout`을 설정하세요. 이 설정은 `Run`, `RunTLS`, `RunUnix`, `RunListener`로 시작한 서버에 적용됩니다:
+
+```go
+router := gin.Default()
+router.ReadHeaderTimeout = 5 * time.Second
+router.Run(":8080")
+```
+
+기본값은 10초이며 Slowloris 공격을 방어합니다. 0 또는 음수 값도 기본값을 사용하므로 이 방법으로 타임아웃을 비활성화할 수 없습니다. Gin은 직접 만든 `http.Server`에는 이 설정을 적용하지 않습니다. 위 예제처럼 해당 서버의 `ReadHeaderTimeout` 필드를 설정하세요.
 
 ## 테스트
 

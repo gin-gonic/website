@@ -79,10 +79,10 @@ db.SetConnMaxLifetime(5 * time.Minute)
 db.SetConnMaxIdleTime(1 * time.Minute)
 ```
 
-- `SetMaxOpenConns` prevents your application from overwhelming the database server under high load.
-- `SetMaxIdleConns` keeps warm connections ready so new requests avoid the cost of dialling.
-- `SetConnMaxLifetime` rotates connections so your app picks up DNS changes and does not hold stale server-side sessions.
-- `SetConnMaxIdleTime` closes connections that have been idle too long, freeing resources on both sides.
+- `SetMaxOpenConns` не даёт приложению перегрузить сервер базы данных при высокой нагрузке.
+- `SetMaxIdleConns` держит соединения готовыми к работе, чтобы новые запросы не тратили время на их установку.
+- `SetConnMaxLifetime` периодически обновляет соединения, чтобы приложение учитывало изменения DNS и не удерживало устаревшие сессии на стороне сервера.
+- `SetConnMaxIdleTime` закрывает соединения, которые слишком долго простаивают, освобождая ресурсы с обеих сторон.
 
 ## Паттерны внедрения зависимостей
 

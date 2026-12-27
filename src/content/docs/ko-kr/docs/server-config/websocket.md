@@ -295,5 +295,5 @@ curl --include \
 
 - [gorilla/websocket 문서](https://pkg.go.dev/github.com/gorilla/websocket)
 - [gorilla/websocket 채팅 예제](https://github.com/gorilla/websocket/tree/main/examples/chat) -- 클라이언트별 쓰기 고루틴을 갖춘 프로덕션 수준의 채팅
-- [RFC 6455 -- The WebSocket Protocol](https://datatracker.ietf.org/doc/html/rfc6455)
+- [RFC 6455 -- WebSocket 프로토콜](https://datatracker.ietf.org/doc/html/rfc6455)
 - [커스텀 HTTP 설정](/ko-kr/docs/server-config/custom-http-config/) -- Gin과 함께 사용되는 기본 HTTP 서버 커스터마이즈

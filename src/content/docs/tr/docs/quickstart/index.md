@@ -8,7 +8,7 @@ Gin hızlı başlangıç rehberine hoş geldiniz! Bu kılavuz, Gin'i kurma, bir 
 
 ## Ön Koşullar
 
-- **Go sürümü**: Gin, [Go](https://go.dev/) sürüm [1.25](https://go.dev/doc/devel/release#go1.25) veya üstünü gerektirir
+- **Go sürümü**: Gin, [Go](https://go.dev/) sürüm [1.26](https://go.dev/doc/devel/release#go1.26.0) veya üstünü gerektirir
 - Go'nun `PATH`'inizde olduğunu ve terminalinizden kullanılabilir olduğunu doğrulayın. Go kurulumu için [resmi dokümanlara bakın](https://go.dev/doc/install).
 
 ---

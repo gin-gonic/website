@@ -25,7 +25,7 @@ func main() {
     message := c.PostForm("message")
     nick := c.DefaultPostForm("nick", "anonymous")
 
-    c.JSON(200, gin.H{
+    c.JSON(http.StatusOK, gin.H{
       "status":  "posted",
       "message": message,
       "nick":    nick,

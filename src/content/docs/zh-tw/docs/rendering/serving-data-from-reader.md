@@ -27,12 +27,19 @@ func main() {
   router := gin.Default()
   router.GET("/someDataFromReader", func(c *gin.Context) {
     response, err := http.Get("https://raw.githubusercontent.com/gin-gonic/logo/master/color.png")
-    if err != nil || response.StatusCode != http.StatusOK {
+    if err != nil {
       c.Status(http.StatusServiceUnavailable)
       return
     }
 
     reader := response.Body
+    defer reader.Close()
+
+    if response.StatusCode != http.StatusOK {
+      c.Status(http.StatusServiceUnavailable)
+      return
+    }
+
     contentLength := response.ContentLength
     contentType := response.Header.Get("Content-Type")
 
@@ -46,4 +53,4 @@ func main() {
 }
 ```
 
-在此範例中，Gin 從 GitHub 擷取圖片並直接將其串流到客戶端作為可下載的附件。圖片位元組從上游 HTTP 回應主體流向客戶端回應，而不會累積在緩衝區中。注意 `response.Body` 會在處理函式返回後由 HTTP 伺服器自動關閉，因為 `DataFromReader` 在回應寫入過程中會完整讀取它。
+在此範例中，Gin 從 GitHub 擷取圖片並直接將其串流到客戶端作為可下載的附件。圖片位元組從上游 HTTP 回應主體流向客戶端回應，而不會累積在緩衝區中。`DataFromReader` 不會關閉 reader，因此處理器必須自行關閉 `response.Body`。`defer reader.Close()` 可確保請求成功後的每條路徑都會關閉它，包括上游狀態碼不是 `200` 的情況。
