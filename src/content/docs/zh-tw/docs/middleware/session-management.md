@@ -16,7 +16,7 @@ go get github.com/gin-contrib/sessions
 
 ### 基於 Cookie 的 Session
 
-最簡單的方式是將 Session 資料儲存在加密的 Cookie 中：
+最簡單的方式是將 Session 資料儲存在經過簽章的 Cookie 中：
 
 ```go
 package main
@@ -63,6 +63,10 @@ func main() {
   r.Run(":8080")
 }
 ```
+
+:::caution
+只提供一把金鑰時，Cookie 只有簽章，沒有加密：使用者無法竄改 Session 資料，但可以讀取內容。請勿以這種方式儲存敏感資料。若要同時加密，請傳入第二把長度為 16、24 或 32 位元組的金鑰：`cookie.NewStore(authKey, encryptionKey)`。
+:::
 
 ### 基於 Redis 的 Session
 

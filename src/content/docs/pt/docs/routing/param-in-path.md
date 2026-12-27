@@ -63,7 +63,7 @@ O valor do wildcard `*action` sempre inclui a `/` inicial. No exemplo acima, `c.
 :::
 
 :::caution
-Você não pode definir tanto `/user/:name` quanto `/user/:name/*action` se eles conflitarem na mesma profundidade de caminho. O Gin entrará em pânico na inicialização se detectar rotas ambíguas.
+Curingas na mesma posição do caminho devem usar o mesmo nome. Por exemplo, registrar `/user/:name` e `/user/:id/profile` faz o Gin gerar um panic na inicialização. Rotas que compartilham o nome, como `/user/:name` e `/user/:name/*action`, funcionam juntas.
 :::
 
 ## Veja também

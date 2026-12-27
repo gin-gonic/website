@@ -32,7 +32,7 @@ go test -tags=nomsgpack ./...
 - Tüm JSON, XML, YAML, TOML ve ProtoBuf özellikleri normal şekilde çalışmaya devam eder.
 
 :::note
-API'niz MsgPack yanıtları sunmuyorsa ve kodunuzda hiçbir yerde `c.MsgPack()` çağırmıyorsanız, bu etiketi kullanmak güvenlidir. Mevcut JSON ve HTML işleyicileriniz aynı şekilde davranacaktır.
+API'niz MsgPack yanıtları sunmuyorsa ve kodunuzda hiçbir yerde `render.MsgPack` kullanmıyorsanız, bu etiketi kullanmak güvenlidir. Mevcut JSON ve HTML işleyicileriniz aynı şekilde davranacaktır.
 :::
 
 ## Sonucu doğrulama

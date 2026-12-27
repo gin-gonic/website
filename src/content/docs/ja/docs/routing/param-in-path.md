@@ -63,7 +63,7 @@ curl http://localhost:8080/user/john/
 :::
 
 :::caution
-同じパスの深さで競合する `/user/:name` と `/user/:name/*action` の両方を定義することはできません。あいまいなルートが検出された場合、Ginは起動時にパニックを起こします。
+パスの同じ位置にあるワイルドカードには、同じ名前を使用する必要があります。例えば、`/user/:name` と `/user/:id/profile` の両方を登録すると、Ginは起動時にパニックを起こします。`/user/:name` と `/user/:name/*action` のように名前が同じルートは併用できます。
 :::
 
 ## 関連項目

@@ -16,7 +16,7 @@ go get github.com/gin-contrib/sessions
 
 ### Sessões baseadas em cookie
 
-A abordagem mais simples armazena dados de sessão em cookies criptografados:
+A abordagem mais simples armazena dados de sessão em cookies assinados:
 
 ```go
 package main
@@ -63,6 +63,10 @@ func main() {
   r.Run(":8080")
 }
 ```
+
+:::caution
+Com uma única chave, o cookie é assinado, mas não criptografado: os usuários não podem alterar os dados da sessão, mas podem lê-los. Não armazene dados sensíveis dessa forma. Para também criptografar os dados, passe uma segunda chave de 16, 24 ou 32 bytes: `cookie.NewStore(authKey, encryptionKey)`.
+:::
 
 ### Sessões baseadas em Redis
 

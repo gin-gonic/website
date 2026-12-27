@@ -16,7 +16,7 @@ go get github.com/gin-contrib/sessions
 
 ### Session berbasis cookie
 
-Pendekatan paling sederhana menyimpan data session dalam cookie terenkripsi:
+Pendekatan paling sederhana menyimpan data session dalam cookie yang ditandatangani:
 
 ```go
 package main
@@ -63,6 +63,10 @@ func main() {
   r.Run(":8080")
 }
 ```
+
+:::caution
+Dengan satu kunci, cookie ditandatangani tetapi tidak dienkripsi: pengguna tidak dapat mengubah data session, tetapi dapat membacanya. Jangan menyimpan data sensitif dengan cara ini. Untuk mengenkripsi datanya juga, berikan kunci kedua sepanjang 16, 24, atau 32 byte: `cookie.NewStore(authKey, encryptionKey)`.
+:::
 
 ### Session berbasis Redis
 

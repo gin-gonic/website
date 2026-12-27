@@ -16,7 +16,7 @@ go get github.com/gin-contrib/sessions
 
 ### Çerez tabanlı oturumlar
 
-En basit yaklaşım, oturum verilerini şifrelenmiş çerezlerde saklar:
+En basit yaklaşım, oturum verilerini imzalı çerezlerde saklar:
 
 ```go
 package main
@@ -63,6 +63,10 @@ func main() {
   r.Run(":8080")
 }
 ```
+
+:::caution
+Tek anahtarla çerez imzalanır ancak şifrelenmez: kullanıcılar oturum verilerini değiştiremez ama okuyabilir. Hassas verileri bu şekilde saklamayın. Verileri şifrelemek için 16, 24 veya 32 baytlık ikinci bir anahtar verin: `cookie.NewStore(authKey, encryptionKey)`.
+:::
 
 ### Redis tabanlı oturumlar
 
