@@ -53,10 +53,10 @@ Gin dapat mengikat data dari berbagai sumber: **JSON**, **XML**, **YAML**, **TOM
 - [**Binding query string atau post data**](./bind-query-or-post/) -- Binding dari query string dan body form
 - [**Bind URI**](./bind-uri/) -- Mengikat parameter path ke dalam struct
 - [**Bind header**](./bind-header/) -- Mengikat header HTTP ke dalam struct
-- [**Nilai bawaan**](./default-value/) -- Menetapkan nilai fallback untuk field yang hilang
-- [**Format koleksi**](./collection-format/) -- Menangani parameter query array
-- [**Unmarshaler tersuai**](./custom-unmarshaler/) -- Mengimplementasikan logika deserialisasi tersuai
-- [**Bind checkbox HTML**](./bind-html-checkboxes/) -- Menangani input form checkbox
+- [**Nilai bawaan**](./bind-default-values/) -- Menetapkan nilai fallback untuk field yang hilang
+- [**Format koleksi**](./collection-format-for-arrays/) -- Menangani parameter query array
+- [**Unmarshaler tersuai**](./bind-custom-unmarshaler/) -- Mengimplementasikan logika deserialisasi tersuai
+- [**Bind checkbox HTML**](./bind-html-checkbox/) -- Menangani input form checkbox
 - [**Binding multipart/urlencoded**](./multipart-urlencoded-binding/) -- Mengikat data form multipart
-- [**Tag struct tersuai**](./custom-struct-tag/) -- Menggunakan tag struct tersuai untuk pemetaan field
+- [**Tag struct tersuai**](./bind-form-data-custom-struct-tag/) -- Menggunakan tag struct tersuai untuk pemetaan field
 - [**Coba bind body ke struct berbeda**](./bind-body-into-different-structs/) -- Melakukan parse body permintaan lebih dari sekali
