@@ -32,7 +32,7 @@ go test -tags=nomsgpack ./...
 - JSON、XML、YAML、TOML、ProtoBufのすべての機能は引き続き通常どおり動作します。
 
 :::note
-APIがMsgPackレスポンスを提供せず、どこからも`render.MsgPack`を使用していなければ、このタグを安全に使用できます。既存のJSONハンドラとHTMLハンドラの動作は変わりません。
+APIがMsgPackレスポンスを提供せず、どこでも`render.MsgPack`を使用していなければ、このタグを安全に使用できます。既存のJSONハンドラとHTMLハンドラの動作は変わりません。
 :::
 
 ## 結果の確認
