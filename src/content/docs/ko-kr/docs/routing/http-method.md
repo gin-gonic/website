@@ -15,6 +15,7 @@ Gin은 HTTP 동사에 직접 매핑되는 메서드를 제공하여 RESTful API�
 | **DELETE**  | 리소스 삭제                          |
 | **HEAD**    | GET과 동일하지만 바디 없음            |
 | **OPTIONS** | 통신 옵션 설명                       |
+| **QUERY**   | 요청 바디가 있는 안전한 쿼리 (v1.13+) |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [경로의 매개변수](/ko-kr/docs/routing/param-in-path/)
 - [라우트 그룹화](/ko-kr/docs/routing/grouping-routes/)
 - [쿼리 문자열 매개변수](/ko-kr/docs/routing/querystring-param/)
+- [QUERY 메서드 사용](/ko-kr/docs/routing/query-method/)

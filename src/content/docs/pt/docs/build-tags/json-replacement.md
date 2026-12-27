@@ -31,11 +31,13 @@ go build -tags=jsoniter .
 [sonic](https://github.com/bytedance/sonic) é um encoder JSON extremamente rápido desenvolvido pela ByteDance. Utiliza compilação JIT e instruções SIMD para alcançar o máximo de vazão, tornando-o a opção mais rápida entre as três.
 
 ```sh
-go build -tags="sonic avx" .
+go build -tags=sonic .
 ```
 
 :::note
-O Sonic requer uma CPU com suporte a instruções AVX. Isso está disponível na maioria dos processadores x86_64 modernos (Intel Sandy Bridge e posteriores, AMD Bulldozer e posteriores), mas não funcionará em arquiteturas ARM ou hardware x86 mais antigo. Se seu alvo de implantação não suporta AVX, use go-json ou jsoniter em vez disso.
+A aceleração do Sonic é compatível com Linux, macOS e Windows em amd64 e arm64. Em outras arquiteturas de CPU, o sonic recorre a um modo de compatibilidade baseado em `encoding/json`. Em outros sistemas operacionais, o Gin ignora a tag e usa `encoding/json`. Versões anteriores desta página usavam `-tags="sonic avx"`; a tag `avx` não é mais necessária.
+
+O Gin v1.13.0 depende do sonic v1.15.0, que também usa o modo de compatibilidade no Go 1.27 e posteriores. Seu programa ainda compila e executa, mas sem aceleração JIT.
 :::
 
 ## Escolhendo uma substituição
@@ -45,9 +47,9 @@ O Sonic requer uma CPU com suporte a instruções AVX. Isso está disponível na
 | `encoding/json` (padrão) | Todas | Máxima compatibilidade, sem dependência extra |
 | go-json | Todas | Boa aceleração, puro Go, ampla compatibilidade |
 | jsoniter | Todas | Boa aceleração, configuração flexível |
-| sonic | Apenas x86_64 com AVX | Maior vazão via JIT e SIMD |
+| sonic | amd64 e arm64 em Linux, macOS e Windows (até o Go 1.26 com sonic v1.15.0) | Maior vazão via JIT e SIMD |
 
-Para a maioria das aplicações, **go-json** é uma escolha segura e eficaz -- funciona em todos os lugares e fornece ganhos de desempenho significativos. Escolha **sonic** quando precisar de vazão máxima de JSON e seus servidores rodarem em hardware x86_64. Escolha **jsoniter** se precisar de seus recursos específicos de configuração ou já estiver usando-o em outro lugar no seu código.
+Para a maioria das aplicações, **go-json** é uma escolha segura e eficaz -- funciona em todos os lugares e fornece ganhos de desempenho significativos. Escolha **sonic** quando precisar de vazão máxima de JSON e sua plataforma e versão do Go forem compatíveis com a aceleração dele. Escolha **jsoniter** se precisar de seus recursos específicos de configuração ou já estiver usando-o em outro lugar no seu código.
 
 ## Verificando a substituição
 

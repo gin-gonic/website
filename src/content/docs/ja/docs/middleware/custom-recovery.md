@@ -61,6 +61,10 @@ curl http://localhost:8080/
 # => ohai
 ```
 
+:::note
+v1.13以降、`gin.Recovery()`は回復したpanicを`c.Errors`にも追加します。`gin.CustomRecovery()`ではハンドラ側で制御します。panicを記録したい場合は、ハンドラ内で`c.Error()`を呼び出してください。例外はクライアントとの接続が切れた場合で、Gin自身がエラーを追加し、ハンドラは呼び出されません。`c.Next()`の後でこのエラーを読み取れるのは、リカバリミドルウェアより前に登録されたミドルウェアだけです。後に登録されたミドルウェアの残りの処理は、panicによってスキップされるためです。
+:::
+
 ## 関連項目
 
 - [カスタムミドルウェア](/ja/docs/middleware/custom-middleware/)

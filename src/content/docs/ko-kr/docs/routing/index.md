@@ -38,6 +38,7 @@ func main() {
 아래 페이지에서 각 라우팅 주제를 자세히 다룹니다:
 
 - [**HTTP 메서드 사용**](./http-method/) -- GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS에 대한 라우트를 등록합니다.
+- [**QUERY 메서드 사용**](./query-method/) -- QUERY 메서드로 요청 바디에 쿼리를 담아 보냅니다 (v1.13+).
 - [**경로의 매개변수**](./param-in-path/) -- URL 경로에서 동적 세그먼트를 캡처합니다 (예: `/user/:name`).
 - [**쿼리스트링 매개변수**](./querystring-param/) -- 요청 URL에서 쿼리 문자열 값을 읽습니다.
 - [**쿼리와 POST 폼**](./query-and-post-form/) -- 같은 핸들러에서 쿼리 문자열과 POST 폼 데이터에 모두 접근합니다.

@@ -31,11 +31,13 @@ go build -tags=jsoniter .
 [sonic](https://github.com/bytedance/sonic), ByteDance tarafından geliştirilen son derece hızlı bir JSON kodlayıcısıdır. Maksimum verim elde etmek için JIT derleme ve SIMD komutlarını kullanır, bu da onu üç seçenek arasında en hızlı yapar.
 
 ```sh
-go build -tags="sonic avx" .
+go build -tags=sonic .
 ```
 
 :::note
-Sonic, AVX komut desteğine sahip bir CPU gerektirir. Bu, çoğu modern x86_64 işlemcide (Intel Sandy Bridge ve sonrası, AMD Bulldozer ve sonrası) mevcuttur, ancak ARM mimarilerinde veya eski x86 donanımında çalışmaz. Dağıtım hedefiniz AVX'i desteklemiyorsa, bunun yerine go-json veya jsoniter kullanın.
+Sonic'in hızlandırması, amd64 ve arm64 üzerinde Linux, macOS ve Windows'u destekler. Diğer CPU mimarilerinde sonic, `encoding/json` tabanlı bir uyumluluk moduna geçer. Diğer işletim sistemlerinde Gin etiketi yok sayar ve `encoding/json` kullanır. Bu sayfanın önceki sürümleri `-tags="sonic avx"` kullanıyordu; `avx` etiketi artık gerekli değildir.
+
+Gin v1.13.0, sonic v1.15.0'a bağımlıdır; bu sürüm Go 1.27 ve sonrasında da uyumluluk modunu kullanır. Programınız yine derlenir ve çalışır, ancak JIT hızlandırması olmaz.
 :::
 
 ## Alternatif seçme
@@ -45,9 +47,9 @@ Sonic, AVX komut desteğine sahip bir CPU gerektirir. Bu, çoğu modern x86_64 i
 | `encoding/json` (varsayılan) | Tümü | Maksimum uyumluluk, ek bağımlılık yok |
 | go-json | Tümü | İyi hız artışı, saf Go, geniş uyumluluk |
 | jsoniter | Tümü | İyi hız artışı, esnek yapılandırma |
-| sonic | Yalnızca AVX'li x86_64 | JIT ve SIMD ile en yüksek verim |
+| sonic | Linux, macOS ve Windows'ta amd64 ve arm64 (sonic v1.15.0 ile Go 1.26'ya kadar) | JIT ve SIMD ile en yüksek verim |
 
-Çoğu uygulama için **go-json** güvenli ve etkili bir seçimdir -- her yerde çalışır ve anlamlı performans kazanımları sağlar. Maksimum JSON verimi gerektiğinde ve sunucularınız x86_64 donanımında çalışıyorsa **sonic**'i seçin. Özel yapılandırma özelliklerine ihtiyacınız varsa veya kod tabanınızda zaten kullanıyorsanız **jsoniter**'ı seçin.
+Çoğu uygulama için **go-json** güvenli ve etkili bir seçimdir -- her yerde çalışır ve anlamlı performans kazanımları sağlar. Maksimum JSON verimi gerektiğinde ve platformunuz ile Go sürümünüz hızlandırmasını desteklediğinde **sonic**'i seçin. Özel yapılandırma özelliklerine ihtiyacınız varsa veya kod tabanınızda zaten kullanıyorsanız **jsoniter**'ı seçin.
 
 ## Alternatifi doğrulama
 

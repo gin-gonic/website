@@ -11,7 +11,7 @@ Gin admite tanto redirecciones HTTP (enviando al cliente a una URL diferente) co
 Usa `c.Redirect` con un código de estado HTTP apropiado para redirigir al cliente:
 
 - **301 (`http.StatusMovedPermanently`)** — el recurso se ha movido permanentemente. Los navegadores y motores de búsqueda actualizan sus cachés.
-- **302 (`http.StatusFound`)** — redirección temporal. El navegador sigue pero no almacena en caché la nueva URL.
+- **302 (`http.StatusFound`)** — redirección temporal. El navegador sigue pero no almacena en caché la nueva URL. Después de un POST, los navegadores suelen cambiar a GET, así que úsala para enviar al usuario a una página de resultados.
 - **307 (`http.StatusTemporaryRedirect`)** — como 302, pero el navegador debe preservar el método HTTP original (útil para redirecciones POST).
 - **308 (`http.StatusPermanentRedirect`)** — como 301, pero el navegador debe preservar el método HTTP original.
 
@@ -32,7 +32,7 @@ func main() {
     c.Redirect(http.StatusMovedPermanently, "https://www.google.com/")
   })
 
-  // Redirect from POST -- use 302 or 307 to preserve behavior
+  // Redirect from POST to a result page -- browsers follow a 302 with GET
   router.POST("/submit", func(c *gin.Context) {
     c.Redirect(http.StatusFound, "/result")
   })
@@ -74,7 +74,7 @@ curl http://localhost:8080/test
 ```
 
 :::caution
-Al redirigir desde un handler POST, usa `302` o `307` en lugar de `301`. Una redirección `301` puede hacer que algunos navegadores cambien el método de POST a GET, lo que puede provocar comportamientos inesperados.
+Al redirigir desde un handler POST, usa `307` o `308` si el cliente debe repetir la solicitud con el mismo método y cuerpo. Los navegadores suelen cambiar POST a GET tras un `301` o `302` y descartan el cuerpo. Usa `302` solo cuando eso sea lo que quieres, por ejemplo, para mostrar una página de resultados tras enviar un formulario.
 :::
 
 :::tip

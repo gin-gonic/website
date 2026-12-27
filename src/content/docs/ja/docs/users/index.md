@@ -8,16 +8,16 @@ Ginはあらゆる規模の企業やオープンソースプロジェクトで�
 
 ## 注目のプロジェクト一覧
 
-- [gorush](https://github.com/appleboy/gorush): A push notification server written in Go.
-- [fnproject](https://github.com/fnproject/fn): The container native, cloud agnostic serverless platform.
-- [photoprism](https://github.com/photoprism/photoprism): AI-Powered Photos App for the Decentralized Web.
-- [lura](https://github.com/luraproject/lura): Ultra performant API Gateway with middlewares.
-- [picfit](https://github.com/thoas/picfit): An image resizing server written in Go.
-- [gotify](https://github.com/gotify/server): A simple server for sending and receiving messages in real-time per WebSocket.
-- [cds](https://github.com/ovh/cds): Enterprise-Grade Continuous Delivery & DevOps Automation Open Source Platform.
-- [drone](https://github.com/harness/drone): A container-native, Continuous Delivery platform built on Go.
-- [go-admin](https://github.com/GoAdminGroup/go-admin): A data visualization and admin panel framework for Go.
-- [room](https://github.com/andreimerlescu/room): A drop in _waiting room_ middleware for high throughput web applications.
+- [gorush](https://github.com/appleboy/gorush)：Goで書かれたプッシュ通知サーバー。
+- [fnproject](https://github.com/fnproject/fn)：コンテナネイティブで、クラウドに依存しないサーバーレスプラットフォーム。
+- [photoprism](https://github.com/photoprism/photoprism)：分散型Webのための、AIを活用した写真アプリ。
+- [lura](https://github.com/luraproject/lura)：ミドルウェアを備えた超高性能APIゲートウェイ。
+- [picfit](https://github.com/thoas/picfit)：Goで書かれた画像リサイズサーバー。
+- [gotify](https://github.com/gotify/server)：WebSocketでメッセージをリアルタイムに送受信するシンプルなサーバー。
+- [cds](https://github.com/ovh/cds)：エンタープライズ向けの継続的デリバリーおよびDevOps自動化オープンソースプラットフォーム。
+- [drone](https://github.com/harness/drone)：Goで構築された、コンテナネイティブの継続的デリバリープラットフォーム。
+- [go-admin](https://github.com/GoAdminGroup/go-admin)：Go向けのデータ可視化および管理パネルフレームワーク。
+- [room](https://github.com/andreimerlescu/room)：高スループットのWebアプリケーション向けの、簡単に導入できる*待合室*ミドルウェア。
 
 ## プロジェクトを提出する
 

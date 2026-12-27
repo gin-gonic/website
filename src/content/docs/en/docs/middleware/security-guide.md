@@ -54,44 +54,50 @@ Never use `AllowOrigins: []string{"*"}` together with `AllowCredentials: true`. 
 
 Cross-Site Request Forgery tricks an authenticated user's browser into sending unwanted requests to your application. Any state-changing endpoint (POST, PUT, DELETE) that relies on cookies for authentication needs CSRF protection.
 
-Use the [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) middleware to add token-based protection.
+Since Go 1.25, the standard library includes [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection). Call its `Check` method in a middleware to reject cross-origin requests from browsers:
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // Optional: allow another origin that you control
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+This checks where a request comes from, not a token, so your forms do not need a hidden CSRF field. It uses the `Sec-Fetch-Site` header, or compares `Origin` with `Host` if that header is missing. Requests with neither header are allowed, because they are assumed to be same-origin or to come from non-browser clients such as curl.
+
+:::caution
+`GET`, `HEAD`, and `OPTIONS` requests are always allowed, so handlers for these methods must never change state. `QUERY` is not on that list: although it is a safe method, cross-origin `QUERY` requests are rejected unless you trust their origin.
+:::
 
 :::note
 CSRF protection is critical for applications that use cookie-based authentication. APIs that rely solely on `Authorization` headers (e.g., Bearer tokens) are not vulnerable to CSRF because browsers do not attach those headers automatically.

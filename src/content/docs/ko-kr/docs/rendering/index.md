@@ -1,7 +1,7 @@
 ---
 title: "렌더링"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin은 JSON, XML, YAML, ProtoBuf, HTML 등 여러 형식으로 응답을 렌더링하는 것을 지원합니다. 모든 렌더링 메서드는 동일한 패턴을 따릅니다: `*gin.Context`에서 HTTP 상태 코드와 직렬화할 데이터를 사용하여 메서드를 호출합니다. Gin은 content-type 헤더, 직렬화 및 응답 작성을 자동으로 처리합니다.
@@ -59,3 +59,4 @@ func main() {
 - [**HTML 렌더링**](./html-rendering/) -- 동적 데이터로 HTML 템플릿 렌더링
 - [**다중 템플릿**](./multiple-template/) -- 단일 애플리케이션에서 여러 템플릿 세트 사용
 - [**단일 바이너리에 템플릿 바인딩**](./bind-single-binary-with-template/) -- 컴파일된 바이너리에 템플릿 임베드
+- [**PDF 렌더링**](./pdf/) -- 올바른 콘텐츠 타입으로 PDF 데이터를 전송합니다 (v1.13+)
