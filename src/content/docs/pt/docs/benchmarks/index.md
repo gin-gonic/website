@@ -23,7 +23,7 @@ sidebar:
 
 A tabela abaixo classifica todos os roteadores por **throughput da API do GitHub** (203 rotas, todos os métodos), o que melhor representa cargas de trabalho de roteamento do mundo real. _Menor ns/op é melhor._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| Posição | Roteador | ns/op | B/op | allocs/op | Sem alocações |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ Memória necessária para carregar a estrutura de roteamento (menor é melhor). 
 
 ### Rotas Estáticas: 157
 
-| Router | Bytes |
+| Roteador | Bytes |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ Memória necessária para carregar a estrutura de roteamento (menor é melhor). 
 
 ### Rotas da API do GitHub: 203
 
-| Router | Bytes |
+| Roteador | Bytes |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ Memória necessária para carregar a estrutura de roteamento (menor é melhor). 
 
 ### Rotas da API do Google+: 13
 
-| Router | Bytes |
+| Roteador | Bytes |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ Memória necessária para carregar a estrutura de roteamento (menor é melhor). 
 
 ### Rotas da API do Parse: 26
 
-| Router | Bytes |
+| Roteador | Bytes |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ Memória necessária para carregar a estrutura de roteamento (menor é melhor). 
 
 Roteamento de todos os 203 endpoints da API do GitHub por operação.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ Roteamento de todos os 203 endpoints da API do GitHub por operação.
 
 Roteamento de todos os 13 endpoints da API do Google+ por operação.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ Roteamento de todos os 13 endpoints da API do Google+ por operação.
 
 Roteamento de todos os 26 endpoints da API do Parse por operação.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ Roteamento de todos os 26 endpoints da API do Parse por operação.
 
 Roteamento de todas as 157 rotas estáticas por operação. Inclui http.ServeMux como linha de base.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ Roteamento de todas as 157 rotas estáticas por operação. Inclui http.ServeMux
 
 Rota: `/user/:name` — Requisição: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ Rota: `/user/:name` — Requisição: `GET /user/gordon`
 
 Rota: `/:a/:b/:c/:d/:e` — Requisição: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ Rota: `/:a/:b/:c/:d/:e` — Requisição: `GET /test/test/test/test/test`
 
 Rota: `/:a/:b/.../:t` (20 segmentos) — Requisição: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ Rota: `/:a/:b/.../:t` (20 segmentos) — Requisição: `GET /a/b/.../t`
 
 Rota: `/user/:name` com escrita de resposta — Requisição: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posição | Roteador | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

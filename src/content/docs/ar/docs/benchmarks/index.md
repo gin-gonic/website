@@ -23,7 +23,7 @@ sidebar:
 
 يصنّف الجدول أدناه جميع الموجّهات حسب **إنتاجية GitHub API** (203 مسارات، جميع الطرق)، وهو ما يمثّل أفضل تمثيل لأحمال التوجيه في العالم الحقيقي. _القيمة الأقل في ns/op أفضل._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op | دون تخصيص |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ sidebar:
 
 ### المسارات الثابتة: 157
 
-| Router | Bytes |
+| الموجّه | بايت |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ sidebar:
 
 ### مسارات GitHub API: 203
 
-| Router | Bytes |
+| الموجّه | بايت |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ sidebar:
 
 ### مسارات Google+ API: 13
 
-| Router | Bytes |
+| الموجّه | بايت |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ sidebar:
 
 ### مسارات Parse API: 26
 
-| Router | Bytes |
+| الموجّه | بايت |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ sidebar:
 
 توجيه جميع نقاط نهاية GitHub API البالغ عددها 203 لكل عملية.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ sidebar:
 
 توجيه جميع نقاط نهاية Google+ API البالغ عددها 13 لكل عملية.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ sidebar:
 
 توجيه جميع نقاط نهاية Parse API البالغ عددها 26 لكل عملية.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ sidebar:
 
 توجيه جميع المسارات الثابتة البالغ عددها 157 لكل عملية. يتضمن http.ServeMux كخط أساس.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ sidebar:
 
 المسار: `/user/:name` — الطلب: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ sidebar:
 
 المسار: `/:a/:b/:c/:d/:e` — الطلب: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ sidebar:
 
 المسار: `/:a/:b/.../:t` (20 جزءًا) — الطلب: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ sidebar:
 
 المسار: `/user/:name` مع كتابة الاستجابة — الطلب: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| الترتيب | الموجّه | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

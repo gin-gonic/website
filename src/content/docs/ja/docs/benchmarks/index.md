@@ -23,7 +23,7 @@ sidebar:
 
 以下の表は、**GitHub APIスループット**（203ルート、全メソッド）で全ルーターをランク付けしたもので、実際のルーティングワークロードを最もよく表しています。_ns/opが低いほど優れています。_
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| 順位 | ルーター | ns/op | B/op | allocs/op | ゼロアロケーション |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ sidebar:
 
 ### 静的ルート：157
 
-| Router | Bytes |
+| ルーター | バイト |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ sidebar:
 
 ### GitHub APIルート：203
 
-| Router | Bytes |
+| ルーター | バイト |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ sidebar:
 
 ### Google+ APIルート：13
 
-| Router | Bytes |
+| ルーター | バイト |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ sidebar:
 
 ### Parse APIルート：26
 
-| Router | Bytes |
+| ルーター | バイト |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ sidebar:
 
 操作ごとに203のGitHub APIエンドポイントすべてをルーティング。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ sidebar:
 
 操作ごとに13のGoogle+ APIエンドポイントすべてをルーティング。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ sidebar:
 
 操作ごとに26のParse APIエンドポイントすべてをルーティング。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ sidebar:
 
 操作ごとに157の静的ルートすべてをルーティング。ベースラインとしてhttp.ServeMuxを含みます。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ sidebar:
 
 ルート：`/user/:name` — リクエスト：`GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ sidebar:
 
 ルート：`/:a/:b/:c/:d/:e` — リクエスト：`GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ sidebar:
 
 ルート：`/:a/:b/.../:t`（20セグメント） — リクエスト：`GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ sidebar:
 
 ルート：`/user/:name`（レスポンス書き込みあり） — リクエスト：`GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 順位 | ルーター | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

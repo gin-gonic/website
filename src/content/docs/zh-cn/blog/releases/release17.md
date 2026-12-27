@@ -4,16 +4,16 @@ linkTitle: "Gin 1.7.0 已发布"
 lastUpdated: 2021-04-08
 ---
 
-### CHANGELOG
+### 更新日志
 
 
-#### BUGFIXES
+#### 错误修复
   * Fix compile error from [#2572](https://github.com/gin-gonic/gin/pull/2572) ([#2600](https://github.com/gin-gonic/gin/pull/2600))
   * Fix: print headers without Authorization header on broken pipe ([#2528](https://github.com/gin-gonic/gin/pull/2528))
   * Fix(tree): reassign fullpath when register new node ([#2366](https://github.com/gin-gonic/gin/pull/2366))
 
 
-#### ENHANCEMENTS
+#### 改进
   * Support params and exact routes without creating conflicts ([#2663](https://github.com/gin-gonic/gin/pull/2663))
   * Chore: improve render string performance ([#2365](https://github.com/gin-gonic/gin/pull/2365))
   * Sync route tree to httprouter latest code ([#2368](https://github.com/gin-gonic/gin/pull/2368))

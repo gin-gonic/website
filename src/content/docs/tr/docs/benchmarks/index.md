@@ -23,7 +23,7 @@ sidebar:
 
 Aşağıdaki tablo tüm yönlendiricileri **GitHub API verimi** (203 rota, tüm yöntemler) temelinde sıralar; bu, gerçek dünya yönlendirme iş yüklerini en iyi temsil eder. _Düşük ns/op daha iyidir._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op | Sıfır ayırma |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 ### Statik Rotalar: 157
 
-| Router | Bytes |
+| Yönlendirici | Bayt |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 ### GitHub API Rotaları: 203
 
-| Router | Bytes |
+| Yönlendirici | Bayt |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 ### Google+ API Rotaları: 13
 
-| Router | Bytes |
+| Yönlendirici | Bayt |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 ### Parse API Rotaları: 26
 
-| Router | Bytes |
+| Yönlendirici | Bayt |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 İşlem başına tüm 203 GitHub API uç noktasının yönlendirilmesi.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 İşlem başına tüm 13 Google+ API uç noktasının yönlendirilmesi.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 İşlem başına tüm 26 Parse API uç noktasının yönlendirilmesi.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 İşlem başına tüm 157 statik rotanın yönlendirilmesi. Temel karşılaştırma olarak http.ServeMux dahil edilmiştir.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ Yönlendirme yapısını yüklemek için gereken bellek (düşük olan daha iyid
 
 Rota: `/user/:name` — İstek: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ Rota: `/user/:name` — İstek: `GET /user/gordon`
 
 Rota: `/:a/:b/:c/:d/:e` — İstek: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ Rota: `/:a/:b/:c/:d/:e` — İstek: `GET /test/test/test/test/test`
 
 Rota: `/:a/:b/.../:t` (20 segment) — İstek: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ Rota: `/:a/:b/.../:t` (20 segment) — İstek: `GET /a/b/.../t`
 
 Rota: `/user/:name` yanıt yazma ile — İstek: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Sıra | Yönlendirici | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

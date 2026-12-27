@@ -23,7 +23,7 @@ sidebar:
 
 下表按 **GitHub API 吞吐量**（203 条路由，所有方法）对所有路由器进行排名，这最能代表真实世界的路由工作负载。_ns/op 越低越好。_
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| 排名 | 路由器 | ns/op | B/op | allocs/op | 零分配 |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -53,9 +53,9 @@ sidebar:
 
 加载路由结构所需的内存（越低越好）。按字节升序排列。
 
-### Static Routes: 157
+### 静态路由：157
 
-| Router | Bytes |
+| 路由器 | 字节 |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ sidebar:
 
 ### GitHub API 路由：203
 
-| Router | Bytes |
+| 路由器 | 字节 |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ sidebar:
 
 ### Google+ API 路由：13
 
-| Router | Bytes |
+| 路由器 | 字节 |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ sidebar:
 
 ### Parse API 路由：26
 
-| Router | Bytes |
+| 路由器 | 字节 |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ sidebar:
 
 每次操作路由所有 203 个 GitHub API 端点。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ sidebar:
 
 每次操作路由所有 13 个 Google+ API 端点。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ sidebar:
 
 每次操作路由所有 26 个 Parse API 端点。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ sidebar:
 
 每次操作路由所有 157 条静态路由。包含 http.ServeMux 作为基准参考。
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ sidebar:
 
 路由：`/user/:name` — 请求：`GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ sidebar:
 
 路由：`/:a/:b/:c/:d/:e` — 请求：`GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ sidebar:
 
 路由：`/:a/:b/.../:t`（20 个段）— 请求：`GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ sidebar:
 
 路由：`/user/:name` 带响应写入 — 请求：`GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 排名 | 路由器 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

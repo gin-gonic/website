@@ -4,49 +4,49 @@ linkTitle: "اعلام انتشار Gin 1.11.0"
 lastUpdated: 2025-09-21
 ---
 
-## Gin v1.11.0 Has Arrived
+## Gin v1.11.0 منتشر شد
 
-We're excited to announce the release of Gin v1.11.0, bringing a major set of new features, performance tweaks, and bug fixes to the beloved web framework. This release continues Gin's commitment to speed, flexibility, and modern Go development.
+با خوشحالی انتشار Gin v1.11.0 را اعلام می‌کنیم؛ نسخه‌ای با مجموعه‌ای بزرگ از ویژگی‌های جدید، بهبودهای عملکرد و رفع اشکال‌ها. این نسخه پایبندی Gin به سرعت، انعطاف‌پذیری و توسعه مدرن با Go را ادامه می‌دهد.
 
-### 🌟 Key Features
+### 🌟 ویژگی‌های کلیدی
 
-- **Experimental HTTP/3 Support:** Gin now supports experimental HTTP/3 via [quic-go](https://github.com/quic-go/quic-go)! If you're eager to try the latest web transport protocols, now's your chance. ([#3210](https://github.com/gin-gonic/gin/pull/3210))
+- **پشتیبانی آزمایشی از HTTP/3:** Gin اکنون از طریق [quic-go](https://github.com/quic-go/quic-go) به‌صورت آزمایشی از HTTP/3 پشتیبانی می‌کند! اگر مشتاق امتحان کردن جدیدترین پروتکل‌های انتقال وب هستید، اکنون فرصت آن است. ([#3210](https://github.com/gin-gonic/gin/pull/3210))
 
-- **Better Form Binding:** We've made big improvements to form binding:
-  - Support for array collection formats in forms ([#3986](https://github.com/gin-gonic/gin/pull/3986))
-  - Custom string slice unmarshalling for form tags ([#3970](https://github.com/gin-gonic/gin/pull/3970))
-  - Default values for collections ([#4048](https://github.com/gin-gonic/gin/pull/4048))
+- **اتصال بهتر فرم‌ها:** اتصال فرم‌ها بهبودهای بزرگی داشته است:
+  - پشتیبانی از فرمت‌های مجموعه برای آرایه‌ها در فرم‌ها ([#3986](https://github.com/gin-gonic/gin/pull/3986))
+  - تبدیل برش‌های رشته‌ای سفارشی برای تگ‌های فرم ([#3970](https://github.com/gin-gonic/gin/pull/3970))
+  - مقادیر پیش‌فرض برای مجموعه‌ها ([#4048](https://github.com/gin-gonic/gin/pull/4048))
 
-- **Enhanced Binding Types:** Bind plain text easily with the new `BindPlain` method ([#3904](https://github.com/gin-gonic/gin/pull/3904)), plus support for unixMilli and unixMicro formats ([#4190](https://github.com/gin-gonic/gin/pull/4190)).
+- **انواع بیشتر اتصال:** با متد جدید `BindPlain` متن ساده را به‌آسانی متصل کنید ([#3904](https://github.com/gin-gonic/gin/pull/3904))؛ همچنین از فرمت‌های unixMilli و unixMicro پشتیبانی می‌شود ([#4190](https://github.com/gin-gonic/gin/pull/4190)).
 
-- **Context API Improvements:** `GetXxx` now supports more native Go types ([#3633](https://github.com/gin-gonic/gin/pull/3633)), making type-safe context data retrieval easier.
+- **بهبودهای API مربوط به Context:** `GetXxx` اکنون از انواع بومی بیشتری در Go پشتیبانی می‌کند ([#3633](https://github.com/gin-gonic/gin/pull/3633)) و دریافت داده‌های context را با ایمنی نوع آسان‌تر می‌سازد.
 
-- **Filesystem Updates:** The new `OnlyFilesFS` is now exported, tested, and documented ([#3939](https://github.com/gin-gonic/gin/pull/3939)).
+- **به‌روزرسانی‌های سیستم فایل:** `OnlyFilesFS` جدید اکنون به‌صورت عمومی در دسترس، تست‌شده و مستند است ([#3939](https://github.com/gin-gonic/gin/pull/3939)).
 
-### 🚀 Performance & Enhancements
+### 🚀 عملکرد و بهبودها
 
-- **Faster Form Data Handling:** Internal optimizations for form parsing boost performance ([#4339](https://github.com/gin-gonic/gin/pull/4339)).
-- Refactored core, rendering, and context logic for robustness and clarity ([full PR list in changelog](../../releases/release111/)).
+- **پردازش سریع‌تر داده‌های فرم:** بهینه‌سازی‌های داخلی در تجزیه فرم‌ها عملکرد را افزایش می‌دهد ([#4339](https://github.com/gin-gonic/gin/pull/4339)).
+- منطق هسته، رندرینگ و context برای استحکام و وضوح بیشتر بازآرایی شد ([فهرست کامل PRها در فهرست تغییرات](../../releases/release111/)).
 
-### 🐛 Bug Fixes
+### 🐛 رفع اشکال‌ها
 
-- **Middleware Reliability:** Fixed a rare bug where middleware could re-enter unexpectedly ([#3987](https://github.com/gin-gonic/gin/pull/3987)).
-- Improved TOML form binding stability ([#4193](https://github.com/gin-gonic/gin/pull/4193)).
-- No more panics when handling "method not allowed" requests on empty trees ([#4003](https://github.com/gin-gonic/gin/pull/4003)).
-- General improvements to context handling, race conditions, and more.
+- **پایداری میان‌افزار:** اشکال نادری که باعث اجرای دوباره و ناخواسته میان‌افزار می‌شد، برطرف شد ([#3987](https://github.com/gin-gonic/gin/pull/3987)).
+- پایداری اتصال فرم‌های TOML بهبود یافت ([#4193](https://github.com/gin-gonic/gin/pull/4193)).
+- پردازش درخواست‌های «method not allowed» روی درخت‌های خالی دیگر باعث panic نمی‌شود ([#4003](https://github.com/gin-gonic/gin/pull/4003)).
+- بهبودهای کلی در مدیریت context، شرایط رقابتی و موارد دیگر.
 
-### 🔧 Build, Dependency & CI Updates
+### 🔧 به‌روزرسانی‌های ساخت، وابستگی‌ها و CI
 
-- Support for **Go 1.25** in CI/CD workflows, plus new linters enabled for stricter code health ([#4341](https://github.com/gin-gonic/gin/pull/4341), [#4010](https://github.com/gin-gonic/gin/pull/4010)).
-- Trivy vulnerability scanning now integrated with CI ([#4359](https://github.com/gin-gonic/gin/pull/4359)).
-- Multiple dependency upgrades, including `sonic`, `setup-go`, `quic-go`, and others.
+- پشتیبانی از **Go 1.25** در گردش‌کارهای CI/CD و فعال شدن linterهای جدید برای سلامت بیشتر کد ([#4341](https://github.com/gin-gonic/gin/pull/4341)، [#4010](https://github.com/gin-gonic/gin/pull/4010)).
+- اسکن آسیب‌پذیری با Trivy اکنون در CI ادغام شده است ([#4359](https://github.com/gin-gonic/gin/pull/4359)).
+- ارتقای چندین وابستگی، از جمله `sonic`، `setup-go`، `quic-go` و موارد دیگر.
 
-### 📖 Documentation
+### 📖 مستندات
 
-- Expanded documentation, updated changelogs, improved grammar and code samples, and new Portuguese docs ([#4078](https://github.com/gin-gonic/gin/pull/4078)).
+- مستندات گسترده‌تر، فهرست تغییرات به‌روز، اصلاح نگارش و نمونه‌کدها، و مستندات جدید پرتغالی ([#4078](https://github.com/gin-gonic/gin/pull/4078)).
 
 ---
 
-Gin 1.11.0 is a testament to our active community and continuous development. We appreciate every contributor, issue reporter, and user who keeps Gin sharp and relevant for modern web applications.
+Gin 1.11.0 گواهی بر جامعه فعال و توسعه پیوسته ماست. از همه مشارکت‌کنندگان، گزارش‌دهندگان مشکلات و کاربرانی که Gin را برای برنامه‌های وب مدرن کارآمد و به‌روز نگه می‌دارند سپاسگزاریم.
 
-Ready to try Gin 1.11.0? [Upgrade on GitHub](https://github.com/gin-gonic/gin/releases/tag/v1.11.0) and let us know what you think!
+آماده امتحان کردن Gin 1.11.0 هستید؟ [از GitHub ارتقا دهید](https://github.com/gin-gonic/gin/releases/tag/v1.11.0) و نظرتان را با ما در میان بگذارید!

@@ -23,7 +23,7 @@ sidebar:
 
 جدول زیر تمام مسیریاب‌ها را بر اساس **توان عملیاتی GitHub API** (۲۰۳ مسیر، تمام متدها) رتبه‌بندی می‌کند که بهترین نمایانگر بارهای کاری واقعی مسیریابی است. _مقدار ns/op کمتر بهتر است._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op | بدون تخصیص |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ sidebar:
 
 ### مسیرهای ثابت: 157
 
-| Router | Bytes |
+| مسیریاب | بایت |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ sidebar:
 
 ### مسیرهای GitHub API: 203
 
-| Router | Bytes |
+| مسیریاب | بایت |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ sidebar:
 
 ### مسیرهای Google+ API: 13
 
-| Router | Bytes |
+| مسیریاب | بایت |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ sidebar:
 
 ### مسیرهای Parse API: 26
 
-| Router | Bytes |
+| مسیریاب | بایت |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ sidebar:
 
 مسیریابی تمام ۲۰۳ نقطه پایانی GitHub API در هر عملیات.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ sidebar:
 
 مسیریابی تمام ۱۳ نقطه پایانی Google+ API در هر عملیات.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ sidebar:
 
 مسیریابی تمام ۲۶ نقطه پایانی Parse API در هر عملیات.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ sidebar:
 
 مسیریابی تمام ۱۵۷ مسیر ثابت در هر عملیات. شامل http.ServeMux به عنوان خط مبنا.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ sidebar:
 
 مسیر: `/user/:name` — درخواست: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ sidebar:
 
 مسیر: `/:a/:b/:c/:d/:e` — درخواست: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ sidebar:
 
 مسیر: `/:a/:b/.../:t` (۲۰ بخش) — درخواست: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ sidebar:
 
 مسیر: `/user/:name` با نوشتن پاسخ — درخواست: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| رتبه | مسیریاب | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |
