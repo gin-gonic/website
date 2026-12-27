@@ -49,3 +49,19 @@ func main() {
   router.Run(":8080")
 }
 ```
+
+### 고루틴의 패닉에서 복구하기
+
+Go에서 `recover()`는 패닉이 발생한 고루틴 안에서만 동작합니다. 따라서 `gin.Recovery()`는 핸들러나 미들웨어에서 시작한 고루틴의 패닉을 잡을 수 없으며, 이 패닉은 프로그램 전체를 종료시킵니다. 패닉이 발생할 수 있는 각 고루틴에 `defer`로 `recover()`를 추가하세요:
+
+```go
+go func() {
+  defer func() {
+    if r := recover(); r != nil {
+      log.Printf("panic in goroutine: %v", r)
+    }
+  }()
+
+  doWork(cCp) // use the copied context, as shown above
+}()
+```

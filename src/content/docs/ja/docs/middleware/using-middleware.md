@@ -32,7 +32,7 @@ func main() {
   // デフォルトではgin.DefaultWriter = os.Stdout
   router.Use(gin.Logger())
 
-  // Recoveryミドルウェアはpanicからリカバリし、発生した場合は500を書き込みます。
+  // Recoveryミドルウェアは、リクエストを処理するgoroutine内のpanicからリカバリし、発生した場合は500を書き込みます。
   router.Use(gin.Recovery())
 
   // ルートごとのミドルウェア、好きなだけ追加できます。
@@ -62,4 +62,6 @@ func main() {
 
 :::note
 `gin.Default()`は`Logger`と`Recovery`ミドルウェアが既に登録されたルーターを作成する便利な関数です。ミドルウェアなしの素のルーターが必要な場合は、上記のように`gin.New()`を使用し、必要なミドルウェアのみを追加してください。
+
+Recoveryの対象は、リクエストを処理するgoroutineだけです。自分で起動したgoroutineでpanicが発生すると、プログラム全体がクラッシュします。そのため、[そのgoroutine内でリカバリ](/ja/docs/middleware/goroutines-inside-a-middleware/)してください。
 :::

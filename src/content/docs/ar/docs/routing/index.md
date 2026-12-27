@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## عرض المسارات المسجّلة
+
+تُرجع `router.Routes()` الطريقة والمسار واسم المعالج لكل مسار مسجّل، بما في ذلك المسارات داخل المجموعات. يعرضها هذا المثال عبر نقطة نهاية:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## في هذا القسم
 
 تغطي الصفحات أدناه كل موضوع من مواضيع التوجيه بالتفصيل:

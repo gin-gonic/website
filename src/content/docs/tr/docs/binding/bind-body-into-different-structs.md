@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` bağlamadan önce gövdeyi context'te saklar. Bu, performansı biraz etkiler, bu nedenle yalnızca gövdeyi birden fazla kez bağlamanız gerektiğinde kullanın. Gövdeyi okumayan formatlar için — `Query`, `Form`, `FormPost`, `FormMultipart` gibi — `c.ShouldBind()` metodunu herhangi bir sorun olmadan birden fazla kez çağırabilirsiniz.
 :::
 
+## Bağlamadan sonra gövdeyi yeniden okuma
+
+`c.ShouldBindBodyWith`, `c.Request.Body`'yi sonuna kadar okur ve geri yüklemez. Sonraki kod gövdeyi doğrudan okursa, örneğin isteği başka bir servise iletmek için, boş bir gövde alır. Önce Gin'in `gin.BodyBytesKey` altında sakladığı kopyadan geri yükleyin:
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## Ayrıca bakınız
 
 - [Bağlama ve doğrulama](/tr/docs/binding/binding-and-validation/)

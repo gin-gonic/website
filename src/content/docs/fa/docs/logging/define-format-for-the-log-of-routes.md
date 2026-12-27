@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## نوشتن لاگ مسیرها در `gin.DefaultWriter`
+
+مثال بالا از `log.Printf` استفاده می‌کند که در logger استاندارد Go می‌نویسد، نه در `gin.DefaultWriter`. اگر [لاگ‌های Gin را در فایل می‌نویسید](/fa/docs/logging/write-log/)، لاگ مسیرها در آن فایل ظاهر نمی‌شود. برای ارسال آن‌ها به همان مقصد، در `gin.DefaultWriter` بنویسید:
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+پیش از ثبت هر مسیری، هر دو مقدار `gin.DefaultWriter` و `gin.DebugPrintRouteFunc` را تنظیم کنید.
+
 ## همچنین ببینید
 
 - [فرمت لاگ سفارشی](/fa/docs/logging/custom-log-format/)

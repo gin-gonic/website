@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` сохраняет тело в контексте перед привязкой. Это немного влияет на производительность, поэтому используйте его только тогда, когда вам нужно привязать тело более одного раза. Для форматов, которые не читают тело — таких как `Query`, `Form`, `FormPost`, `FormMultipart` — вы можете вызывать `c.ShouldBind()` несколько раз без проблем.
 :::
 
+## Повторное чтение тела после привязки
+
+`c.ShouldBindBodyWith` читает `c.Request.Body` до конца и не восстанавливает его. Если последующий код читает тело напрямую, например чтобы переслать запрос другому сервису, он получит пустое тело. Сначала восстановите его из копии, которую Gin хранит под ключом `gin.BodyBytesKey`:
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## Смотрите также
 
 - [Привязка и валидация](/ru/docs/binding/binding-and-validation/)

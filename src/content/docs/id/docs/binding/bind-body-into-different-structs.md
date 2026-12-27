@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` menyimpan body di context sebelum melakukan binding. Ini memiliki sedikit dampak pada performa, jadi gunakan hanya ketika Anda perlu melakukan bind body lebih dari sekali. Untuk format yang tidak membaca body — seperti `Query`, `Form`, `FormPost`, `FormMultipart` — Anda dapat memanggil `c.ShouldBind()` berkali-kali tanpa masalah.
 :::
 
+## Membaca body lagi setelah binding
+
+`c.ShouldBindBodyWith` membaca `c.Request.Body` sampai habis dan tidak memulihkannya. Jika kode berikutnya membaca body secara langsung, misalnya untuk meneruskan request ke layanan lain, hasilnya adalah body kosong. Pulihkan dahulu dari salinan yang disimpan Gin di `gin.BodyBytesKey`:
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## Lihat juga
 
 - [Binding dan validasi](/id/docs/binding/binding-and-validation/)

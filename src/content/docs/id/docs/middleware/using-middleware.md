@@ -32,7 +32,7 @@ func main() {
   // By default gin.DefaultWriter = os.Stdout
   router.Use(gin.Logger())
 
-  // Recovery middleware recovers from any panics and writes a 500 if there was one.
+  // Recovery middleware recovers from panics in the request's goroutine and writes a 500 if there was one.
   router.Use(gin.Recovery())
 
   // Per route middleware, you can add as many as you desire.
@@ -62,4 +62,6 @@ func main() {
 
 :::note
 `gin.Default()` adalah fungsi praktis yang membuat router dengan middleware `Logger` dan `Recovery` yang sudah terpasang. Jika Anda ingin router kosong tanpa middleware, gunakan `gin.New()` seperti ditunjukkan di atas dan tambahkan hanya middleware yang Anda butuhkan.
+
+Recovery hanya mencakup goroutine yang menangani permintaan. Panic di goroutine yang Anda jalankan sendiri tetap membuat seluruh program crash, jadi [lakukan recover di dalam goroutine tersebut](/id/docs/middleware/goroutines-inside-a-middleware/).
 :::

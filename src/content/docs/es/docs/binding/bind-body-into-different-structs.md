@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` almacena el cuerpo en el contexto antes de enlazarlo. Esto tiene un ligero impacto en el rendimiento, por lo que solo úsalo cuando necesites enlazar el cuerpo más de una vez. Para formatos que no leen el cuerpo — como `Query`, `Form`, `FormPost`, `FormMultipart` — puedes llamar a `c.ShouldBind()` múltiples veces sin problema.
 :::
 
+## Leer el cuerpo de nuevo después del enlace
+
+`c.ShouldBindBodyWith` lee `c.Request.Body` hasta el final y no lo restaura. Si después otro código lee el cuerpo directamente, por ejemplo para reenviar la solicitud a otro servicio, obtiene un cuerpo vacío. Restáuralo primero a partir de la copia que Gin guarda en `gin.BodyBytesKey`:
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## Ver también
 
 - [Enlace y validación](/es/docs/binding/binding-and-validation/)

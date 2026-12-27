@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## ルートのログを `gin.DefaultWriter` に書き込む
+
+上記の例で使用している `log.Printf` は、`gin.DefaultWriter` ではなくGoの標準ロガーに書き込みます。[Ginのログをファイルに書き込む](/ja/docs/logging/write-log/)場合、ルートのログはそのファイルに出力されません。同じ場所に出力するには、`gin.DefaultWriter` に書き込みます：
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+`gin.DefaultWriter` と `gin.DebugPrintRouteFunc` は、ルートを登録する前に設定してください。
+
 ## 関連項目
 
 - [カスタムログフォーマット](/ja/docs/logging/custom-log-format/)

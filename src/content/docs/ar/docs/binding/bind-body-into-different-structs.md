@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` يخزّن الجسم في السياق قبل الربط. هذا له تأثير طفيف على الأداء، لذا استخدمه فقط عندما تحتاج لربط الجسم أكثر من مرة. بالنسبة للتنسيقات التي لا تقرأ الجسم — مثل `Query`، `Form`، `FormPost`، `FormMultipart` — يمكنك استدعاء `c.ShouldBind()` عدة مرات دون مشكلة.
 :::
 
+## قراءة الجسم مرة أخرى بعد الربط
+
+تقرأ `c.ShouldBindBodyWith` محتوى `c.Request.Body` حتى نهايته ولا تستعيده. إذا قرأ كود لاحق الجسم مباشرة، مثلاً لإعادة توجيه الطلب إلى خدمة أخرى، فسيحصل على جسم فارغ. استعده أولاً من النسخة التي يخزّنها Gin في `gin.BodyBytesKey`:
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## انظر أيضاً
 
 - [الربط والتحقق](/ar/docs/binding/binding-and-validation/)

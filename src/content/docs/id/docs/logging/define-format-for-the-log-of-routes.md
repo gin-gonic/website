@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## Menulis log route ke `gin.DefaultWriter`
+
+Contoh di atas menggunakan `log.Printf`, yang menulis ke logger standar Go, bukan ke `gin.DefaultWriter`. Jika Anda [menulis log Gin ke file](/id/docs/logging/write-log/), log route tidak akan muncul di sana. Untuk mengirimnya ke tempat yang sama, tulis ke `gin.DefaultWriter`:
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+Atur `gin.DefaultWriter` dan `gin.DebugPrintRouteFunc` sebelum mendaftarkan route apa pun.
+
 ## Lihat juga
 
 - [Format log kustom](/id/docs/logging/custom-log-format/)

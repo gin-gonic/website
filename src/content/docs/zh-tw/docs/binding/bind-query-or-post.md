@@ -74,6 +74,8 @@ curl -X POST http://localhost:8085/testing \
 `time_format` 標籤使用 Go 的[參考時間格式](https://pkg.go.dev/time#pkg-constants)。格式 `2006-01-02` 表示「年-月-日」。`time_utc:"1"` 標籤確保解析的時間為 UTC。
 
 `time_format` 和 `time_utc` 只適用於查詢字串與表單綁定。在 JSON 主體中，`time.Time` 欄位必須使用 RFC 3339 格式，例如 `1992-03-15T00:00:00Z`。傳送 `"1992-03-15"` 會回傳 `400` 錯誤。
+
+JSON 綁定會忽略 `form` 標籤。此範例能運作，是因為 Go 比對 JSON 鍵與欄位名稱時不區分大小寫；但像 `role_id` 這樣的鍵無法對應到名為 `RoleId` 的欄位。若要同時接受表單與 JSON 資料，請設定兩種標籤：`form:"role_id" json:"role_id"`。
 :::
 
 ## 另請參閱

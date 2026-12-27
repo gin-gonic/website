@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## 登録済みルートを一覧表示する
+
+`router.Routes()` は、グループ内のルートも含め、登録済みの全ルートのメソッド、パス、ハンドラ名を返します。次の例では、エンドポイントで一覧を公開します：
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## このセクションの内容
 
 以下のページでは各ルーティングトピックを詳しく説明します：

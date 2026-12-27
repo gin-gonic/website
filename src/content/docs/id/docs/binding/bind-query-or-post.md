@@ -74,6 +74,8 @@ curl -X POST http://localhost:8085/testing \
 Tag `time_format` menggunakan [referensi tata letak waktu](https://pkg.go.dev/time#pkg-constants) Go. Format `2006-01-02` berarti "tahun-bulan-hari". Tag `time_utc:"1"` memastikan waktu yang dilakukan parsing menggunakan zona waktu UTC.
 
 `time_format` dan `time_utc` hanya berlaku untuk binding query string dan form. Dalam body JSON, field `time.Time` harus menggunakan format RFC 3339, seperti `1992-03-15T00:00:00Z`. Mengirim `"1992-03-15"` menghasilkan error `400`.
+
+Binding JSON mengabaikan tag `form`. Contoh ini berfungsi karena Go mencocokkan key JSON dengan nama field tanpa membedakan huruf besar dan kecil, tetapi key seperti `role_id` tidak cocok dengan field bernama `RoleId`. Untuk menerima data form dan JSON, atur kedua tag: `form:"role_id" json:"role_id"`.
 :::
 
 ## Lihat juga

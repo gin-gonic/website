@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## Kayıtlı rotaları listeleme
+
+`router.Routes()`, gruplardaki rotalar dahil kayıtlı her rotanın metodunu, yolunu ve işleyici adını döndürür. Bu örnek onları bir endpoint üzerinden sunar:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## Bu bölümde
 
 Aşağıdaki sayfalar her yönlendirme konusunu ayrıntılı olarak kapsar:

@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## Menampilkan daftar route terdaftar
+
+`router.Routes()` mengembalikan metode, path, dan nama handler dari setiap route yang terdaftar, termasuk route dalam grup. Contoh ini menampilkannya melalui sebuah endpoint:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## Dalam bagian ini
 
 Halaman-halaman di bawah ini membahas setiap topik routing secara detail:

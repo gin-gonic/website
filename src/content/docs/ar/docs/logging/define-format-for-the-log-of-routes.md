@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## كتابة سجلات المسارات إلى `gin.DefaultWriter`
+
+يستخدم المثال أعلاه `log.Printf`، التي تكتب إلى المسجّل القياسي في Go وليس إلى `gin.DefaultWriter`. إذا كنت [تكتب سجلات Gin إلى ملف](/ar/docs/logging/write-log/)، فلن تظهر سجلات المسارات فيه. لإرسالها إلى الوجهة نفسها، اكتب إلى `gin.DefaultWriter`:
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+اضبط كلاً من `gin.DefaultWriter` و`gin.DebugPrintRouteFunc` قبل تسجيل أي مسار.
+
 ## انظر أيضاً
 
 - [تنسيق السجل المخصص](/ar/docs/logging/custom-log-format/)

@@ -68,6 +68,42 @@ curl -X POST http://localhost:8080/login \
 # Output: {"error":"Key: 'LoginForm.Password' Error:Field validation for 'Password' failed on the 'required' tag"}
 ```
 
+## 업로드된 파일 바인딩
+
+`multipart/form-data`를 사용하면 업로드된 파일을 다른 필드와 함께 바인딩할 수 있습니다. 파일 하나에는 `*multipart.FileHeader`(`mime/multipart` 패키지)를, 같은 필드 이름의 여러 파일에는 `[]*multipart.FileHeader`를 사용하세요:
+
+```go
+type ProfileForm struct {
+  Name   string                  `form:"name" binding:"required"`
+  Avatar *multipart.FileHeader   `form:"avatar" binding:"required"`
+  Photos []*multipart.FileHeader `form:"photos"`
+}
+
+router.POST("/profile", func(c *gin.Context) {
+  var form ProfileForm
+  if err := c.ShouldBind(&form); err != nil {
+    c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+    return
+  }
+
+  c.JSON(http.StatusOK, gin.H{
+    "name":   form.Name,
+    "avatar": form.Avatar.Filename,
+    "photos": len(form.Photos),
+  })
+})
+```
+
+```sh
+curl -X POST http://localhost:8080/profile \
+  -F "name=gopher" \
+  -F "avatar=@avatar.png" \
+  -F "photos=@photo1.png" -F "photos=@photo2.png"
+# Output: {"avatar":"avatar.png","name":"gopher","photos":2}
+```
+
+파일을 저장하려면 [파일 업로드](/ko-kr/docs/routing/upload-file/)를 참고하세요.
+
 ## 참고
 
 - [바인딩과 유효성 검사](/ko-kr/docs/binding/binding-and-validation/)

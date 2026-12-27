@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## Listar las rutas registradas
+
+`router.Routes()` devuelve el método, la ruta y el nombre del handler de cada ruta registrada, incluidas las de los grupos. Este ejemplo las expone mediante un endpoint:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## En esta sección
 
 Las siguientes páginas cubren cada tema de enrutamiento en detalle:

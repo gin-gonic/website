@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## 将路由日志写入 `gin.DefaultWriter`
+
+上面的示例使用 `log.Printf`，它会写入 Go 的标准 logger，而不是 `gin.DefaultWriter`。如果你[将 Gin 的日志写入文件](/zh-cn/docs/logging/write-log/)，路由日志不会出现在该文件中。要输出到相同位置，请写入 `gin.DefaultWriter`：
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+请在注册任何路由之前，先设置 `gin.DefaultWriter` 和 `gin.DebugPrintRouteFunc`。
+
 ## 另请参阅
 
 - [自定义日志格式](/zh-cn/docs/logging/custom-log-format/)

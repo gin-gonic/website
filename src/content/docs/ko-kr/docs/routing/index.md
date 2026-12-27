@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## 등록된 라우트 나열하기
+
+`router.Routes()`는 그룹의 라우트를 포함하여 등록된 모든 라우트의 메서드, 경로, 핸들러 이름을 반환합니다. 다음 예제는 엔드포인트를 통해 이를 노출합니다:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## 이 섹션의 내용
 
 아래 페이지에서 각 라우팅 주제를 자세히 다룹니다:

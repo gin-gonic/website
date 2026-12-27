@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## Rota loglarını `gin.DefaultWriter`'a yazma
+
+Yukarıdaki örnek `log.Printf` kullanır; bu, `gin.DefaultWriter`'a değil Go'nun standart logger'ına yazar. [Gin loglarını bir dosyaya yazıyorsanız](/tr/docs/logging/write-log/), rota logları o dosyada görünmez. Aynı yere göndermek için `gin.DefaultWriter`'a yazın:
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+Herhangi bir rota kaydetmeden önce hem `gin.DefaultWriter` hem de `gin.DebugPrintRouteFunc` değerini ayarlayın.
+
 ## Ayrıca bakınız
 
 - [Özel log formatı](/tr/docs/logging/custom-log-format/)

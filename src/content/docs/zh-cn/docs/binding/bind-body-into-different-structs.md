@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` 在绑定之前会将请求体存储到上下文中。这会对性能产生轻微影响，因此仅在需要多次绑定请求体时使用。对于不读取请求体的格式——如 `Query`、`Form`、`FormPost`、`FormMultipart`——你可以多次调用 `c.ShouldBind()` 而不会有任何问题。
 :::
 
+## 绑定后再次读取请求体
+
+`c.ShouldBindBodyWith` 会将 `c.Request.Body` 读到末尾，并且不会还原。如果后续代码直接读取请求体（例如将请求转发到其他服务），得到的会是空的请求体。请先用 Gin 保存在 `gin.BodyBytesKey` 中的副本还原：
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## 另请参阅
 
 - [绑定和验证](/zh-cn/docs/binding/binding-and-validation/)

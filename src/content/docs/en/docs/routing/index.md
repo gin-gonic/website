@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## List registered routes
+
+`router.Routes()` returns the method, path, and handler name of every registered route, including routes in groups. This example exposes them through an endpoint:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## In this section
 
 The pages below cover each routing topic in detail:

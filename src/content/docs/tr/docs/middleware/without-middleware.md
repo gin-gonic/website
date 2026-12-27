@@ -11,7 +11,7 @@ Gin, bir yönlendirici motoru oluşturmanın iki yolunu sunar ve aradaki fark, v
 `gin.Default()`, iki ara katman zaten eklenmiş bir yönlendirici oluşturur:
 
 - **Logger** -- İstek loglarını stdout'a yazar (metod, yol, durum kodu, gecikme).
-- **Recovery** -- İşleyicilerdeki herhangi bir panic'ten kurtarır ve sunucunuzun çökmesini önleyerek 500 yanıtı döndürür.
+- **Recovery** -- İşleyicilerdeki herhangi bir panic'ten kurtarır ve sunucunuzun çökmesini önleyerek 500 yanıtı döndürür. Recovery yalnızca isteği işleyen goroutine'i kapsar. Kendi başlattığınız bir goroutine'deki panic yine de tüm programı çökertir; bu nedenle [panic'i o goroutine'in içinde yakalayın](/tr/docs/middleware/goroutines-inside-a-middleware/).
 
 Bu, hızlıca başlamak için en yaygın seçimdir.
 

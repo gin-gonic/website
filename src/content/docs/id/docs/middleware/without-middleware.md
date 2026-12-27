@@ -11,7 +11,7 @@ Gin menawarkan dua cara untuk membuat engine router, dan perbedaannya terletak p
 `gin.Default()` membuat router dengan dua middleware yang sudah terpasang:
 
 - **Logger** -- Menulis log permintaan ke stdout (metode, path, kode status, latensi).
-- **Recovery** -- Memulihkan dari panic dalam handler dan mengembalikan respons 500, mencegah server Anda crash.
+- **Recovery** -- Memulihkan dari panic dalam handler dan mengembalikan respons 500, mencegah server Anda crash. Recovery hanya mencakup goroutine yang menangani permintaan. Panic di goroutine yang Anda jalankan sendiri tetap membuat seluruh program crash, jadi [lakukan recover di dalam goroutine tersebut](/id/docs/middleware/goroutines-inside-a-middleware/).
 
 Ini adalah pilihan paling umum untuk memulai dengan cepat.
 

@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## Список зарегистрированных маршрутов
+
+`router.Routes()` возвращает метод, путь и имя обработчика каждого зарегистрированного маршрута, включая маршруты в группах. В этом примере они доступны через эндпоинт:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## В этом разделе
 
 Страницы ниже подробно описывают каждую тему маршрутизации:

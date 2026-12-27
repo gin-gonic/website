@@ -68,6 +68,42 @@ curl -X POST http://localhost:8080/login \
 # Output: {"error":"Key: 'LoginForm.Password' Error:Field validation for 'Password' failed on the 'required' tag"}
 ```
 
+## ربط الملفات المرفوعة
+
+مع `multipart/form-data`، يمكنك ربط الملفات المرفوعة مع الحقول الأخرى. استخدم `*multipart.FileHeader` (من `mime/multipart`) لملف واحد و`[]*multipart.FileHeader` لعدة ملفات تحت اسم الحقل نفسه:
+
+```go
+type ProfileForm struct {
+  Name   string                  `form:"name" binding:"required"`
+  Avatar *multipart.FileHeader   `form:"avatar" binding:"required"`
+  Photos []*multipart.FileHeader `form:"photos"`
+}
+
+router.POST("/profile", func(c *gin.Context) {
+  var form ProfileForm
+  if err := c.ShouldBind(&form); err != nil {
+    c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+    return
+  }
+
+  c.JSON(http.StatusOK, gin.H{
+    "name":   form.Name,
+    "avatar": form.Avatar.Filename,
+    "photos": len(form.Photos),
+  })
+})
+```
+
+```sh
+curl -X POST http://localhost:8080/profile \
+  -F "name=gopher" \
+  -F "avatar=@avatar.png" \
+  -F "photos=@photo1.png" -F "photos=@photo2.png"
+# Output: {"avatar":"avatar.png","name":"gopher","photos":2}
+```
+
+لحفظ الملفات، راجع [رفع الملفات](/ar/docs/routing/upload-file/).
+
 ## انظر أيضاً
 
 - [الربط والتحقق](/ar/docs/binding/binding-and-validation/)

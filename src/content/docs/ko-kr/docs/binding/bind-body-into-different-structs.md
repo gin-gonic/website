@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith`는 바인딩하기 전에 바디를 컨텍스트에 저장합니다. 이로 인해 약간의 성능 영향이 있으므로 바디를 두 번 이상 바인딩해야 할 때만 사용하세요. `Query`, `Form`, `FormPost`, `FormMultipart`와 같이 바디를 읽지 않는 형식의 경우 문제 없이 `c.ShouldBind()`를 여러 번 호출할 수 있습니다.
 :::
 
+## 바인딩 후 바디 다시 읽기
+
+`c.ShouldBindBodyWith`는 `c.Request.Body`를 끝까지 읽고 복원하지 않습니다. 이후 코드가 바디를 직접 읽으면(예: 요청을 다른 서비스로 전달하는 경우) 빈 바디를 받게 됩니다. 먼저 Gin이 `gin.BodyBytesKey`에 저장한 사본으로 복원하세요:
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## 참고
 
 - [바인딩과 유효성 검사](/ko-kr/docs/binding/binding-and-validation/)
