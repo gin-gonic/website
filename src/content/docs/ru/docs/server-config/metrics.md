@@ -6,39 +6,9 @@ sidebar:
 
 Экспорт метрик приложения позволяет отслеживать частоту запросов, задержки, частоту ошибок и использование ресурсов в продакшене. [Prometheus](https://prometheus.io/) — наиболее распространённая система мониторинга, используемая с приложениями на Go.
 
-## Использование gin-contrib/openmetrics
-
-Middleware [gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) предоставляет готовый к использованию эндпоинт метрик Prometheus:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## Пользовательские метрики Prometheus
 
-Для большего контроля используйте библиотеку [prometheus/client_golang](https://github.com/prometheus/client_golang) напрямую:
+Используйте библиотеку [prometheus/client_golang](https://github.com/prometheus/client_golang), чтобы определить и опубликовать собственные метрики:
 
 ```go
 package main

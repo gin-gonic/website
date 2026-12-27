@@ -84,3 +84,45 @@ func main() {
   router.Run()
 }
 ```
+
+### Detecting the request scheme (v1.13+)
+
+When a proxy terminates TLS, your application receives plain HTTP even though the client used HTTPS. `c.Scheme()` returns the original scheme, `"http"` or `"https"`. Use it to build absolute URLs or to redirect to HTTPS.
+
+`SetTrustedProxies` also controls this method. If the connection to Gin uses TLS, `c.Scheme()` returns `https`. Otherwise, it reads headers such as `X-Forwarded-Proto` only when the request comes from a trusted proxy. For untrusted sources it ignores these headers and returns `http`.
+
+```go
+package main
+
+import (
+  "net/http"
+
+  "github.com/gin-gonic/gin"
+)
+
+func main() {
+  router := gin.Default()
+  // No proxy is trusted. Behind a proxy, pass its address instead:
+  // router.SetTrustedProxies([]string{"192.168.1.2"})
+  router.SetTrustedProxies(nil)
+
+  router.GET("/scheme", func(c *gin.Context) {
+    c.String(http.StatusOK, c.Scheme())
+  })
+
+  router.Run(":8080")
+}
+```
+
+```sh
+curl -H "X-Forwarded-Proto: https" http://localhost:8080/scheme
+# Output: http
+```
+
+With Gin's default settings, which trust all proxies, the same request returns `https`: any client can forge the scheme.
+
+:::caution
+Your proxy must overwrite `X-Forwarded-Proto` and remove the legacy `X-Forwarded-Protocol`, `X-Forwarded-Ssl`, and `X-Url-Scheme` headers. If it passes them through, clients can still forge the scheme.
+:::
+
+`TrustedPlatform` only affects `ClientIP()`. It does not change the result of `c.Scheme()`, so configure `SetTrustedProxies` even when you use a CDN.

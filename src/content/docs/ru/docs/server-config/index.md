@@ -1,7 +1,7 @@
 ---
 title: "Конфигурация сервера"
 sidebar:
-  order: 8
+  order: 0
 ---
 
 Gin предлагает гибкие возможности конфигурации сервера. Поскольку `gin.Engine` реализует интерфейс `http.Handler`, вы можете использовать его со стандартным `net/http.Server` Go для управления таймаутами, TLS и другими настройками напрямую.
@@ -18,11 +18,12 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }

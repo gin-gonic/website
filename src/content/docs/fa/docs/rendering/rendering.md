@@ -76,7 +76,7 @@ func main() {
 
 ## همچنین ببینید
 
-- [PureJSON](/en/docs/rendering/pure-json/)
-- [SecureJSON](/en/docs/rendering/secure-json/)
-- [AsciiJSON](/en/docs/rendering/ascii-json/)
-- [JSONP](/en/docs/rendering/jsonp/)
+- [PureJSON](/fa/docs/rendering/pure-json/)
+- [SecureJSON](/fa/docs/rendering/secure-json/)
+- [AsciiJSON](/fa/docs/rendering/ascii-json/)
+- [JSONP](/fa/docs/rendering/jsonp/)

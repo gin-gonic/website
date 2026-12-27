@@ -8,7 +8,7 @@ sidebar:
 
 ## المتطلبات الأساسية
 
-- **إصدار Go**: يتطلب Gin إصدار [Go](https://go.dev/) [1.25](https://go.dev/doc/devel/release#go1.25) أو أعلى
+- **إصدار Go**: يتطلب Gin إصدار [Go](https://go.dev/) [1.26](https://go.dev/doc/devel/release#go1.26.0) أو أعلى
 - تأكد من أن Go موجود في `PATH` الخاص بك وقابل للاستخدام من الطرفية. للمساعدة في تثبيت Go، [راجع التوثيق الرسمي](https://go.dev/doc/install).
 
 ---
