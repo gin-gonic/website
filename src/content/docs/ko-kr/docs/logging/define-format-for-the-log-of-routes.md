@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## 라우트 로그를 `gin.DefaultWriter`에 기록하기
+
+위 예제에서 사용하는 `log.Printf`는 `gin.DefaultWriter`가 아니라 Go의 표준 로거에 기록합니다. [Gin 로그를 파일에 기록](/ko-kr/docs/logging/write-log/)하는 경우 라우트 로그는 해당 파일에 나타나지 않습니다. 같은 곳으로 보내려면 `gin.DefaultWriter`에 기록하세요:
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+라우트를 등록하기 전에 `gin.DefaultWriter`와 `gin.DebugPrintRouteFunc`를 모두 설정하세요.
+
 ## 참고
 
 - [커스텀 로그 형식](/ko-kr/docs/logging/custom-log-format/)

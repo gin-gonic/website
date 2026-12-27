@@ -68,6 +68,42 @@ curl -X POST http://localhost:8080/login \
 # Output: {"error":"Key: 'LoginForm.Password' Error:Field validation for 'Password' failed on the 'required' tag"}
 ```
 
+## Bind uploaded files
+
+With `multipart/form-data`, you can bind uploaded files together with the other fields. Use `*multipart.FileHeader` (from `mime/multipart`) for one file and `[]*multipart.FileHeader` for several files under the same field name:
+
+```go
+type ProfileForm struct {
+  Name   string                  `form:"name" binding:"required"`
+  Avatar *multipart.FileHeader   `form:"avatar" binding:"required"`
+  Photos []*multipart.FileHeader `form:"photos"`
+}
+
+router.POST("/profile", func(c *gin.Context) {
+  var form ProfileForm
+  if err := c.ShouldBind(&form); err != nil {
+    c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+    return
+  }
+
+  c.JSON(http.StatusOK, gin.H{
+    "name":   form.Name,
+    "avatar": form.Avatar.Filename,
+    "photos": len(form.Photos),
+  })
+})
+```
+
+```sh
+curl -X POST http://localhost:8080/profile \
+  -F "name=gopher" \
+  -F "avatar=@avatar.png" \
+  -F "photos=@photo1.png" -F "photos=@photo2.png"
+# Output: {"avatar":"avatar.png","name":"gopher","photos":2}
+```
+
+To save the files, see [Upload files](/en/docs/routing/upload-file/).
+
 ## See also
 
 - [Binding and validation](/en/docs/binding/binding-and-validation/)

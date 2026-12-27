@@ -74,6 +74,8 @@ curl -X POST http://localhost:8085/testing \
 The `time_format` tag uses Go's [reference time layout](https://pkg.go.dev/time#pkg-constants). The format `2006-01-02` means "year-month-day". The `time_utc:"1"` tag ensures the parsed time is in UTC.
 
 `time_format` and `time_utc` only apply to query string and form binding. In a JSON body, a `time.Time` field must use the RFC 3339 format, such as `1992-03-15T00:00:00Z`. Sending `"1992-03-15"` returns a `400` error.
+
+JSON binding ignores `form` tags. The example works because Go matches JSON keys to field names case-insensitively, but a key such as `role_id` does not match a field named `RoleId`. To accept both form and JSON data, set both tags: `form:"role_id" json:"role_id"`.
 :::
 
 ## See also

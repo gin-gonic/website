@@ -11,7 +11,7 @@ Gin offers two ways to create a router engine, and the difference comes down to 
 `gin.Default()` creates a router with two middleware already attached:
 
 - **Logger** -- Writes request logs to stdout (method, path, status code, latency).
-- **Recovery** -- Recovers from any panics in handlers and returns a 500 response, preventing your server from crashing.
+- **Recovery** -- Recovers from any panics in handlers and returns a 500 response, preventing your server from crashing. Recovery only covers the goroutine that handles the request. A panic in a goroutine you start yourself still crashes the whole program, so [recover inside that goroutine](/en/docs/middleware/goroutines-inside-a-middleware/).
 
 This is the most common choice for getting started quickly.
 

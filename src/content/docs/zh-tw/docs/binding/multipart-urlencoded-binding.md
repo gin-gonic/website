@@ -68,6 +68,42 @@ curl -X POST http://localhost:8080/login \
 # Output: {"error":"Key: 'LoginForm.Password' Error:Field validation for 'Password' failed on the 'required' tag"}
 ```
 
+## 綁定上傳的檔案
+
+使用 `multipart/form-data` 時，可以將上傳的檔案與其他欄位一起綁定。單一檔案使用 `*multipart.FileHeader`（來自 `mime/multipart`），同一欄位名稱的多個檔案使用 `[]*multipart.FileHeader`：
+
+```go
+type ProfileForm struct {
+  Name   string                  `form:"name" binding:"required"`
+  Avatar *multipart.FileHeader   `form:"avatar" binding:"required"`
+  Photos []*multipart.FileHeader `form:"photos"`
+}
+
+router.POST("/profile", func(c *gin.Context) {
+  var form ProfileForm
+  if err := c.ShouldBind(&form); err != nil {
+    c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+    return
+  }
+
+  c.JSON(http.StatusOK, gin.H{
+    "name":   form.Name,
+    "avatar": form.Avatar.Filename,
+    "photos": len(form.Photos),
+  })
+})
+```
+
+```sh
+curl -X POST http://localhost:8080/profile \
+  -F "name=gopher" \
+  -F "avatar=@avatar.png" \
+  -F "photos=@photo1.png" -F "photos=@photo2.png"
+# Output: {"avatar":"avatar.png","name":"gopher","photos":2}
+```
+
+若要儲存檔案，請參閱[上傳檔案](/zh-tw/docs/routing/upload-file/)。
+
 ## 另請參閱
 
 - [綁定與驗證](/zh-tw/docs/binding/binding-and-validation/)

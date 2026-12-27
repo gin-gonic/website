@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` はバインド前にボディをコンテキストに保存します。これにはわずかなパフォーマンスへの影響があるため、ボディを複数回バインドする必要がある場合にのみ使用してください。`Query`、`Form`、`FormPost`、`FormMultipart` など、ボディを読み取らない形式の場合は、問題なく `c.ShouldBind()` を複数回呼び出すことができます。
 :::
 
+## バインド後にボディを再度読み取る
+
+`c.ShouldBindBodyWith` は `c.Request.Body` を最後まで読み取り、元に戻しません。後続のコードがボディを直接読み取ると（例えばリクエストを別のサービスに転送する場合）、ボディは空になります。先に、Ginが `gin.BodyBytesKey` に保存したコピーから復元してください：
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## 関連項目
 
 - [バインドとバリデーション](/ja/docs/binding/binding-and-validation/)

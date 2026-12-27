@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## 列出已註冊的路由
+
+`router.Routes()` 會回傳每個已註冊路由的方法、路徑與處理函式名稱，包含群組中的路由。以下範例透過一個端點公開這些資訊：
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## 本節內容
 
 以下頁面詳細介紹了各個路由主題：

@@ -74,6 +74,8 @@ curl -X POST http://localhost:8085/testing \
 `time_format` 태그는 Go의 [기준 시간 레이아웃](https://pkg.go.dev/time#pkg-constants)을 사용합니다. `2006-01-02` 형식은 "년-월-일"을 의미합니다. `time_utc:"1"` 태그는 파싱된 시간이 UTC로 설정되도록 합니다.
 
 `time_format`과 `time_utc`는 쿼리 문자열과 폼 바인딩에만 적용됩니다. JSON 바디에서 `time.Time` 필드는 `1992-03-15T00:00:00Z`와 같은 RFC 3339 형식을 사용해야 합니다. `"1992-03-15"`를 보내면 `400` 오류가 반환됩니다.
+
+JSON 바인딩은 `form` 태그를 무시합니다. 이 예제가 동작하는 이유는 Go가 JSON 키와 필드 이름을 대소문자 구분 없이 비교하기 때문입니다. 하지만 `role_id` 같은 키는 `RoleId` 필드와 일치하지 않습니다. 폼과 JSON 데이터를 모두 받으려면 두 태그를 모두 설정하세요: `form:"role_id" json:"role_id"`.
 :::
 
 ## 참고

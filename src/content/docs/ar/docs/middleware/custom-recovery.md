@@ -27,7 +27,7 @@ func main() {
   // By default gin.DefaultWriter = os.Stdout
   r.Use(gin.Logger())
 
-  // Recovery middleware recovers from any panics and writes a 500 if there was one.
+  // Recovery middleware recovers from panics in the request's goroutine and writes a 500 if there was one.
   r.Use(gin.CustomRecovery(func(c *gin.Context, recovered any) {
     if err, ok := recovered.(string); ok {
       c.String(http.StatusInternalServerError, fmt.Sprintf("error: %s", err))
@@ -63,6 +63,8 @@ curl http://localhost:8080/
 
 :::note
 منذ الإصدار v1.13، تضيف `gin.Recovery()` أيضاً حالة الهلع (panic) الملتقَطة إلى `c.Errors`. مع `gin.CustomRecovery()` يتحكم معالجك في ذلك: استدعِ `c.Error()` داخله إذا أردت تسجيل الهلع. الاستثناء هو انقطاع اتصال العميل: في هذه الحالة يضيف Gin الخطأ بنفسه ولا يستدعي معالجك. الوسيط المسجَّل قبل وسيط الاستعادة هو وحده الذي يمكنه قراءة هذا الخطأ بعد `c.Next()`، لأن الهلع يتخطى الجزء المتبقي من أي وسيط مسجَّل بعده.
+
+يغطي Recovery فقط الـ goroutine التي تعالج الطلب. أما حدوث panic في goroutine تشغّلها بنفسك فيؤدي إلى انهيار البرنامج بأكمله، لذا [استعد منه داخل تلك الـ goroutine](/ar/docs/middleware/goroutines-inside-a-middleware/).
 :::
 
 ## انظر أيضاً

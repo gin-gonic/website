@@ -55,6 +55,19 @@ endpoint GET /bar main.main.func3 3
 endpoint GET /status main.main.func4 3
 ```
 
+## Escribir los logs de rutas en `gin.DefaultWriter`
+
+El ejemplo anterior usa `log.Printf`, que escribe en el logger estándar de Go, no en `gin.DefaultWriter`. Si [escribes los logs de Gin en un archivo](/es/docs/logging/write-log/), los logs de rutas no aparecerán allí. Para enviarlos al mismo destino, escribe en `gin.DefaultWriter`:
+
+```go
+// import "fmt"
+gin.DebugPrintRouteFunc = func(httpMethod, absolutePath, handlerName string, nuHandlers int) {
+  fmt.Fprintf(gin.DefaultWriter, "endpoint %v %v %v %v\n", httpMethod, absolutePath, handlerName, nuHandlers)
+}
+```
+
+Configura `gin.DefaultWriter` y `gin.DebugPrintRouteFunc` antes de registrar cualquier ruta.
+
 ## Ver también
 
 - [Formato de log personalizado](/es/docs/logging/custom-log-format/)

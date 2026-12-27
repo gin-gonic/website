@@ -68,6 +68,42 @@ curl -X POST http://localhost:8080/login \
 # Output: {"error":"Key: 'LoginForm.Password' Error:Field validation for 'Password' failed on the 'required' tag"}
 ```
 
+## Привязка загруженных файлов
+
+При использовании `multipart/form-data` загруженные файлы можно привязать вместе с остальными полями. Используйте `*multipart.FileHeader` (из `mime/multipart`) для одного файла и `[]*multipart.FileHeader` для нескольких файлов с одним именем поля:
+
+```go
+type ProfileForm struct {
+  Name   string                  `form:"name" binding:"required"`
+  Avatar *multipart.FileHeader   `form:"avatar" binding:"required"`
+  Photos []*multipart.FileHeader `form:"photos"`
+}
+
+router.POST("/profile", func(c *gin.Context) {
+  var form ProfileForm
+  if err := c.ShouldBind(&form); err != nil {
+    c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+    return
+  }
+
+  c.JSON(http.StatusOK, gin.H{
+    "name":   form.Name,
+    "avatar": form.Avatar.Filename,
+    "photos": len(form.Photos),
+  })
+})
+```
+
+```sh
+curl -X POST http://localhost:8080/profile \
+  -F "name=gopher" \
+  -F "avatar=@avatar.png" \
+  -F "photos=@photo1.png" -F "photos=@photo2.png"
+# Output: {"avatar":"avatar.png","name":"gopher","photos":2}
+```
+
+О сохранении файлов см. [Загрузка файлов](/ru/docs/routing/upload-file/).
+
 ## Смотрите также
 
 - [Привязка и валидация](/ru/docs/binding/binding-and-validation/)

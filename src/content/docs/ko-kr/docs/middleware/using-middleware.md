@@ -32,7 +32,7 @@ func main() {
   // 기본적으로 gin.DefaultWriter = os.Stdout
   router.Use(gin.Logger())
 
-  // Recovery 미들웨어는 모든 패닉에서 복구하고 패닉이 있으면 500을 기록합니다.
+  // Recovery 미들웨어는 요청을 처리하는 고루틴의 패닉에서 복구하고 패닉이 있으면 500을 기록합니다.
   router.Use(gin.Recovery())
 
   // 라우트별 미들웨어, 원하는 만큼 추가할 수 있습니다.
@@ -62,4 +62,6 @@ func main() {
 
 :::note
 `gin.Default()`는 `Logger`와 `Recovery` 미들웨어가 이미 부착된 라우터를 생성하는 편의 함수입니다. 미들웨어가 없는 빈 라우터를 원하면 위에 표시된 것처럼 `gin.New()`를 사용하고 필요한 미들웨어만 추가하세요.
+
+Recovery는 요청을 처리하는 고루틴에만 적용됩니다. 직접 시작한 고루틴에서 패닉이 발생하면 여전히 프로그램 전체가 종료되므로 [해당 고루틴 안에서 복구](/ko-kr/docs/middleware/goroutines-inside-a-middleware/)하세요.
 :::

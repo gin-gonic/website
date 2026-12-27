@@ -68,6 +68,42 @@ curl -X POST http://localhost:8080/login \
 # Output: {"error":"Key: 'LoginForm.Password' Error:Field validation for 'Password' failed on the 'required' tag"}
 ```
 
+## Yüklenen dosyaları bağlama
+
+`multipart/form-data` ile yüklenen dosyaları diğer alanlarla birlikte bağlayabilirsiniz. Tek dosya için `*multipart.FileHeader` (`mime/multipart` paketinden), aynı alan adındaki birden fazla dosya için `[]*multipart.FileHeader` kullanın:
+
+```go
+type ProfileForm struct {
+  Name   string                  `form:"name" binding:"required"`
+  Avatar *multipart.FileHeader   `form:"avatar" binding:"required"`
+  Photos []*multipart.FileHeader `form:"photos"`
+}
+
+router.POST("/profile", func(c *gin.Context) {
+  var form ProfileForm
+  if err := c.ShouldBind(&form); err != nil {
+    c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+    return
+  }
+
+  c.JSON(http.StatusOK, gin.H{
+    "name":   form.Name,
+    "avatar": form.Avatar.Filename,
+    "photos": len(form.Photos),
+  })
+})
+```
+
+```sh
+curl -X POST http://localhost:8080/profile \
+  -F "name=gopher" \
+  -F "avatar=@avatar.png" \
+  -F "photos=@photo1.png" -F "photos=@photo2.png"
+# Output: {"avatar":"avatar.png","name":"gopher","photos":2}
+```
+
+Dosyaları kaydetmek için [Dosya yükleme](/tr/docs/routing/upload-file/) sayfasına bakın.
+
 ## Ayrıca bakınız
 
 - [Bağlama ve doğrulama](/tr/docs/binding/binding-and-validation/)

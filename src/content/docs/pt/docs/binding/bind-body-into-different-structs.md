@@ -70,6 +70,19 @@ curl -X POST http://localhost:8080/bind \
 `c.ShouldBindBodyWith` armazena o body no contexto antes de fazer o binding. Isso tem um leve impacto na performance, então use apenas quando precisar fazer o binding do body mais de uma vez. Para formatos que não leem o body — como `Query`, `Form`, `FormPost`, `FormMultipart` — você pode chamar `c.ShouldBind()` múltiplas vezes sem problemas.
 :::
 
+## Ler o body novamente após o binding
+
+`c.ShouldBindBodyWith` lê `c.Request.Body` até o fim e não o restaura. Se um código posterior ler o body diretamente, por exemplo para encaminhar a requisição a outro serviço, ele receberá um body vazio. Restaure-o primeiro a partir da cópia que o Gin guarda em `gin.BodyBytesKey`:
+
+```go
+// import "bytes" and "io"
+if cached, ok := c.Get(gin.BodyBytesKey); ok {
+  if body, ok := cached.([]byte); ok {
+    c.Request.Body = io.NopCloser(bytes.NewReader(body))
+  }
+}
+```
+
 ## Veja também
 
 - [Binding e validação](/pt/docs/binding/binding-and-validation/)

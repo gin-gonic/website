@@ -27,7 +27,7 @@ func main() {
   // 기본적으로 gin.DefaultWriter = os.Stdout 입니다
   r.Use(gin.Logger())
 
-  // Recovery 미들웨어는 모든 패닉으로부터 복구하고 패닉이 있었던 경우 500을 작성합니다.
+  // Recovery 미들웨어는 요청을 처리하는 고루틴의 패닉에서 복구하고 패닉이 있으면 500을 기록합니다.
   r.Use(gin.CustomRecovery(func(c *gin.Context, recovered any) {
     if err, ok := recovered.(string); ok {
       c.String(http.StatusInternalServerError, fmt.Sprintf("error: %s", err))
@@ -63,6 +63,8 @@ curl http://localhost:8080/
 
 :::note
 v1.13부터 `gin.Recovery()`는 복구한 패닉을 `c.Errors`에도 추가합니다. `gin.CustomRecovery()`를 사용할 때는 핸들러가 이를 제어합니다. 패닉을 기록하려면 핸들러에서 `c.Error()`를 호출하세요. 예외는 클라이언트 연결이 끊어진 경우로, 이때는 Gin이 직접 오류를 추가하고 핸들러를 호출하지 않습니다. 복구 미들웨어보다 먼저 등록된 미들웨어만 `c.Next()` 이후에 이 오류를 읽을 수 있습니다. 나중에 등록된 미들웨어의 나머지 부분은 패닉으로 인해 건너뛰기 때문입니다.
+
+Recovery는 요청을 처리하는 고루틴에만 적용됩니다. 직접 시작한 고루틴에서 패닉이 발생하면 여전히 프로그램 전체가 종료되므로 [해당 고루틴 안에서 복구](/ko-kr/docs/middleware/goroutines-inside-a-middleware/)하세요.
 :::
 
 ## 참고

@@ -11,7 +11,7 @@ Gin ofrece dos formas de crear un motor de enrutamiento, y la diferencia radica 
 `gin.Default()` crea un enrutador con dos middleware ya adjuntos:
 
 - **Logger** -- Escribe logs de solicitudes en stdout (método, ruta, código de estado, latencia).
-- **Recovery** -- Se recupera de cualquier panic en los handlers y devuelve una respuesta 500, previniendo que tu servidor se caiga.
+- **Recovery** -- Se recupera de cualquier panic en los handlers y devuelve una respuesta 500, previniendo que tu servidor se caiga. Recovery solo cubre la goroutine que maneja la solicitud. Un panic en una goroutine que inicies tú mismo sigue terminando todo el programa, así que [recupéralo dentro de esa goroutine](/es/docs/middleware/goroutines-inside-a-middleware/).
 
 Esta es la opción más común para comenzar rápidamente.
 

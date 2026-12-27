@@ -33,6 +33,24 @@ func main() {
 }
 ```
 
+## فهرست کردن مسیرهای ثبت‌شده
+
+`router.Routes()` متد، مسیر و نام handler هر مسیر ثبت‌شده، از جمله مسیرهای درون گروه‌ها، را برمی‌گرداند. این مثال آن‌ها را از طریق یک endpoint ارائه می‌کند:
+
+```go
+router.GET("/routes", func(c *gin.Context) {
+  routes := []gin.H{}
+  for _, route := range router.Routes() {
+    routes = append(routes, gin.H{
+      "method":  route.Method,
+      "path":    route.Path,
+      "handler": route.Handler,
+    })
+  }
+  c.JSON(http.StatusOK, routes)
+})
+```
+
 ## در این بخش
 
 صفحات زیر هر موضوع مسیریابی را به تفصیل پوشش می‌دهند:

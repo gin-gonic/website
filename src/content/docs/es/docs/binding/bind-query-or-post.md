@@ -74,6 +74,8 @@ curl -X POST http://localhost:8085/testing \
 La etiqueta `time_format` usa el [formato de tiempo de referencia](https://pkg.go.dev/time#pkg-constants) de Go. El formato `2006-01-02` significa "año-mes-día". La etiqueta `time_utc:"1"` asegura que el tiempo analizado esté en UTC.
 
 `time_format` y `time_utc` solo se aplican al enlace de cadenas de consulta y formularios. En un cuerpo JSON, un campo `time.Time` debe usar el formato RFC 3339, como `1992-03-15T00:00:00Z`. Enviar `"1992-03-15"` devuelve un error `400`.
+
+El enlace JSON ignora las etiquetas `form`. El ejemplo funciona porque Go compara las claves JSON con los nombres de los campos sin distinguir mayúsculas de minúsculas, pero una clave como `role_id` no coincide con un campo llamado `RoleId`. Para aceptar datos de formulario y JSON, define ambas etiquetas: `form:"role_id" json:"role_id"`.
 :::
 
 ## Ver también

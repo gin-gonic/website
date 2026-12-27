@@ -49,3 +49,19 @@ func main() {
   router.Run(":8080")
 }
 ```
+
+### goroutine内のpanicからリカバリする
+
+Goの`recover()`は、panicが発生したgoroutine内でのみ機能します。そのため`gin.Recovery()`は、ハンドラやミドルウェアから起動したgoroutine内のpanicをキャッチできず、プログラム全体が終了します。panicが発生する可能性のある各goroutineに、`defer`で`recover()`を追加してください：
+
+```go
+go func() {
+  defer func() {
+    if r := recover(); r != nil {
+      log.Printf("panic in goroutine: %v", r)
+    }
+  }()
+
+  doWork(cCp) // use the copied context, as shown above
+}()
+```

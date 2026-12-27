@@ -27,7 +27,7 @@ func main() {
   // By default gin.DefaultWriter = os.Stdout
   r.Use(gin.Logger())
 
-  // Recovery middleware recovers from any panics and writes a 500 if there was one.
+  // Recovery middleware recovers from panics in the request's goroutine and writes a 500 if there was one.
   r.Use(gin.CustomRecovery(func(c *gin.Context, recovered any) {
     if err, ok := recovered.(string); ok {
       c.String(http.StatusInternalServerError, fmt.Sprintf("error: %s", err))
@@ -63,6 +63,8 @@ curl http://localhost:8080/
 
 :::note
 v1.13'ten itibaren `gin.Recovery()`, yakalanan panic'i `c.Errors` içine de ekler. `gin.CustomRecovery()` kullanırken bunu işleyiciniz belirler: panic'in kaydedilmesini istiyorsanız işleyicinin içinde `c.Error()` çağırın. Bunun istisnası kopmuş istemci bağlantısıdır: bu durumda Gin hatayı kendisi ekler ve işleyicinizi çağırmaz. Bu kaydı `c.Next()` sonrasında yalnızca kurtarma ara katmanından önce kaydedilen ara katmanlar okuyabilir, çünkü panic daha sonra kaydedilen ara katmanların kalan kısmını atlar.
+
+Recovery yalnızca isteği işleyen goroutine'i kapsar. Kendi başlattığınız bir goroutine'deki panic yine de tüm programı çökertir; bu nedenle [panic'i o goroutine'in içinde yakalayın](/tr/docs/middleware/goroutines-inside-a-middleware/).
 :::
 
 ## Ayrıca bakınız

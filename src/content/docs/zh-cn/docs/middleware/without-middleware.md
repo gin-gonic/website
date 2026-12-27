@@ -11,7 +11,7 @@ Gin 提供了两种创建路由引擎的方式，区别在于默认附加了哪�
 `gin.Default()` 创建一个已附加两个中间件的路由器：
 
 - **Logger** -- 将请求日志写入标准输出（方法、路径、状态码、延迟）。
-- **Recovery** -- 从处理函数中的任何 panic 恢复并返回 500 响应，防止服务器崩溃。
+- **Recovery** -- 从处理函数中的任何 panic 恢复并返回 500 响应，防止服务器崩溃。Recovery 只覆盖处理该请求的 goroutine。你自行启动的 goroutine 如果发生 panic，仍会导致整个程序崩溃，因此请[在该 goroutine 内自行 recover](/zh-cn/docs/middleware/goroutines-inside-a-middleware/)。
 
 这是快速入门最常用的选择。
 

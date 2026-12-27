@@ -32,7 +32,7 @@ func main() {
   // By default gin.DefaultWriter = os.Stdout
   router.Use(gin.Logger())
 
-  // Recovery middleware recovers from any panics and writes a 500 if there was one.
+  // Recovery middleware recovers from panics in the request's goroutine and writes a 500 if there was one.
   router.Use(gin.Recovery())
 
   // Per route middleware, you can add as many as you desire.
@@ -62,4 +62,6 @@ func main() {
 
 :::note
 `gin.Default()`, `Logger` ve `Recovery` ara katmanları zaten eklenmiş bir yönlendirici oluşturan kullanışlı bir fonksiyondur. Ara katmansız boş bir yönlendirici istiyorsanız, yukarıda gösterildiği gibi `gin.New()` kullanın ve yalnızca ihtiyacınız olan ara katmanları ekleyin.
+
+Recovery yalnızca isteği işleyen goroutine'i kapsar. Kendi başlattığınız bir goroutine'deki panic yine de tüm programı çökertir; bu nedenle [panic'i o goroutine'in içinde yakalayın](/tr/docs/middleware/goroutines-inside-a-middleware/).
 :::
