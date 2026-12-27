@@ -4,7 +4,7 @@ sidebar:
   order: 3
 ---
 
-`ShouldBindQuery` hanya melakukan bind parameter query string URL ke struct, mengabaikan permintaan body sepenuhnya. Ini berguna ketika Anda ingin memastikan bahwa data body POST tidak secara tidak sengaja menimpa parameter query — misalnya, pada endpoint yang menerima filter query dan body JSON.
+`ShouldBindQuery` hanya melakukan bind parameter query string URL ke struct, mengabaikan body permintaan sepenuhnya. Ini berguna ketika Anda ingin memastikan bahwa data body POST tidak secara tidak sengaja menimpa parameter query — misalnya, pada endpoint yang menerima filter query dan body JSON.
 
 Sebaliknya, `ShouldBind` pada request GET juga menggunakan binding query, tetapi pada request POST akan memeriksa body terlebih dahulu. Gunakan `ShouldBindQuery` ketika Anda secara eksplisit menginginkan binding khusus query terlepas dari metode HTTP.
 
