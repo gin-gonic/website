@@ -26,7 +26,6 @@ Go自体をしっかり理解することで、Ginの使用がはるかに容易
 Ginで実際のアプリケーションを構築する手順を説明するコミュニティ作成のガイド。
 
 - **[GoとGinによるRESTful APIの構築（Go.dev）](https://go.dev/doc/tutorial/web-service-gin)** -- Ginを使用してシンプルなWebサービスを構築する、Goの公式チュートリアル。
-- **[Go、Gin、GORMによるREST APIの構築（Digital Ocean）](https://www.digitalocean.com/community/tutorials/how-to-build-and-deploy-a-go-application)** -- プロジェクト構成、データベース連携、デプロイを扱います。
 
 ## インタラクティブ学習プラットフォーム
 
