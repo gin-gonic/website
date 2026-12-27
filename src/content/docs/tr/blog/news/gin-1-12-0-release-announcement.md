@@ -12,7 +12,7 @@ Gin v1.12.0 sürümünün yayınlandığını heyecanla duyuruyoruz. Bu sürüm 
 
 - **BSON Protokol Desteği:** İşleme katmanı artık BSON kodlamayı destekliyor, daha verimli ikili veri alışverişinin kapısını açıyor ([#4145](https://github.com/gin-gonic/gin/pull/4145)).
 
-- **Yeni Context Yöntemleri:** İki yeni yardımcı, hata yönetimini daha temiz ve daha deyimsel hale getiriyor:
+- **Yeni Context Yöntemleri:** Yeni yardımcılar, hata yönetimini daha temiz ve daha deyimsel hale getiriyor:
   - Context'ten tür güvenli hata alımı için `GetError` ve `GetErrorSlice` ([#4502](https://github.com/gin-gonic/gin/pull/4502))
   - Context'ten anahtarları kaldırmak için `Delete` yöntemi ([#38e7651](https://github.com/gin-gonic/gin/commit/38e7651))
 

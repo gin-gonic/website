@@ -12,7 +12,7 @@ Kami sangat senang mengumumkan rilis Gin v1.12.0, yang dikemas dengan fitur baru
 
 - **Dukungan Protokol BSON:** Layer render kini mendukung encoding BSON, membuka jalan untuk pertukaran data biner yang lebih efisien ([#4145](https://github.com/gin-gonic/gin/pull/4145)).
 
-- **Metode Context Baru:** Dua helper baru membuat penanganan error lebih bersih dan lebih idiomatis:
+- **Metode Context Baru:** Helper baru membuat penanganan error lebih bersih dan lebih idiomatis:
   - `GetError` dan `GetErrorSlice` untuk pengambilan error yang type-safe dari context ([#4502](https://github.com/gin-gonic/gin/pull/4502))
   - Metode `Delete` untuk menghapus key dari context ([#38e7651](https://github.com/gin-gonic/gin/commit/38e7651))
 

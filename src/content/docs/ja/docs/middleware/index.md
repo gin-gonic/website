@@ -58,5 +58,5 @@ router.GET("/benchmark", BenchmarkMiddleware(), benchHandler)
 - [**カスタムミドルウェア**](./custom-middleware/) -- 独自のミドルウェア関数を作成する
 - [**BasicAuthミドルウェアの使用**](./using-basicauth-middleware/) -- HTTP基本認証
 - [**ミドルウェア内のゴルーチン**](./goroutines-inside-a-middleware/) -- ミドルウェアから安全にバックグラウンドタスクを実行する
-- [**カスタムHTTP設定**](../server-config/custom-http-config/) -- ミドルウェアでのエラーハンドリングとリカバリ
+- [**カスタムHTTP設定**](../server-config/custom-http-config/) -- サーバーのタイムアウトと制限をカスタマイズ
 - [**セキュリティヘッダー**](./security-headers/) -- 一般的なセキュリティヘッダーを設定する

@@ -65,7 +65,7 @@ func main() {
 
 ## Timeout de leitura de cabeçalhos (v1.13+)
 
-Se você só precisa limitar o tempo que o servidor espera pelos cabeçalhos da requisição, não precisa do seu próprio `http.Server`. Defina `Engine.ReadHeaderTimeout`, que se aplica a servidores iniciados com `Run`, `RunTLS`, `RunUnix` e `RunListener`:
+Se você só precisa limitar o tempo que o servidor espera pelos cabeçalhos da requisição, não precisa do seu próprio `http.Server`. Defina `Engine.ReadHeaderTimeout`, que se aplica a servidores iniciados com `Run`, `RunTLS`, `RunUnix`, `RunFd` e `RunListener`:
 
 ```go
 router := gin.Default()

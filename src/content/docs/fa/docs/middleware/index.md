@@ -58,5 +58,5 @@ router.GET("/benchmark", BenchmarkMiddleware(), benchHandler)
 - [**میان‌افزار سفارشی**](./custom-middleware/) -- نوشتن توابع میان‌افزار خود
 - [**استفاده از میان‌افزار BasicAuth**](./using-basicauth-middleware/) -- احراز هویت پایه HTTP
 - [**گوروتین‌ها در میان‌افزار**](./goroutines-inside-a-middleware/) -- اجرای امن وظایف پس‌زمینه از میان‌افزار
-- [**پیکربندی HTTP سفارشی**](../server-config/custom-http-config/) -- مدیریت خطا و بازیابی در میان‌افزار
+- [**پیکربندی HTTP سفارشی**](../server-config/custom-http-config/) -- سفارشی‌سازی مهلت‌های زمانی و محدودیت‌های سرور
 - [**هدرهای امنیتی**](./security-headers/) -- تنظیم هدرهای امنیتی رایج

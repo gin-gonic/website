@@ -58,5 +58,5 @@ Middleware yang dipasang pada cakupan yang lebih luas berjalan terlebih dahulu. 
 - [**Middleware kustom**](./custom-middleware/) -- Menulis fungsi middleware Anda sendiri
 - [**Menggunakan middleware BasicAuth**](./using-basicauth-middleware/) -- Autentikasi HTTP Basic
 - [**Goroutine di dalam middleware**](./goroutines-inside-a-middleware/) -- Menjalankan tugas latar belakang dengan aman dari middleware
-- [**Konfigurasi HTTP kustom**](../server-config/custom-http-config/) -- Penanganan error dan recovery dalam middleware
+- [**Konfigurasi HTTP kustom**](../server-config/custom-http-config/) -- Sesuaikan timeout dan batas server
 - [**Header keamanan**](./security-headers/) -- Mengatur header keamanan umum

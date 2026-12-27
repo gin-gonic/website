@@ -58,5 +58,5 @@ router.GET("/benchmark", BenchmarkMiddleware(), benchHandler)
 - [**وسيطات مخصصة**](./custom-middleware/) -- كتابة دوال الوسيطات الخاصة بك
 - [**استخدام وسيط BasicAuth**](./using-basicauth-middleware/) -- المصادقة الأساسية عبر HTTP
 - [**Goroutines داخل الوسيطات**](./goroutines-inside-a-middleware/) -- تشغيل المهام الخلفية بأمان من الوسيطات
-- [**تكوين HTTP مخصص**](../server-config/custom-http-config/) -- معالجة الأخطاء والاسترداد في الوسيطات
+- [**تكوين HTTP مخصص**](../server-config/custom-http-config/) -- تخصيص مهلات الخادم وحدوده
 - [**ترويسات الأمان**](./security-headers/) -- تعيين ترويسات الأمان الشائعة

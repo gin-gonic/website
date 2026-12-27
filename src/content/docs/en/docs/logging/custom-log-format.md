@@ -1,5 +1,5 @@
 ---
-title: "Custom log file"
+title: "Custom log format"
 sidebar:
   order: 2
 ---

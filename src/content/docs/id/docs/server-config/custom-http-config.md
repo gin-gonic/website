@@ -65,7 +65,7 @@ func main() {
 
 ## Timeout pembacaan header (v1.13+)
 
-Jika Anda hanya perlu membatasi berapa lama server menunggu header permintaan, Anda tidak memerlukan `http.Server` sendiri. Atur `Engine.ReadHeaderTimeout`, yang berlaku untuk server yang dijalankan dengan `Run`, `RunTLS`, `RunUnix`, dan `RunListener`:
+Jika Anda hanya perlu membatasi berapa lama server menunggu header permintaan, Anda tidak memerlukan `http.Server` sendiri. Atur `Engine.ReadHeaderTimeout`, yang berlaku untuk server yang dijalankan dengan `Run`, `RunTLS`, `RunUnix`, `RunFd`, dan `RunListener`:
 
 ```go
 router := gin.Default()

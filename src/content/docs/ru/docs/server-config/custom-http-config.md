@@ -65,7 +65,7 @@ func main() {
 
 ## Тайм-аут чтения заголовков (v1.13+)
 
-Если нужно лишь ограничить время ожидания заголовков запроса, собственный `http.Server` не требуется. Задайте `Engine.ReadHeaderTimeout`: он применяется к серверам, запущенным через `Run`, `RunTLS`, `RunUnix` и `RunListener`:
+Если нужно лишь ограничить время ожидания заголовков запроса, собственный `http.Server` не требуется. Задайте `Engine.ReadHeaderTimeout`: он применяется к серверам, запущенным через `Run`, `RunTLS`, `RunUnix`, `RunFd` и `RunListener`:
 
 ```go
 router := gin.Default()

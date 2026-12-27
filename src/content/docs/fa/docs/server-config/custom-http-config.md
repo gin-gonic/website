@@ -65,7 +65,7 @@ func main() {
 
 ## مهلت خواندن هدرها (v1.13+)
 
-اگر فقط می‌خواهید مدت انتظار سرور برای هدرهای درخواست را محدود کنید، به `http.Server` اختصاصی نیازی ندارید. `Engine.ReadHeaderTimeout` را تنظیم کنید که برای سرورهای راه‌اندازی‌شده با `Run`، `RunTLS`، `RunUnix` و `RunListener` اعمال می‌شود:
+اگر فقط می‌خواهید مدت انتظار سرور برای هدرهای درخواست را محدود کنید، به `http.Server` اختصاصی نیازی ندارید. `Engine.ReadHeaderTimeout` را تنظیم کنید که برای سرورهای راه‌اندازی‌شده با `Run`، `RunTLS`، `RunUnix`، `RunFd` و `RunListener` اعمال می‌شود:
 
 ```go
 router := gin.Default()

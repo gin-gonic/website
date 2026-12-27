@@ -65,7 +65,7 @@ func main() {
 
 ## Başlık okuma zaman aşımı (v1.13+)
 
-Yalnızca sunucunun istek başlıklarını ne kadar bekleyeceğini sınırlamanız gerekiyorsa kendi `http.Server`'ınıza ihtiyacınız yoktur. `Run`, `RunTLS`, `RunUnix` ve `RunListener` ile başlatılan sunuculara uygulanan `Engine.ReadHeaderTimeout` değerini ayarlayın:
+Yalnızca sunucunun istek başlıklarını ne kadar bekleyeceğini sınırlamanız gerekiyorsa kendi `http.Server`'ınıza ihtiyacınız yoktur. `Run`, `RunTLS`, `RunUnix`, `RunFd` ve `RunListener` ile başlatılan sunuculara uygulanan `Engine.ReadHeaderTimeout` değerini ayarlayın:
 
 ```go
 router := gin.Default()

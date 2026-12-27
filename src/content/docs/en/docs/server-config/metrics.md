@@ -163,4 +163,4 @@ http_request_duration_seconds_bucket{method="GET",path="/ping",le="0.005"} 1
 ## See also
 
 - [Health Checks](/en/docs/server-config/health-check/)
-- [Run multiple service](/en/docs/server-config/run-multiple-service/)
+- [Run multiple services](/en/docs/server-config/run-multiple-service/)

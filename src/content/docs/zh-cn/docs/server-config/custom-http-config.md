@@ -65,7 +65,7 @@ func main() {
 
 ## 请求头读取超时（v1.13+）
 
-如果只需要限制服务器等待请求头的时间，不必自行创建 `http.Server`。设置 `Engine.ReadHeaderTimeout` 即可，它适用于通过 `Run`、`RunTLS`、`RunUnix` 和 `RunListener` 启动的服务器：
+如果只需要限制服务器等待请求头的时间，不必自行创建 `http.Server`。设置 `Engine.ReadHeaderTimeout` 即可，它适用于通过 `Run`、`RunTLS`、`RunUnix`、`RunFd` 和 `RunListener` 启动的服务器：
 
 ```go
 router := gin.Default()

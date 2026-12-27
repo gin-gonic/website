@@ -1,5 +1,5 @@
 ---
-title: "Özel log dosyası"
+title: "Özel log formatı"
 sidebar:
   order: 2
 ---

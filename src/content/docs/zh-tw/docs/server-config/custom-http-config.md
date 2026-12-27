@@ -65,7 +65,7 @@ func main() {
 
 ## 標頭讀取逾時（v1.13+）
 
-如果只需要限制伺服器等待請求標頭的時間，不必自行建立 `http.Server`。設定 `Engine.ReadHeaderTimeout` 即可，它適用於以 `Run`、`RunTLS`、`RunUnix` 和 `RunListener` 啟動的伺服器：
+如果只需要限制伺服器等待請求標頭的時間，不必自行建立 `http.Server`。設定 `Engine.ReadHeaderTimeout` 即可，它適用於以 `Run`、`RunTLS`、`RunUnix`、`RunFd` 和 `RunListener` 啟動的伺服器：
 
 ```go
 router := gin.Default()

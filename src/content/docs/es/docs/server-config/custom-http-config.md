@@ -65,7 +65,7 @@ func main() {
 
 ## Tiempo límite de lectura de cabeceras (v1.13+)
 
-Si solo necesitas limitar cuánto espera el servidor las cabeceras de la solicitud, no necesitas tu propio `http.Server`. Configura `Engine.ReadHeaderTimeout`, que se aplica a los servidores iniciados con `Run`, `RunTLS`, `RunUnix` y `RunListener`:
+Si solo necesitas limitar cuánto espera el servidor las cabeceras de la solicitud, no necesitas tu propio `http.Server`. Configura `Engine.ReadHeaderTimeout`, que se aplica a los servidores iniciados con `Run`, `RunTLS`, `RunUnix`, `RunFd` y `RunListener`:
 
 ```go
 router := gin.Default()

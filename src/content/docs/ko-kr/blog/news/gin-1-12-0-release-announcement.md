@@ -12,7 +12,7 @@ lastUpdated: 2026-02-28
 
 - **BSON 프로토콜 지원:** 렌더 레이어가 이제 BSON 인코딩을 지원하여 더 효율적인 바이너리 데이터 교환이 가능합니다 ([#4145](https://github.com/gin-gonic/gin/pull/4145)).
 
-- **새로운 Context 메서드:** 두 가지 새 헬퍼가 오류 처리를 더 깔끔하고 관용적으로 만듭니다:
+- **새로운 Context 메서드:** 새 헬퍼가 오류 처리를 더 깔끔하고 관용적으로 만듭니다:
   - context에서 타입 안전한 오류 검색을 위한 `GetError` 및 `GetErrorSlice` ([#4502](https://github.com/gin-gonic/gin/pull/4502))
   - context에서 키를 제거하기 위한 `Delete` 메서드 ([#38e7651](https://github.com/gin-gonic/gin/commit/38e7651))
 

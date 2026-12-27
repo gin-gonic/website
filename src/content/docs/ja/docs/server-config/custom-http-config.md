@@ -65,7 +65,7 @@ func main() {
 
 ## ヘッダー読み取りタイムアウト（v1.13+）
 
-サーバーがリクエストヘッダーを待つ時間を制限するだけなら、独自の`http.Server`は必要ありません。`Engine.ReadHeaderTimeout`を設定してください。この設定は、`Run`、`RunTLS`、`RunUnix`、`RunListener`で起動したサーバーに適用されます：
+サーバーがリクエストヘッダーを待つ時間を制限するだけなら、独自の`http.Server`は必要ありません。`Engine.ReadHeaderTimeout`を設定してください。この設定は、`Run`、`RunTLS`、`RunUnix`、`RunFd`、`RunListener`で起動したサーバーに適用されます：
 
 ```go
 router := gin.Default()

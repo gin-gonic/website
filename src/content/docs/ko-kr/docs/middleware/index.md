@@ -58,5 +58,5 @@ router.GET("/benchmark", BenchmarkMiddleware(), benchHandler)
 - [**커스텀 미들웨어**](./custom-middleware/) -- 자체 미들웨어 함수 작성
 - [**BasicAuth 미들웨어 사용하기**](./using-basicauth-middleware/) -- HTTP Basic 인증
 - [**미들웨어 내 고루틴**](./goroutines-inside-a-middleware/) -- 미들웨어에서 안전하게 백그라운드 작업 실행
-- [**커스텀 HTTP 설정**](../server-config/custom-http-config/) -- 미들웨어에서의 오류 처리 및 복구
+- [**커스텀 HTTP 설정**](../server-config/custom-http-config/) -- 서버 타임아웃과 제한 사용자 지정
 - [**보안 헤더**](./security-headers/) -- 일반적인 보안 헤더 설정
