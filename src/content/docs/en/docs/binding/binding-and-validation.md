@@ -118,7 +118,7 @@ $ curl -v -X POST \
 
 ### Skip validate
 
-When running the above example using the above the `curl` command, it returns error. Because the example use `binding:"required"` for `Password`. If use `binding:"-"` for `Password`, then it will not return error when running the above example again.
+Running the example with the `curl` command above returns an error, because `Password` uses `binding:"required"`. If you change it to `binding:"-"`, the same request no longer returns an error.
 
 ## See also
 

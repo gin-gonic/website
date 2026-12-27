@@ -63,4 +63,3 @@ A comprehensive platform offering progressive Gin challenges that complement the
     </a>
   </div>
 </div>
---

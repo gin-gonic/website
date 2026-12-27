@@ -65,7 +65,7 @@ func main() {
 
 ## 헤더 읽기 타임아웃 (v1.13+)
 
-서버가 요청 헤더를 기다리는 시간만 제한하면 된다면 `http.Server`를 직접 만들 필요가 없습니다. `Engine.ReadHeaderTimeout`을 설정하세요. 이 설정은 `Run`, `RunTLS`, `RunUnix`, `RunListener`로 시작한 서버에 적용됩니다:
+서버가 요청 헤더를 기다리는 시간만 제한하면 된다면 `http.Server`를 직접 만들 필요가 없습니다. `Engine.ReadHeaderTimeout`을 설정하세요. 이 설정은 `Run`, `RunTLS`, `RunUnix`, `RunFd`, `RunListener`로 시작한 서버에 적용됩니다:
 
 ```go
 router := gin.Default()

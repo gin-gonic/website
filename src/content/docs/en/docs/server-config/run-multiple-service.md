@@ -1,5 +1,5 @@
 ---
-title: "Run multiple service"
+title: "Run multiple services"
 sidebar:
   order: 4
 ---

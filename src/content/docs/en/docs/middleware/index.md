@@ -58,5 +58,5 @@ Middleware attached at a broader scope runs first. In the example above, a reque
 - [**Custom middleware**](./custom-middleware/) -- Write your own middleware functions
 - [**Using BasicAuth middleware**](./using-basicauth-middleware/) -- HTTP Basic Authentication
 - [**Goroutines inside middleware**](./goroutines-inside-a-middleware/) -- Safely run background tasks from middleware
-- [**Custom HTTP configuration**](../server-config/custom-http-config/) -- Error handling and recovery in middleware
+- [**Custom HTTP configuration**](../server-config/custom-http-config/) -- Customize server timeouts and limits
 - [**Security headers**](./security-headers/) -- Set common security headers

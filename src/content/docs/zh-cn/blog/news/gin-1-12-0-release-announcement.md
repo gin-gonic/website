@@ -12,7 +12,7 @@ lastUpdated: 2026-02-28
 
 - **BSON 协议支持：** 渲染层现在支持 BSON 编码，为更高效的二进制数据交换打开了大门（[#4145](https://github.com/gin-gonic/gin/pull/4145)）。
 
-- **新的 Context 方法：** 两个新的辅助方法使错误处理更加简洁和地道：
+- **新的 Context 方法：** 新的辅助方法使错误处理更加简洁和地道：
   - `GetError` 和 `GetErrorSlice` 用于从上下文中进行类型安全的错误检索（[#4502](https://github.com/gin-gonic/gin/pull/4502)）
   - `Delete` 方法用于从上下文中删除键（[#38e7651](https://github.com/gin-gonic/gin/commit/38e7651)）
 

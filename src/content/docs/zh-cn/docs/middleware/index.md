@@ -58,5 +58,5 @@ router.GET("/benchmark", BenchmarkMiddleware(), benchHandler)
 - [**自定义中间件**](./custom-middleware/) -- 编写自己的中间件函数
 - [**使用 BasicAuth 中间件**](./using-basicauth-middleware/) -- HTTP 基本认证
 - [**中间件中的 Goroutine**](./goroutines-inside-a-middleware/) -- 从中间件安全地运行后台任务
-- [**自定义 HTTP 配置**](../server-config/custom-http-config/) -- 中间件中的错误处理和恢复
+- [**自定义 HTTP 配置**](../server-config/custom-http-config/) -- 自定义服务器的超时与限制
 - [**安全头**](./security-headers/) -- 设置常见的安全头

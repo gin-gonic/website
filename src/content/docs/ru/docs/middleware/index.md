@@ -58,5 +58,5 @@ Middleware, подключённый на более широком уровне
 - [**Пользовательский middleware**](./custom-middleware/) -- Написание собственных функций middleware
 - [**Использование BasicAuth middleware**](./using-basicauth-middleware/) -- HTTP Basic-аутентификация
 - [**Горутины внутри middleware**](./goroutines-inside-a-middleware/) -- Безопасный запуск фоновых задач из middleware
-- [**Пользовательская конфигурация HTTP**](../server-config/custom-http-config/) -- Обработка ошибок и восстановление в middleware
+- [**Пользовательская конфигурация HTTP**](../server-config/custom-http-config/) -- Настройка таймаутов и ограничений сервера
 - [**Заголовки безопасности**](./security-headers/) -- Установка стандартных заголовков безопасности

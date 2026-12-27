@@ -65,7 +65,7 @@ func main() {
 
 ## Header read timeout (v1.13+)
 
-If you only need to limit how long the server waits for request headers, you do not need your own `http.Server`. Set `Engine.ReadHeaderTimeout`, which applies to servers started with `Run`, `RunTLS`, `RunUnix`, and `RunListener`:
+If you only need to limit how long the server waits for request headers, you do not need your own `http.Server`. Set `Engine.ReadHeaderTimeout`, which applies to servers started with `Run`, `RunTLS`, `RunUnix`, `RunFd`, and `RunListener`:
 
 ```go
 router := gin.Default()
@@ -85,4 +85,4 @@ curl http://localhost:8080/ping
 ## See also
 
 - [Graceful restart or stop](/en/docs/server-config/graceful-restart-or-stop/)
-- [Run multiple service](/en/docs/server-config/run-multiple-service/)
+- [Run multiple services](/en/docs/server-config/run-multiple-service/)

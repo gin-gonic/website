@@ -65,7 +65,7 @@ func main() {
 
 ## مهلة قراءة الترويسات (v1.13+)
 
-إذا كنت تحتاج فقط إلى تحديد مدة انتظار الخادم لترويسات الطلب، فلا حاجة إلى إنشاء `http.Server` خاص بك. اضبط `Engine.ReadHeaderTimeout`، الذي ينطبق على الخوادم التي تبدأ عبر `Run` و`RunTLS` و`RunUnix` و`RunListener`:
+إذا كنت تحتاج فقط إلى تحديد مدة انتظار الخادم لترويسات الطلب، فلا حاجة إلى إنشاء `http.Server` خاص بك. اضبط `Engine.ReadHeaderTimeout`، الذي ينطبق على الخوادم التي تبدأ عبر `Run` و`RunTLS` و`RunUnix` و`RunFd` و`RunListener`:
 
 ```go
 router := gin.Default()

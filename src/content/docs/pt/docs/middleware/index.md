@@ -58,5 +58,5 @@ Middleware anexado em um escopo mais amplo executa primeiro. No exemplo acima, u
 - [**Middleware customizado**](./custom-middleware/) -- Escreva suas próprias funções de middleware
 - [**Usando middleware BasicAuth**](./using-basicauth-middleware/) -- Autenticação HTTP Basic
 - [**Goroutines dentro do middleware**](./goroutines-inside-a-middleware/) -- Execute tarefas em segundo plano com segurança a partir do middleware
-- [**Configuração HTTP customizada**](../server-config/custom-http-config/) -- Tratamento de erros e recuperação no middleware
+- [**Configuração HTTP customizada**](../server-config/custom-http-config/) -- Personalize os timeouts e limites do servidor
 - [**Headers de segurança**](./security-headers/) -- Defina headers de segurança comuns

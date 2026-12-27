@@ -12,7 +12,7 @@ Estamos encantados de anunciar el lanzamiento de Gin v1.12.0, repleto de nuevas 
 
 - **Soporte del protocolo BSON:** La capa de renderizado ahora soporta la codificación BSON, abriendo la puerta a un intercambio de datos binarios más eficiente ([#4145](https://github.com/gin-gonic/gin/pull/4145)).
 
-- **Nuevos métodos de Context:** Dos nuevos helpers hacen que el manejo de errores sea más limpio e idiomático:
+- **Nuevos métodos de Context:** Los nuevos helpers hacen que el manejo de errores sea más limpio e idiomático:
   - `GetError` y `GetErrorSlice` para la recuperación de errores con seguridad de tipos desde el contexto ([#4502](https://github.com/gin-gonic/gin/pull/4502))
   - Método `Delete` para eliminar claves del contexto ([#38e7651](https://github.com/gin-gonic/gin/commit/38e7651))
 
