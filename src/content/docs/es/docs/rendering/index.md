@@ -1,7 +1,7 @@
 ---
 title: "Renderizado"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin soporta el renderizado de respuestas en múltiples formatos incluyendo JSON, XML, YAML, ProtoBuf, HTML y más. Cada método de renderizado sigue el mismo patrón: llama a un método en `*gin.Context` con un código de estado HTTP y los datos a serializar. Gin maneja los encabezados de tipo de contenido, la serialización y la escritura de la respuesta automáticamente.
@@ -59,3 +59,4 @@ func main() {
 - [**Renderizado HTML**](./html-rendering/) -- Renderizar plantillas HTML con datos dinámicos
 - [**Múltiples plantillas**](./multiple-template/) -- Usar múltiples conjuntos de plantillas en una sola aplicación
 - [**Incluir plantillas en un solo binario**](./bind-single-binary-with-template/) -- Incrustar plantillas en tu binario compilado
+- [**Renderizado de PDF**](./pdf/) -- Envía datos PDF con el tipo de contenido correcto (v1.13+)

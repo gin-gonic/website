@@ -38,6 +38,7 @@ func main() {
 以下页面详细介绍了每个路由主题：
 
 - [**使用 HTTP 方法**](./http-method/) -- 注册 GET、POST、PUT、DELETE、PATCH、HEAD 和 OPTIONS 路由。
+- [**使用 QUERY 方法**](./query-method/) -- 使用 QUERY 方法在请求体中发送查询（v1.13+）。
 - [**路径参数**](./param-in-path/) -- 从 URL 路径中捕获动态段（例如 `/user/:name`）。
 - [**查询字符串参数**](./querystring-param/) -- 从请求 URL 中读取查询字符串值。
 - [**查询字符串和表单**](./query-and-post-form/) -- 在同一处理函数中访问查询字符串和 POST 表单数据。

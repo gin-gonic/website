@@ -17,7 +17,7 @@ Gin توسط شرکت‌ها و پروژه‌های متن‌باز با اند�
 - [cds](https://github.com/ovh/cds): پلتفرم متن‌باز تحویل مداوم و اتوماسیون DevOps سطح سازمانی.
 - [drone](https://github.com/harness/drone): پلتفرم تحویل مداوم بومی container ساخته شده با Go.
 - [go-admin](https://github.com/GoAdminGroup/go-admin): فریم‌ورک مصورسازی داده و پنل مدیریت برای Go.
-- [room](https://github.com/andreimerlescu/room): A drop in _waiting room_ middleware for high throughput web applications.
+- [room](https://github.com/andreimerlescu/room): یک میان‌افزار _اتاق انتظار_ آماده استفاده برای برنامه‌های وب با توان عملیاتی بالا.
 
 ## ارسال پروژه خود
 

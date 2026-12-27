@@ -1,7 +1,7 @@
 ---
 title: "渲染"
 sidebar:
-  order: 5
+  order: 0
 ---
 
 Gin 支援以多種格式渲染回應，包括 JSON、XML、YAML、ProtoBuf、HTML 等。每個渲染方法都遵循相同的模式：在 `*gin.Context` 上呼叫方法，傳入 HTTP 狀態碼和要序列化的資料。Gin 會自動處理 content-type 標頭、序列化和寫入回應。
@@ -59,3 +59,4 @@ func main() {
 - [**HTML 渲染**](./html-rendering/) -- 使用動態資料渲染 HTML 模板
 - [**多重模板**](./multiple-template/) -- 在單一應用程式中使用多組模板
 - [**將模板綁定到單一二進位檔**](./bind-single-binary-with-template/) -- 將模板嵌入編譯後的二進位檔
+- [**PDF 渲染**](./pdf/) -- 以正確的內容類型傳送 PDF 資料（v1.13+）

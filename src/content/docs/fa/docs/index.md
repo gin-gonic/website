@@ -31,7 +31,7 @@ Gin سادگی مسیریابی به سبک Express.js را با ویژگی‌ه
 
 ### پیش‌نیازها
 
-- **نسخه Go**: Gin به [Go](https://go.dev/) نسخه [1.25](https://go.dev/doc/devel/release#go1.25) یا بالاتر نیاز دارد
+- **نسخه Go**: Gin به [Go](https://go.dev/) نسخه [1.26](https://go.dev/doc/devel/release#go1.26.0) یا بالاتر نیاز دارد
 - **دانش پایه Go**: آشنایی با سینتکس Go و مدیریت پکیج‌ها مفید است
 
 ### نصب

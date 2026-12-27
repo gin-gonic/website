@@ -31,7 +31,7 @@ Gin은 Express.js 스타일 라우팅의 간결함과 Go의 성능 특성을 결
 
 ### 사전 요구 사항
 
-- **Go 버전**: Gin은 [Go](https://go.dev/) [1.25](https://go.dev/doc/devel/release#go1.25) 이상이 필요합니다
+- **Go 버전**: Gin은 [Go](https://go.dev/) [1.26](https://go.dev/doc/devel/release#go1.26.0) 이상이 필요합니다
 - **기본 Go 지식**: Go 문법과 패키지 관리에 대한 기본적인 이해가 도움이 됩니다
 
 ### 설치

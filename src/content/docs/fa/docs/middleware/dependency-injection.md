@@ -190,6 +190,6 @@ func TestGetUser(t *testing.T) {
 
 ## همچنین ببینید
 
-- [یکپارچه‌سازی پایگاه داده](/en/docs/server-config/database/)
-- [تست](/en/docs/testing/)
-- [استفاده از میان‌افزار](/en/docs/middleware/using-middleware/)
+- [یکپارچه‌سازی پایگاه داده](/fa/docs/server-config/database/)
+- [تست](/fa/docs/testing/)
+- [استفاده از میان‌افزار](/fa/docs/middleware/using-middleware/)

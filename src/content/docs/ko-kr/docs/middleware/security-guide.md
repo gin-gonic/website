@@ -54,44 +54,50 @@ func main() {
 
 CSRF(Cross-Site Request Forgery)는 인증된 사용자의 브라우저를 속여 애플리케이션에 원하지 않는 요청을 보내도록 합니다. 인증을 위해 쿠키에 의존하는 모든 상태 변경 엔드포인트(POST, PUT, DELETE)는 CSRF 보호가 필요합니다.
 
-토큰 기반 보호를 추가하려면 [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) 미들웨어를 사용하세요.
+Go 1.25부터 표준 라이브러리에 [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection)이 포함되어 있습니다. 미들웨어에서 `Check` 메서드를 호출하여 브라우저의 교차 출처 요청을 거부하세요:
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // 선택 사항: 직접 관리하는 다른 출처를 허용합니다
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+토큰이 아니라 요청의 출처를 검사하므로 폼에 숨겨진 CSRF 필드가 필요하지 않습니다. `Sec-Fetch-Site` 헤더를 사용하며, 이 헤더가 없으면 `Origin`과 `Host`를 비교합니다. 두 헤더가 모두 없는 요청은 동일 출처이거나 curl 같은 비브라우저 클라이언트에서 온 것으로 간주되어 허용됩니다.
+
+:::caution
+`GET`, `HEAD`, `OPTIONS` 요청은 항상 허용되므로 이 메서드의 핸들러는 절대 상태를 변경해서는 안 됩니다. `QUERY`는 이 목록에 없습니다. 안전한 메서드이지만, 출처를 신뢰하도록 설정하지 않으면 교차 출처 `QUERY` 요청은 거부됩니다.
+:::
 
 :::note
 CSRF 보호는 쿠키 기반 인증을 사용하는 애플리케이션에 중요합니다. `Authorization` 헤더(예: Bearer 토큰)에만 의존하는 API는 브라우저가 해당 헤더를 자동으로 부착하지 않으므로 CSRF에 취약하지 않습니다.

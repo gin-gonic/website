@@ -6,39 +6,9 @@ sidebar:
 
 애플리케이션 메트릭을 노출하면 프로덕션에서 요청 속도, 지연 시간, 오류율, 리소스 사용량을 모니터링할 수 있습니다. [Prometheus](https://prometheus.io/)는 Go 애플리케이션에서 가장 일반적으로 사용되는 모니터링 시스템입니다.
 
-## gin-contrib/openmetrics 사용하기
-
-[gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) 미들웨어는 바로 사용할 수 있는 Prometheus 메트릭 엔드포인트를 제공합니다:
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Prometheus 스크래핑을 위한 /metrics 엔드포인트 노출
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## 커스텀 Prometheus 메트릭
 
-더 많은 제어를 위해 [prometheus/client_golang](https://github.com/prometheus/client_golang) 라이브러리를 직접 사용합니다:
+[prometheus/client_golang](https://github.com/prometheus/client_golang) 라이브러리를 사용하여 자체 메트릭을 정의하고 노출하세요:
 
 ```go
 package main
