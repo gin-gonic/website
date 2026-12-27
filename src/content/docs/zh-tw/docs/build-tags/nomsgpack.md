@@ -32,7 +32,7 @@ go test -tags=nomsgpack ./...
 - 所有 JSON、XML、YAML、TOML 和 ProtoBuf 功能繼續正常運作。
 
 :::note
-如果你的 API 不提供 MsgPack 回應且你沒有在任何地方呼叫 `c.MsgPack()`，使用此標籤是安全的。你現有的 JSON 和 HTML 處理函式行為完全相同。
+如果你的 API 不提供 MsgPack 回應且你沒有在任何地方使用 `render.MsgPack`，使用此標籤是安全的。你現有的 JSON 和 HTML 處理函式行為完全相同。
 :::
 
 ## 驗證結果

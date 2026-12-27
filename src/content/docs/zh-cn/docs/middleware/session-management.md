@@ -16,7 +16,7 @@ go get github.com/gin-contrib/sessions
 
 ### 基于 Cookie 的会话
 
-最简单的方式是将会话数据存储在加密的 cookie 中：
+最简单的方式是将会话数据存储在经过签名的 cookie 中：
 
 ```go
 package main
@@ -63,6 +63,10 @@ func main() {
   r.Run(":8080")
 }
 ```
+
+:::caution
+只提供一个密钥时，cookie 只有签名，没有加密：用户无法篡改会话数据，但可以读取其内容。请勿以这种方式存储敏感数据。如需同时加密，请传入第二个长度为 16、24 或 32 字节的密钥：`cookie.NewStore(authKey, encryptionKey)`。
+:::
 
 ### 基于 Redis 的会话
 

@@ -16,7 +16,7 @@ go get github.com/gin-contrib/sessions
 
 ### Cookie-based sessions
 
-The simplest approach stores session data in encrypted cookies:
+The simplest approach stores session data in signed cookies:
 
 ```go
 package main
@@ -63,6 +63,10 @@ func main() {
   r.Run(":8080")
 }
 ```
+
+:::caution
+With a single key, the cookie is signed but not encrypted: users cannot change the session data, but they can read it. Do not store sensitive data this way. To encrypt the data too, pass a second key of 16, 24, or 32 bytes: `cookie.NewStore(authKey, encryptionKey)`.
+:::
 
 ### Redis-based sessions
 

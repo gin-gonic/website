@@ -32,7 +32,7 @@ Saat Anda melakukan build dengan `nomsgpack`, Gin mengecualikan kode rendering d
 - Semua fitur JSON, XML, YAML, TOML, dan ProtoBuf tetap berfungsi normal.
 
 :::note
-Jika API Anda tidak menyajikan respons MsgPack dan Anda tidak memanggil `c.MsgPack()` di mana pun, tag ini aman digunakan. Handler JSON dan HTML yang sudah ada akan berperilaku sama.
+Jika API Anda tidak menyajikan respons MsgPack dan Anda tidak menggunakan `render.MsgPack` di mana pun, tag ini aman digunakan. Handler JSON dan HTML yang sudah ada akan berperilaku sama.
 :::
 
 ## Memverifikasi hasil
