@@ -16,7 +16,7 @@ go get github.com/gin-contrib/sessions
 
 ### Cookieベースのセッション
 
-最もシンプルなアプローチで、暗号化されたCookieにセッションデータを保存します：
+最もシンプルなアプローチで、署名付きCookieにセッションデータを保存します：
 
 ```go
 package main
@@ -63,6 +63,10 @@ func main() {
   r.Run(":8080")
 }
 ```
+
+:::caution
+キーが1つだけの場合、Cookieは署名されますが暗号化されません。ユーザーはセッションデータを改ざんできませんが、読み取ることはできます。この方法で機密データを保存しないでください。データも暗号化するには、16、24、または32バイトの2つ目のキーを渡します：`cookie.NewStore(authKey, encryptionKey)`。
+:::
 
 ### Redisベースのセッション
 

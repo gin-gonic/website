@@ -63,7 +63,7 @@ El valor del comodín `*action` siempre incluye la `/` inicial. En el ejemplo an
 :::
 
 :::caution
-No puedes definir tanto `/user/:name` como `/user/:name/*action` si entran en conflicto en la misma profundidad de ruta. Gin generará un panic al iniciar si detecta rutas ambiguas.
+Los comodines en la misma posición de la ruta deben usar el mismo nombre. Por ejemplo, registrar `/user/:name` y `/user/:id/profile` hace que Gin genere un panic al iniciar. Las rutas que comparten el nombre, como `/user/:name` y `/user/:name/*action`, funcionan juntas.
 :::
 
 ## Ver también

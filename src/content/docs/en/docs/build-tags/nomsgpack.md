@@ -32,7 +32,7 @@ When you build with `nomsgpack`, Gin excludes the MsgPack rendering and binding 
 - All JSON, XML, YAML, TOML, and ProtoBuf features continue to work normally.
 
 :::note
-If your API does not serve MsgPack responses and you do not call `c.MsgPack()` anywhere, it is safe to use this tag. Your existing JSON and HTML handlers will behave identically.
+If your API does not serve MsgPack responses and you do not use `render.MsgPack` anywhere, it is safe to use this tag. Your existing JSON and HTML handlers will behave identically.
 :::
 
 ## Verifying the result

@@ -63,7 +63,7 @@ Nilai wildcard `*action` selalu menyertakan `/` di awal. Pada contoh di atas, `c
 :::
 
 :::caution
-Anda tidak dapat mendefinisikan `/user/:name` dan `/user/:name/*action` jika keduanya konflik pada kedalaman path yang sama. Gin akan panic saat startup jika mendeteksi rute yang ambigu.
+Wildcard pada posisi path yang sama harus menggunakan nama yang sama. Misalnya, mendaftarkan `/user/:name` dan `/user/:id/profile` sekaligus membuat Gin panic saat startup. Rute dengan nama yang sama, seperti `/user/:name` dan `/user/:name/*action`, dapat digunakan bersama.
 :::
 
 ## Lihat juga

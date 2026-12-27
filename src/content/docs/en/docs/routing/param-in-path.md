@@ -63,7 +63,7 @@ The wildcard `*action` value always includes the leading `/`. In the example abo
 :::
 
 :::caution
-You cannot define both `/user/:name` and `/user/:name/*action` if they conflict at the same path depth. Gin will panic at startup if it detects ambiguous routes.
+Wildcards at the same position in the path must use the same name. For example, registering both `/user/:name` and `/user/:id/profile` makes Gin panic at startup. Routes that share the name, such as `/user/:name` and `/user/:name/*action`, work together.
 :::
 
 ## See also

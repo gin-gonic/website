@@ -63,7 +63,7 @@ Joker karakter `*action` değeri her zaman baştaki `/` karakterini içerir. Yuk
 :::
 
 :::caution
-Aynı yol derinliğinde çakışıyorlarsa hem `/user/:name` hem de `/user/:name/*action` tanımlayamazsınız. Gin, belirsiz rotalar algılarsa başlatma sırasında panic oluşturur.
+Yolda aynı konumdaki joker parametreler aynı adı kullanmalıdır. Örneğin hem `/user/:name` hem de `/user/:id/profile` kaydedilirse Gin başlatma sırasında panic oluşturur. `/user/:name` ve `/user/:name/*action` gibi aynı adı paylaşan rotalar birlikte çalışır.
 :::
 
 ## Ayrıca bakınız

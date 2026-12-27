@@ -63,7 +63,7 @@ curl http://localhost:8080/user/john/
 :::
 
 :::caution
-동일한 경로 깊이에서 충돌하는 `/user/:name`과 `/user/:name/*action`을 모두 정의할 수 없습니다. Gin은 모호한 라우트를 감지하면 시작 시 패닉을 발생시킵니다.
+경로의 같은 위치에 있는 와일드카드는 같은 이름을 사용해야 합니다. 예를 들어 `/user/:name`과 `/user/:id/profile`을 모두 등록하면 Gin은 시작 시 패닉을 발생시킵니다. `/user/:name`과 `/user/:name/*action`처럼 이름이 같은 라우트는 함께 사용할 수 있습니다.
 :::
 
 ## 참고

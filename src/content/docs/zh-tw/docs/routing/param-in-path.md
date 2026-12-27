@@ -63,7 +63,7 @@ curl http://localhost:8080/user/john/
 :::
 
 :::caution
-如果 `/user/:name` 和 `/user/:name/*action` 在相同的路徑深度產生衝突，你無法同時定義兩者。如果 Gin 偵測到有歧義的路由，會在啟動時觸發 panic。
+路徑中相同位置的萬用字元必須使用相同的名稱。例如，同時註冊 `/user/:name` 和 `/user/:id/profile` 會讓 Gin 在啟動時觸發 panic。名稱相同的路由則可以並存，例如 `/user/:name` 和 `/user/:name/*action`。
 :::
 
 ## 另請參閱

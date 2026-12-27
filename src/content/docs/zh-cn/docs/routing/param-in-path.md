@@ -63,7 +63,7 @@ curl http://localhost:8080/user/john/
 :::
 
 :::caution
-如果 `/user/:name` 和 `/user/:name/*action` 在相同路径深度产生冲突，则不能同时定义它们。如果 Gin 检测到歧义路由，将在启动时 panic。
+路径中相同位置的通配符必须使用相同的名称。例如，同时注册 `/user/:name` 和 `/user/:id/profile` 会使 Gin 在启动时 panic。名称相同的路由则可以共存，例如 `/user/:name` 和 `/user/:name/*action`。
 :::
 
 ## 另请参阅

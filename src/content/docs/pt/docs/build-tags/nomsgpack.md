@@ -32,7 +32,7 @@ Quando você compila com `nomsgpack`, o Gin exclui o código de renderização e
 - Todos os recursos de JSON, XML, YAML, TOML e ProtoBuf continuam funcionando normalmente.
 
 :::note
-Se sua API não serve respostas MsgPack e você não chama `c.MsgPack()` em nenhum lugar, é seguro usar esta tag. Seus handlers JSON e HTML existentes se comportarão de forma idêntica.
+Se sua API não serve respostas MsgPack e você não usa `render.MsgPack` em nenhum lugar, é seguro usar esta tag. Seus handlers JSON e HTML existentes se comportarão de forma idêntica.
 :::
 
 ## Verificando o resultado
