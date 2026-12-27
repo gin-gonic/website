@@ -23,7 +23,7 @@ sidebar:
 
 Tabel di bawah ini mengurutkan semua router berdasarkan **throughput GitHub API** (203 rute, semua metode), yang paling merepresentasikan beban kerja routing di dunia nyata. _Nilai ns/op yang lebih rendah lebih baik._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| Peringkat | Router | ns/op | B/op | allocs/op | Tanpa alokasi |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ Memori yang dibutuhkan untuk memuat struktur routing (lebih rendah lebih baik). 
 
 ### Rute Statis: 157
 
-| Router | Bytes |
+| Router | Byte |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ Memori yang dibutuhkan untuk memuat struktur routing (lebih rendah lebih baik). 
 
 ### Rute GitHub API: 203
 
-| Router | Bytes |
+| Router | Byte |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ Memori yang dibutuhkan untuk memuat struktur routing (lebih rendah lebih baik). 
 
 ### Rute Google+ API: 13
 
-| Router | Bytes |
+| Router | Byte |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ Memori yang dibutuhkan untuk memuat struktur routing (lebih rendah lebih baik). 
 
 ### Rute Parse API: 26
 
-| Router | Bytes |
+| Router | Byte |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ Memori yang dibutuhkan untuk memuat struktur routing (lebih rendah lebih baik). 
 
 Merutekan seluruh 203 endpoint GitHub API per operasi.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ Merutekan seluruh 203 endpoint GitHub API per operasi.
 
 Merutekan seluruh 13 endpoint Google+ API per operasi.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ Merutekan seluruh 13 endpoint Google+ API per operasi.
 
 Merutekan seluruh 26 endpoint Parse API per operasi.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ Merutekan seluruh 26 endpoint Parse API per operasi.
 
 Merutekan seluruh 157 rute statis per operasi. Menyertakan http.ServeMux sebagai baseline.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ Merutekan seluruh 157 rute statis per operasi. Menyertakan http.ServeMux sebagai
 
 Rute: `/user/:name` — Permintaan: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ Rute: `/user/:name` — Permintaan: `GET /user/gordon`
 
 Rute: `/:a/:b/:c/:d/:e` — Permintaan: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ Rute: `/:a/:b/:c/:d/:e` — Permintaan: `GET /test/test/test/test/test`
 
 Rute: `/:a/:b/.../:t` (20 segmen) — Permintaan: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ Rute: `/:a/:b/.../:t` (20 segmen) — Permintaan: `GET /a/b/.../t`
 
 Rute: `/user/:name` dengan penulisan respons — Permintaan: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Peringkat | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

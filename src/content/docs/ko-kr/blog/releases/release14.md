@@ -4,9 +4,9 @@ linkTitle: "Gin 1.4.0 릴리스"
 lastUpdated: 2019-05-08
 ---
 
-### CHANGELOG
+### 변경 사항
 
-#### Feature
+#### 기능
 
 - [NEW] Support for [Go Modules](https://github.com/golang/go/wiki/Modules)  [#1569](https://github.com/gin-gonic/gin/pull/1569)
 - [NEW] Refactor of form mapping multipart request [#1829](https://github.com/gin-gonic/gin/pull/1829)
@@ -31,7 +31,7 @@ lastUpdated: 2019-05-08
 - [NEW] Set default time format in form binding [#1487](https://github.com/gin-gonic/gin/pull/1487)
 - [NEW] Upgrade dependency libraries [#1491](https://github.com/gin-gonic/gin/pull/1491)
 
-#### Bug fix
+#### 버그 수정
 
 - [FIX] Truncate Latency precision in long running request [#1830](https://github.com/gin-gonic/gin/pull/1830)
 - [FIX] IsTerm flag should not be affected by DisableConsoleColor method. [#1802](https://github.com/gin-gonic/gin/pull/1802)

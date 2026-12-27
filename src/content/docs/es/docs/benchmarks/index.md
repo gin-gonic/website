@@ -23,7 +23,7 @@ sidebar:
 
 La tabla a continuación clasifica todos los enrutadores por **rendimiento en la API de GitHub** (203 rutas, todos los métodos), lo que mejor representa las cargas de trabajo de enrutamiento del mundo real. _Menor ns/op es mejor._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| Posición | Router | ns/op | B/op | allocs/op | Sin asignaciones |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -130,7 +130,7 @@ Memoria requerida para cargar la estructura de enrutamiento (menor es mejor). Or
 
 Enrutamiento de los 203 endpoints de la API de GitHub por operación.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ Enrutamiento de los 203 endpoints de la API de GitHub por operación.
 
 Enrutamiento de los 13 endpoints de la API de Google+ por operación.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ Enrutamiento de los 13 endpoints de la API de Google+ por operación.
 
 Enrutamiento de los 26 endpoints de la API de Parse por operación.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ Enrutamiento de los 26 endpoints de la API de Parse por operación.
 
 Enrutamiento de las 157 rutas estáticas por operación. Incluye http.ServeMux como línea base.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ Enrutamiento de las 157 rutas estáticas por operación. Incluye http.ServeMux c
 
 Ruta: `/user/:name` — Solicitud: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ Ruta: `/user/:name` — Solicitud: `GET /user/gordon`
 
 Ruta: `/:a/:b/:c/:d/:e` — Solicitud: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ Ruta: `/:a/:b/:c/:d/:e` — Solicitud: `GET /test/test/test/test/test`
 
 Ruta: `/:a/:b/.../:t` (20 segmentos) — Solicitud: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ Ruta: `/:a/:b/.../:t` (20 segmentos) — Solicitud: `GET /a/b/.../t`
 
 Ruta: `/user/:name` con escritura de respuesta — Solicitud: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Posición | Router | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

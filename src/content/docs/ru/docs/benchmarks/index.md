@@ -23,7 +23,7 @@ sidebar:
 
 В таблице ниже все маршрутизаторы ранжированы по **пропускной способности GitHub API** (203 маршрута, все методы), что наилучшим образом отражает реальные нагрузки маршрутизации. _Меньше ns/op — лучше._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op | Без аллокаций |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ sidebar:
 
 ### Статические маршруты: 157
 
-| Router | Bytes |
+| Маршрутизатор | Байты |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ sidebar:
 
 ### Маршруты GitHub API: 203
 
-| Router | Bytes |
+| Маршрутизатор | Байты |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ sidebar:
 
 ### Маршруты Google+ API: 13
 
-| Router | Bytes |
+| Маршрутизатор | Байты |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ sidebar:
 
 ### Маршруты Parse API: 26
 
-| Router | Bytes |
+| Маршрутизатор | Байты |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ sidebar:
 
 Маршрутизация всех 203 конечных точек GitHub API за одну операцию.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ sidebar:
 
 Маршрутизация всех 13 конечных точек Google+ API за одну операцию.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ sidebar:
 
 Маршрутизация всех 26 конечных точек Parse API за одну операцию.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ sidebar:
 
 Маршрутизация всех 157 статических маршрутов за одну операцию. Включает http.ServeMux в качестве базового уровня.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ sidebar:
 
 Route: `/user/:name` — Request: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ Route: `/user/:name` — Request: `GET /user/gordon`
 
 Route: `/:a/:b/:c/:d/:e` — Request: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ Route: `/:a/:b/:c/:d/:e` — Request: `GET /test/test/test/test/test`
 
 Route: `/:a/:b/.../:t` (20 сегментов) — Request: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ Route: `/:a/:b/.../:t` (20 сегментов) — Request: `GET /a/b/.../t`
 
 Route: `/user/:name` с записью ответа — Request: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| Место | Маршрутизатор | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

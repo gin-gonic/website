@@ -23,7 +23,7 @@ sidebar:
 
 아래 표는 모든 라우터를 **GitHub API 처리량** (203개 라우트, 모든 메서드) 기준으로 순위를 매긴 것으로, 실제 라우팅 워크로드를 가장 잘 대표합니다. _ns/op가 낮을수록 좋습니다._
 
-| Rank | Router | ns/op | B/op | allocs/op | Zero-alloc |
+| 순위 | 라우터 | ns/op | B/op | allocs/op | 제로 할당 |
 | :--: | :--- | ---: | ---: | ---: | :---: |
 | 1 | **Gin** | 9,944 | 0 | 0 | ✓ |
 | 2 | **BunRouter** | 10,281 | 0 | 0 | ✓ |
@@ -55,7 +55,7 @@ sidebar:
 
 ### 정적 라우트: 157개
 
-| Router | Bytes |
+| 라우터 | 바이트 |
 | :--- | ---: |
 | **HttpRouter** | **21,680** |
 | **Gin** | **34,408** |
@@ -73,7 +73,7 @@ sidebar:
 
 ### GitHub API 라우트: 203개
 
-| Router | Bytes |
+| 라우터 | 바이트 |
 | :--- | ---: |
 | **HttpRouter** | **37,072** |
 | **Gin** | **58,840** |
@@ -90,7 +90,7 @@ sidebar:
 
 ### Google+ API 라우트: 13개
 
-| Router | Bytes |
+| 라우터 | 바이트 |
 | :--- | ---: |
 | **HttpRouter** | **2,776** |
 | **Gin** | **4,576** |
@@ -107,7 +107,7 @@ sidebar:
 
 ### Parse API 라우트: 26개
 
-| Router | Bytes |
+| 라우터 | 바이트 |
 | :--- | ---: |
 | **HttpRouter** | **5,024** |
 | **Gin** | **7,896** |
@@ -130,7 +130,7 @@ sidebar:
 
 작업당 203개의 모든 GitHub API 엔드포인트를 라우팅합니다.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 9,944 | 0 | 0 |
 | 2 | **BunRouter** | 10,281 | 0 | 0 |
@@ -149,7 +149,7 @@ sidebar:
 
 작업당 13개의 모든 Google+ API 엔드포인트를 라우팅합니다.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 348.5 | 0 | 0 |
 | 2 | **Gin** | 429.7 | 0 | 0 |
@@ -168,7 +168,7 @@ sidebar:
 
 작업당 26개의 모든 Parse API 엔드포인트를 라우팅합니다.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 588.2 | 0 | 0 |
 | 2 | **Gin** | 712.1 | 0 | 0 |
@@ -187,7 +187,7 @@ sidebar:
 
 작업당 157개의 모든 정적 라우트를 라우팅합니다. 기준선으로 http.ServeMux를 포함합니다.
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **HttpRouter** | 4,177 | 0 | 0 |
 | 2 | **HttpTreeMux** | 5,363 | 0 | 0 |
@@ -211,7 +211,7 @@ sidebar:
 
 라우트: `/user/:name` — 요청: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 12.22 | 0 | 0 |
 | 2 | **Echo** | 17.75 | 0 | 0 |
@@ -230,7 +230,7 @@ sidebar:
 
 라우트: `/:a/:b/:c/:d/:e` — 요청: `GET /test/test/test/test/test`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 41.86 | 0 | 0 |
 | 2 | **Echo** | 43.76 | 0 | 0 |
@@ -249,7 +249,7 @@ sidebar:
 
 라우트: `/:a/:b/.../:t` (20개 세그먼트) — 요청: `GET /a/b/.../t`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **Gin** | 121.7 | 0 | 0 |
 | 2 | **Echo** | 127.5 | 0 | 0 |
@@ -268,7 +268,7 @@ sidebar:
 
 라우트: `/user/:name` (응답 쓰기 포함) — 요청: `GET /user/gordon`
 
-| Rank | Router | ns/op | B/op | allocs/op |
+| 순위 | 라우터 | ns/op | B/op | allocs/op |
 | :--: | :--- | ---: | ---: | ---: |
 | 1 | **BunRouter** | 25.86 | 0 | 0 |
 | 2 | **Gin** | 27.65 | 0 | 0 |

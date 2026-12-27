@@ -42,7 +42,7 @@ GAE memiliki dua cara untuk men-deploy aplikasi Go. Lingkungan standar lebih mud
 
 Pelajari lebih lanjut dan pilih lingkungan yang Anda inginkan di [Go di Google App Engine](https://cloud.google.com/appengine/docs/go/).
 
-## Self Hosted
+## Hosting mandiri
 
 Proyek Gin juga dapat di-deploy secara self-hosted. Arsitektur deployment dan pertimbangan keamanan bervariasi tergantung pada lingkungan target. Bagian berikut hanya menyajikan gambaran tingkat tinggi dari opsi konfigurasi yang perlu dipertimbangkan saat merencanakan deployment.
 
