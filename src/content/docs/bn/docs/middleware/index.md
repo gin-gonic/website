@@ -58,5 +58,5 @@ router.GET("/benchmark", BenchmarkMiddleware(), benchHandler)
 - [**কাস্টম মিডলওয়্যার**](./custom-middleware/) -- নিজের মিডলওয়্যার ফাংশন লিখুন
 - [**BasicAuth মিডলওয়্যার ব্যবহার**](./using-basicauth-middleware/) -- HTTP Basic Authentication
 - [**মিডলওয়্যারের ভেতরে গোরুটিন**](./goroutines-inside-a-middleware/) -- মিডলওয়্যার থেকে নিরাপদে ব্যাকগ্রাউন্ড টাস্ক চালান
-- [**কাস্টম HTTP কনফিগারেশন**](../server-config/custom-http-config/) -- মিডলওয়্যারে ত্রুটি সামলানো ও রিকভারি
+- [**কাস্টম HTTP কনফিগারেশন**](../server-config/custom-http-config/) -- সার্ভারের টাইমআউট ও সীমা কাস্টমাইজ করুন
 - [**সিকিউরিটি হেডার**](./security-headers/) -- প্রচলিত সিকিউরিটি হেডার সেট করুন

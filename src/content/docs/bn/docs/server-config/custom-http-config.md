@@ -65,7 +65,7 @@ func main() {
 
 ## হেডার পড়ার টাইমআউট (v1.13+)
 
-রিকোয়েস্ট হেডারের জন্য সার্ভার কতক্ষণ অপেক্ষা করবে শুধু সেটুকু সীমিত করতে চাইলে নিজের `http.Server` দরকার নেই। `Engine.ReadHeaderTimeout` সেট করুন। এটি `Run`, `RunTLS`, `RunUnix` ও `RunListener` দিয়ে চালু করা সার্ভারে প্রযোজ্য:
+রিকোয়েস্ট হেডারের জন্য সার্ভার কতক্ষণ অপেক্ষা করবে শুধু সেটুকু সীমিত করতে চাইলে নিজের `http.Server` দরকার নেই। `Engine.ReadHeaderTimeout` সেট করুন। এটি `Run`, `RunTLS`, `RunUnix`, `RunFd` ও `RunListener` দিয়ে চালু করা সার্ভারে প্রযোজ্য:
 
 ```go
 router := gin.Default()
