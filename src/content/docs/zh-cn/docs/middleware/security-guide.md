@@ -54,44 +54,50 @@ func main() {
 
 跨站请求伪造会诱骗已认证用户的浏览器向你的应用发送不需要的请求。任何依赖 cookie 进行认证的状态变更端点（POST、PUT、DELETE）都需要 CSRF 保护。
 
-使用 [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) 中间件添加基于令牌的保护。
+从 Go 1.25 起，标准库包含 [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection)。在中间件中调用它的 `Check` 方法，即可拒绝来自浏览器的跨源请求：
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // Optional: allow another origin that you control
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+它检查的是请求来源，而不是 token，因此表单不需要隐藏的 CSRF 字段。它使用 `Sec-Fetch-Site` 请求头；如果没有该请求头，则比较 `Origin` 与 `Host`。两种请求头都没有的请求会被放行，因为这类请求会被视为同源请求，或来自 curl 等非浏览器客户端。
+
+:::caution
+`GET`、`HEAD` 和 `OPTIONS` 请求始终放行，因此这些方法的处理函数绝不能更改状态。`QUERY` 不在此列表中：虽然它是安全的方法，但除非你信任其来源，否则跨源的 `QUERY` 请求会被拒绝。
+:::
 
 :::note
 CSRF 保护对于使用基于 cookie 认证的应用至关重要。仅依赖 `Authorization` 头（例如 Bearer 令牌）的 API 不会受到 CSRF 攻击，因为浏览器不会自动附加这些头。

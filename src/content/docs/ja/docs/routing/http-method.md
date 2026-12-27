@@ -15,6 +15,7 @@ GinはHTTP動詞に直接マッピングするメソッドを提供しており�
 | **DELETE**  | リソースの削除                        |
 | **HEAD**    | GETと同じだがボディなし                |
 | **OPTIONS** | 通信オプションの説明                    |
+| **QUERY**   | リクエストボディを持つ安全なクエリ（v1.13+） |
 
 ```go
 package main
@@ -105,3 +106,4 @@ curl -X OPTIONS http://localhost:8080/someOptions
 - [パス内のパラメータ](/ja/docs/routing/param-in-path/)
 - [ルートのグルーピング](/ja/docs/routing/grouping-routes/)
 - [クエリ文字列パラメータ](/ja/docs/routing/querystring-param/)
+- [QUERYメソッドの使用](/ja/docs/routing/query-method/)

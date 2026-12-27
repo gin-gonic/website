@@ -52,15 +52,28 @@ func main() {
   })
 
   s := &http.Server{
-    Addr:           ":8080",
-    Handler:        router,
-    ReadTimeout:    10 * time.Second,
-    WriteTimeout:   10 * time.Second,
-    MaxHeaderBytes: 1 << 20,
+    Addr:              ":8080",
+    Handler:           router,
+    ReadHeaderTimeout: 5 * time.Second,
+    ReadTimeout:       10 * time.Second,
+    WriteTimeout:      10 * time.Second,
+    MaxHeaderBytes:    1 << 20,
   }
   s.ListenAndServe()
 }
 ```
+
+## Tiempo límite de lectura de cabeceras (v1.13+)
+
+Si solo necesitas limitar cuánto espera el servidor las cabeceras de la solicitud, no necesitas tu propio `http.Server`. Configura `Engine.ReadHeaderTimeout`, que se aplica a los servidores iniciados con `Run`, `RunTLS`, `RunUnix` y `RunListener`:
+
+```go
+router := gin.Default()
+router.ReadHeaderTimeout = 5 * time.Second
+router.Run(":8080")
+```
+
+El valor predeterminado es de 10 segundos, lo que protege contra ataques Slowloris. Cero o un valor negativo también usan el valor predeterminado, por lo que no puedes desactivar el límite de esta forma. Gin no aplica esta configuración a un `http.Server` creado por ti: establece su campo `ReadHeaderTimeout`, como en el ejemplo anterior.
 
 ## Pruébalo
 

@@ -31,11 +31,13 @@ go build -tags=jsoniter .
 [sonic](https://github.com/bytedance/sonic) 是 ByteDance 開發的超高速 JSON 編碼器。它使用 JIT 編譯和 SIMD 指令來實現最大吞吐量，使其成為三者中最快的選擇。
 
 ```sh
-go build -tags="sonic avx" .
+go build -tags=sonic .
 ```
 
 :::note
-Sonic 需要支援 AVX 指令的 CPU。這在大多數現代 x86_64 處理器（Intel Sandy Bridge 及更新版本、AMD Bulldozer 及更新版本）上都可用，但無法在 ARM 架構或較舊的 x86 硬體上運作。如果你的部署目標不支援 AVX，請改用 go-json 或 jsoniter。
+Sonic 的加速功能支援 amd64 和 arm64 上的 Linux、macOS 與 Windows。在其他 CPU 架構上，sonic 會改用以 `encoding/json` 為基礎的相容模式。在其他作業系統上，Gin 會忽略此標籤並使用 `encoding/json`。本頁先前的版本使用 `-tags="sonic avx"`；現在已不需要 `avx` 標籤。
+
+Gin v1.13.0 相依於 sonic v1.15.0，該版本在 Go 1.27 以上也會使用相容模式。程式仍可建構並執行，但沒有 JIT 加速。
 :::
 
 ## 選擇替代方案
@@ -45,9 +47,9 @@ Sonic 需要支援 AVX 指令的 CPU。這在大多數現代 x86_64 處理器（
 | `encoding/json`（預設） | 全部 | 最大相容性，無額外依賴 |
 | go-json | 全部 | 良好加速，純 Go，廣泛相容性 |
 | jsoniter | 全部 | 良好加速，靈活配置 |
-| sonic | 僅限有 AVX 的 x86_64 | 透過 JIT 和 SIMD 實現最高吞吐量 |
+| sonic | Linux、macOS 與 Windows 上的 amd64 和 arm64（sonic v1.15.0 最高支援到 Go 1.26） | 透過 JIT 和 SIMD 實現最高吞吐量 |
 
-對於大多數應用程式，**go-json** 是安全且有效的選擇——它適用於所有平台並提供有意義的效能提升。當你需要最大 JSON 吞吐量且伺服器在 x86_64 硬體上運行時，選擇 **sonic**。如果你需要其特定的配置功能或已在程式碼庫的其他地方使用它，選擇 **jsoniter**。
+對於大多數應用程式，**go-json** 是安全且有效的選擇——它適用於所有平台並提供有意義的效能提升。當你需要最大 JSON 吞吐量，且你的平台與 Go 版本支援其加速功能時，選擇 **sonic**。如果你需要其特定的配置功能或已在程式碼庫的其他地方使用它，選擇 **jsoniter**。
 
 ## 驗證替代方案
 

@@ -54,44 +54,50 @@ func main() {
 
 Cross-Site Request Forgery, kimliği doğrulanmış bir kullanıcının tarayıcısını uygulamanıza istenmeyen istekler göndermeye yönlendirir. Kimlik doğrulama için çerezlere dayanan herhangi bir durum değiştiren uç nokta (POST, PUT, DELETE) CSRF korumasına ihtiyaç duyar.
 
-Token tabanlı koruma eklemek için [`gin-contrib/csrf`](https://github.com/gin-contrib/csrf) ara katmanını kullanın.
+Go 1.25'ten itibaren standart kütüphane [`http.CrossOriginProtection`](https://pkg.go.dev/net/http#CrossOriginProtection) türünü içerir. Tarayıcılardan gelen çapraz kaynaklı istekleri reddetmek için bir middleware içinde `Check` metodunu çağırın:
 
 ```go
 package main
 
 import (
-  "github.com/gin-contrib/csrf"
-  "github.com/gin-contrib/sessions"
-  "github.com/gin-contrib/sessions/cookie"
+  "net/http"
+
   "github.com/gin-gonic/gin"
 )
 
+func CrossOriginProtection() gin.HandlerFunc {
+  protection := http.NewCrossOriginProtection()
+  // Optional: allow another origin that you control
+  if err := protection.AddTrustedOrigin("https://app.example.com"); err != nil {
+    panic(err)
+  }
+
+  return func(c *gin.Context) {
+    if err := protection.Check(c.Request); err != nil {
+      c.AbortWithStatusJSON(http.StatusForbidden, gin.H{"error": "cross-origin request rejected"})
+      return
+    }
+    c.Next()
+  }
+}
+
 func main() {
   r := gin.Default()
-
-  store := cookie.NewStore([]byte("session-secret"))
-  r.Use(sessions.Sessions("mysession", store))
-
-  r.Use(csrf.Middleware(csrf.Options{
-    Secret: "csrf-token-secret",
-    ErrorFunc: func(c *gin.Context) {
-      c.String(403, "CSRF token mismatch")
-      c.Abort()
-    },
-  }))
-
-  r.GET("/form", func(c *gin.Context) {
-    token := csrf.GetToken(c)
-    c.JSON(200, gin.H{"csrf_token": token})
-  })
+  r.Use(CrossOriginProtection())
 
   r.POST("/form", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "submitted"})
+    c.JSON(http.StatusOK, gin.H{"message": "submitted"})
   })
 
   r.Run()
 }
 ```
+
+Bu, bir token'ı değil isteğin nereden geldiğini kontrol eder; bu nedenle formlarınızda gizli bir CSRF alanına gerek yoktur. `Sec-Fetch-Site` başlığını kullanır; bu başlık yoksa `Origin` ile `Host` değerlerini karşılaştırır. Her iki başlığı da içermeyen isteklere izin verilir, çünkü bunların aynı kaynaktan veya curl gibi tarayıcı dışı istemcilerden geldiği varsayılır.
+
+:::caution
+`GET`, `HEAD` ve `OPTIONS` isteklerine her zaman izin verilir; bu nedenle bu metotların handler'ları asla durum değiştirmemelidir. `QUERY` bu listede değildir: güvenli bir metot olmasına rağmen, kaynağına güvenmediğiniz sürece çapraz kaynaklı `QUERY` istekleri reddedilir.
+:::
 
 :::note
 CSRF koruması, çerez tabanlı kimlik doğrulama kullanan uygulamalar için kritiktir. Yalnızca `Authorization` başlıklarına (ör., Bearer tokenlar) dayanan API'ler, tarayıcılar bu başlıkları otomatik olarak eklemediği için CSRF'ye karşı savunmasız değildir.

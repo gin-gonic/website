@@ -6,39 +6,9 @@ sidebar:
 
 公開應用程式指標讓你可以在正式環境中監控請求速率、延遲時間、錯誤率和資源使用情況。[Prometheus](https://prometheus.io/) 是與 Go 應用程式搭配使用最常見的監控系統。
 
-## 使用 gin-contrib/openmetrics
-
-[gin-contrib/openmetrics](https://github.com/gin-contrib/openmetrics) 中介軟體提供了開箱即用的 Prometheus 指標端點：
-
-```sh
-go get github.com/gin-contrib/openmetrics
-```
-
-```go
-package main
-
-import (
-  "github.com/gin-contrib/openmetrics"
-  "github.com/gin-gonic/gin"
-)
-
-func main() {
-  r := gin.Default()
-
-  // Expose /metrics endpoint for Prometheus scraping
-  r.Use(openmetrics.NewOpenMetrics("myapp", openmetrics.WithExpose()))
-
-  r.GET("/ping", func(c *gin.Context) {
-    c.JSON(200, gin.H{"message": "pong"})
-  })
-
-  r.Run(":8080")
-}
-```
-
 ## 自訂 Prometheus 指標
 
-如需更多控制，可以直接使用 [prometheus/client_golang](https://github.com/prometheus/client_golang) 函式庫：
+使用 [prometheus/client_golang](https://github.com/prometheus/client_golang) 函式庫定義並公開你自己的指標：
 
 ```go
 package main

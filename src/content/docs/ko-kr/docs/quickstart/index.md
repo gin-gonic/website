@@ -8,7 +8,7 @@ Gin 빠른 시작에 오신 것을 환영합니다! 이 가이드에서는 Gin �
 
 ## 사전 요구 사항
 
-- **Go 버전**: Gin은 [Go](https://go.dev/) [1.25](https://go.dev/doc/devel/release#go1.25) 이상이 필요합니다
+- **Go 버전**: Gin은 [Go](https://go.dev/) [1.26](https://go.dev/doc/devel/release#go1.26.0) 이상이 필요합니다
 - Go가 `PATH`에 설정되어 있고 터미널에서 사용 가능한지 확인하세요. Go 설치에 대한 도움은 [공식 문서를 참조하세요](https://go.dev/doc/install).
 
 ---
