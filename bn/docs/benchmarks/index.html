@@ -1,0 +1,1289 @@
+<!DOCTYPE html><html lang="bn" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>বেঞ্চমার্ক | Gin Web Framework</title><link rel="canonical" href="https://gin-gonic.com/bn/docs/benchmarks/"/><link rel="alternate" hreflang="en" href="https://gin-gonic.com/en/docs/benchmarks/"/><link rel="alternate" hreflang="es" href="https://gin-gonic.com/es/docs/benchmarks/"/><link rel="alternate" hreflang="fa" href="https://gin-gonic.com/fa/docs/benchmarks/"/><link rel="alternate" hreflang="id" href="https://gin-gonic.com/id/docs/benchmarks/"/><link rel="alternate" hreflang="ja" href="https://gin-gonic.com/ja/docs/benchmarks/"/><link rel="alternate" hreflang="ko-KR" href="https://gin-gonic.com/ko-kr/docs/benchmarks/"/><link rel="alternate" hreflang="pt" href="https://gin-gonic.com/pt/docs/benchmarks/"/><link rel="alternate" hreflang="ru" href="https://gin-gonic.com/ru/docs/benchmarks/"/><link rel="alternate" hreflang="tr" href="https://gin-gonic.com/tr/docs/benchmarks/"/><link rel="alternate" hreflang="zh-CN" href="https://gin-gonic.com/zh-cn/docs/benchmarks/"/><link rel="alternate" hreflang="zh-TW" href="https://gin-gonic.com/zh-tw/docs/benchmarks/"/><link rel="alternate" hreflang="ar" href="https://gin-gonic.com/ar/docs/benchmarks/"/><link rel="alternate" hreflang="bn" href="https://gin-gonic.com/bn/docs/benchmarks/"/><link rel="alternate" hreflang="x-default" href="https://gin-gonic.com/en/docs/benchmarks/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.4.13"/><meta name="generator" content="Starlight v0.42.0"/><meta property="og:title" content="বেঞ্চমার্ক"/><meta property="og:type" content="article"/><meta property="og:url" content="https://gin-gonic.com/bn/docs/benchmarks/"/><meta property="og:locale" content="bn"/><meta property="og:site_name" content="Gin Web Framework"/><meta name="twitter:card" content="summary_large_image"/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/common.4qcRPk0U.css"><style>@layer starlight.components{.card:where(.astro-oag6qnet){--sl-card-border:var(--sl-color-purple);--sl-card-bg:var(--sl-color-purple-low);border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-black);flex-direction:column;gap:clamp(.5rem,.125rem + 1vw,1rem);padding:clamp(1rem,.125rem + 3vw,2.5rem)}.card:where(.astro-oag6qnet):nth-child(4n+1){--sl-card-border:var(--sl-color-orange);--sl-card-bg:var(--sl-color-orange-low)}.card:where(.astro-oag6qnet):nth-child(4n+3){--sl-card-border:var(--sl-color-green);--sl-card-bg:var(--sl-color-green-low)}.card:where(.astro-oag6qnet):nth-child(4n+4){--sl-card-border:var(--sl-color-red);--sl-card-bg:var(--sl-color-red-low)}.card:where(.astro-oag6qnet):nth-child(4n+5){--sl-card-border:var(--sl-color-blue);--sl-card-bg:var(--sl-color-blue-low)}.title:where(.astro-oag6qnet){font-weight:600;font-size:var(--sl-text-h4);color:var(--sl-color-white);line-height:var(--sl-line-height-headings);align-items:center;gap:1rem}.card:where(.astro-oag6qnet) .icon:where(.astro-oag6qnet){border:1px solid var(--sl-card-border);background-color:var(--sl-card-bg);border-radius:.25rem;flex-shrink:0;padding:.2em}.card:where(.astro-oag6qnet) .body:where(.astro-oag6qnet){font-size:clamp(var(--sl-text-sm), calc(.5rem + 1vw), var(--sl-text-body));margin:0}.card-grid:where(.astro-7qmvx3iy){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-7qmvx3iy)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-7qmvx3iy){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-7qmvx3iy){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-7qmvx3iy)>:nth-child(2n){transform:translateY(var(--stagger-height))}}}
+@layer starlight.components{svg:where(.astro-hkc32dio){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em}}
+</style><script type="module" src="/_astro/page.C6o8Clg4.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">মূল বিষয়বস্তুতে যান</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><a href="/bn" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/_astro/gin.D6H2T_2v.png" width="512" height="512"><span class="astro-6rvad3va" translate="no">Gin Web Framework</span></a></div><div class="sl-flex print:hidden astro-by6fddyj"><site-search class="astro-by6fddyj astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;অনুসন্ধান&quot;}"><button data-open-modal disabled aria-label="অনুসন্ধান" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">অনুসন্ধান</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="অনুসন্ধান" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">বাতিল</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.CoegtBSE.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"><a href="https://github.com/gin-gonic/gin" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">থিম নির্বাচন করুন</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">ডার্ক</option><option value="light" class="astro-2z5xp7gb">লাইট</option><option value="auto" selected class="astro-2z5xp7gb">স্বয়ংক্রিয়</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){StarlightThemeProvider.updatePickers(t),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><starlight-lang-select><label style="--sl-select-width: 7em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">ভাষা নির্বাচন করুন</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="/en/docs/benchmarks/" class="astro-2z5xp7gb">English</option><option value="/es/docs/benchmarks/" class="astro-2z5xp7gb">Español</option><option value="/fa/docs/benchmarks/" class="astro-2z5xp7gb">Persian</option><option value="/id/docs/benchmarks/" class="astro-2z5xp7gb">Bahasa Indonesia</option><option value="/ja/docs/benchmarks/" class="astro-2z5xp7gb">日本語</option><option value="/ko-kr/docs/benchmarks/" class="astro-2z5xp7gb">한국어</option><option value="/pt/docs/benchmarks/" class="astro-2z5xp7gb">Português</option><option value="/ru/docs/benchmarks/" class="astro-2z5xp7gb">Russian</option><option value="/tr/docs/benchmarks/" class="astro-2z5xp7gb">Turkish</option><option value="/zh-cn/docs/benchmarks/" class="astro-2z5xp7gb">简体中文</option><option value="/zh-tw/docs/benchmarks/" class="astro-2z5xp7gb">繁體中文</option><option value="/ar/docs/benchmarks/" class="astro-2z5xp7gb">عربي</option><option value="/bn/docs/benchmarks/" selected class="astro-2z5xp7gb">বাংলা</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="প্রধান"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">মেনু</span></button><script type="module">var e=class extends HTMLElement{constructor(){super(),matchMedia(`(min-width: 50em)`).addEventListener(`change`,()=>this.hidePopover()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">var e=class extends HTMLElement{tabs;panels;constructor(){super();let e=this.querySelector(`[role="tablist"]`);this.tabs=[...e.querySelectorAll(`[role="tab"]`)],this.panels=[...this.querySelectorAll(`:scope > [role="tabpanel"]`)],this.tabs.forEach((t,n)=>{t.addEventListener(`click`,t=>{t.preventDefault();let r=e.querySelector(`[aria-selected="true"]`);t.currentTarget!==r&&this.switchTab(t.currentTarget,n)}),t.addEventListener(`keydown`,e=>{let t=this.tabs.indexOf(e.currentTarget),n=e.key===`ArrowLeft`?t-1:e.key===`ArrowRight`?t+1:e.key===`Home`?0:e.key===`End`?this.tabs.length-1:null;n!==null&&this.tabs[n]&&(e.preventDefault(),this.switchTab(this.tabs[n],n))})})}switchTab(e,t){if(!e)return;this.tabs.forEach(e=>{e.setAttribute(`aria-selected`,`false`),e.setAttribute(`tabindex`,`-1`)}),this.panels.forEach(e=>{e.hidden=!0});let n=this.panels[t];n&&(n.hidden=!1),e.removeAttribute(`tabindex`),e.setAttribute(`aria-selected`,`true`)}};customElements.define(`starlight-multi-sidebar-tabs`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><starlight-multi-sidebar-tabs class="astro-rpuwgzyk"><div class="tablist-wrapper not-content astro-rpuwgzyk"><ul role="tablist" class="astro-rpuwgzyk"><li role="presentation" class="tab astro-rpuwgzyk"><a role="tab" href="#sidebar-panel-0" id="sidebar-tab-0" aria-selected="true" tabindex="0" class="astro-rpuwgzyk"><span class="astro-rpuwgzyk">ডকুমেন্টেশন</span></a></li><li role="presentation" class="tab astro-rpuwgzyk"><a role="tab" href="#sidebar-panel-1" id="sidebar-tab-1" aria-selected="false" tabindex="-1" class="astro-rpuwgzyk"><span class="astro-rpuwgzyk">ব্লগ</span></a></li></ul></div><section class="__collapse-content astro-rpuwgzyk" id="sidebar-panel-0" aria-labelledby="sidebar-tab-0" role="tabpanel"><sl-sidebar-state-persist data-hash="19dlm9m" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/introduction/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">পরিচিতি</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/quickstart/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">দ্রুত শুরু</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">রাউটিং</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রাউটিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/http-method/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP মেথড ব্যবহার করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/query-method/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">QUERY মেথড ব্যবহার করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/param-in-path/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">পাথের প্যারামিটার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/querystring-param/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কোয়েরি স্ট্রিং প্যারামিটার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/multipart-urlencoded-form/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Multipart/Urlencoded ফর্ম</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/query-and-post-form/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কোয়েরি ও পোস্ট ফর্ম</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/map-as-querystring-or-postform/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কোয়েরি স্ট্রিং বা পোস্ট ফর্ম প্যারামিটার হিসেবে ম্যাপ</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">ফাইল আপলোড</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/upload-file/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">ফাইল আপলোড</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/upload-file/single-file/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">একক ফাইল</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/upload-file/multiple-file/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">একাধিক ফাইল</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/upload-file/limit-bytes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">আপলোডের আকার সীমিত করা</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/grouping-routes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রাউট গ্রুপ করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/redirects/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রিডাইরেক্ট</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/routing/api-design/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">API ডিজাইন প্যাটার্ন</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">বাইন্ডিং</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">বাইন্ডিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/binding-and-validation/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">মডেল বাইন্ডিং ও ভ্যালিডেশন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/custom-validators/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম ভ্যালিডেটর</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/only-bind-query-string/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">শুধু কোয়েরি স্ট্রিং বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-query-or-post/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কোয়েরি স্ট্রিং বা POST ডেটা বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-default-values/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">ফর্ম ফিল্ডে ডিফল্ট মান বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/collection-format-for-arrays/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">অ্যারের জন্য কালেকশন ফরম্যাট</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-uri/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">URI বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-custom-unmarshaler/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম আনমার্শালার বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-header/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">হেডার বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-html-checkbox/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTML চেকবক্স বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/multipart-urlencoded-binding/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Multipart/Urlencoded বাইন্ডিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-form-data-request-with-custom-struct/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম স্ট্রাক্টে form-data রিকোয়েস্ট বাইন্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-body-into-different-structs/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রিকোয়েস্ট বডি বিভিন্ন স্ট্রাক্টে বাইন্ড করার চেষ্টা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/binding/bind-form-data-custom-struct-tag/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম স্ট্রাক্ট ট্যাগ দিয়ে form-data বাইন্ড করা</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">রেন্ডারিং</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রেন্ডারিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/rendering/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">XML/JSON/YAML/ProtoBuf রেন্ডারিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/secure-json/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">SecureJSON</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/jsonp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">JSONP</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/ascii-json/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">AsciiJSON</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/pure-json/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">PureJSON</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/serving-static-files/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">স্ট্যাটিক ফাইল পরিবেশন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/serving-data-from-file/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">ফাইল থেকে ডেটা পরিবেশন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/serving-data-from-reader/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রিডার থেকে ডেটা পরিবেশন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/html-rendering/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTML রেন্ডারিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/multiple-template/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">একাধিক টেমপ্লেট</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/bind-single-binary-with-template/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">টেমপ্লেটসহ একক বাইনারি বিল্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/rendering/pdf/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">PDF রেন্ডারিং</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">মিডলওয়্যার</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">মিডলওয়্যার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/without-middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">ডিফল্ট মিডলওয়্যার ছাড়া</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/using-middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">মিডলওয়্যার ব্যবহার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/custom-middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম মিডলওয়্যার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/custom-recovery/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম রিকভারি আচরণ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/error-handling-middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">এরর হ্যান্ডলিং মিডলওয়্যার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/using-basicauth-middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">BasicAuth মিডলওয়্যার ব্যবহার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/goroutines-inside-a-middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">মিডলওয়্যারের ভেতরে গোরুটিন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/security-headers/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">সিকিউরিটি হেডার</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/security-guide/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">নিরাপত্তার সর্বোত্তম চর্চা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/session-management/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">সেশন ব্যবস্থাপনা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/middleware/dependency-injection/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">ডিপেন্ডেন্সি ইনজেকশন প্যাটার্ন</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">লগিং</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">লগিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/write-log/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কীভাবে লগ ফাইল লিখবেন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/custom-log-format/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম লগ ফরম্যাট</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/skip-logging/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">লগিং এড়িয়ে যাওয়া</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/controlling-log-output-coloring/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">লগ আউটপুটের রং নিয়ন্ত্রণ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/avoid-logging-query-strings/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কোয়েরি স্ট্রিং লগ করা এড়ানো</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/define-format-for-the-log-of-routes/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রাউটের লগের ফরম্যাট নির্ধারণ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/logging/structured-logging/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">স্ট্রাকচার্ড লগিং</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">সার্ভার কনফিগারেশন</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">সার্ভার কনফিগারেশন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/custom-http-config/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কাস্টম HTTP কনফিগারেশন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/custom-json-codec/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">রানটাইমে কাস্টম JSON কোডেক</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/support-lets-encrypt/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Let&#39;s Encrypt সমর্থন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/run-multiple-service/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">একাধিক সার্ভিস চালানো</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/graceful-restart-or-stop/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">গ্রেসফুল রিস্টার্ট বা স্টপ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/http2-server-push/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP2 সার্ভার পুশ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/cookie/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কুকি</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/trusted-proxies/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">বিশ্বস্ত প্রক্সি</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/websocket/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">WebSocket সাপোর্ট</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/database/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">ডেটাবেস ইন্টিগ্রেশন</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/context/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কনটেক্সট ও বাতিলকরণ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/health-check/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">হেলথ চেক</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/server-config/metrics/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">মেট্রিক্স ও মনিটরিং</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/bn/docs/testing/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">টেস্টিং</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/deployment/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">ডিপ্লয়মেন্ট</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">বিল্ড ট্যাগ</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/build-tags/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">বিল্ড ট্যাগ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/build-tags/json-replacement/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">বিকল্প JSON প্যাকেজ দিয়ে বিল্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/build-tags/nomsgpack/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">MsgPack ছাড়া বিল্ড করা</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/build-tags/without-validatefn/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">validateFn নিয়ম ছাড়া বিল্ড করা</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/bn/docs/benchmarks/" aria-current="page" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">বেঞ্চমার্ক</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/learning-resources/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">শেখার উপকরণ</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/docs/users/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">ব্যবহারকারী</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">সচরাচর জিজ্ঞাসা</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/docs/faq/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">সচরাচর জিজ্ঞাসা</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><a href="https://github.com/gin-gonic/gin" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">থিম নির্বাচন করুন</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">ডার্ক</option><option value="light" class="astro-2z5xp7gb">লাইট</option><option value="auto" selected class="astro-2z5xp7gb">স্বয়ংক্রিয়</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><starlight-lang-select><label style="--sl-select-width: 7em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">ভাষা নির্বাচন করুন</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="/en/docs/benchmarks/" class="astro-2z5xp7gb">English</option><option value="/es/docs/benchmarks/" class="astro-2z5xp7gb">Español</option><option value="/fa/docs/benchmarks/" class="astro-2z5xp7gb">Persian</option><option value="/id/docs/benchmarks/" class="astro-2z5xp7gb">Bahasa Indonesia</option><option value="/ja/docs/benchmarks/" class="astro-2z5xp7gb">日本語</option><option value="/ko-kr/docs/benchmarks/" class="astro-2z5xp7gb">한국어</option><option value="/pt/docs/benchmarks/" class="astro-2z5xp7gb">Português</option><option value="/ru/docs/benchmarks/" class="astro-2z5xp7gb">Russian</option><option value="/tr/docs/benchmarks/" class="astro-2z5xp7gb">Turkish</option><option value="/zh-cn/docs/benchmarks/" class="astro-2z5xp7gb">简体中文</option><option value="/zh-tw/docs/benchmarks/" class="astro-2z5xp7gb">繁體中文</option><option value="/ar/docs/benchmarks/" class="astro-2z5xp7gb">عربي</option><option value="/bn/docs/benchmarks/" selected class="astro-2z5xp7gb">বাংলা</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></section><section class="__collapse-content astro-rpuwgzyk" id="sidebar-panel-1" aria-labelledby="sidebar-tab-1" role="tabpanel" hidden><sl-sidebar-state-persist data-hash="01rabl7" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/blog/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">ব্লগ</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">news</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/blog/news/gin-1-11-0-release-announcement/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.11.0 প্রকাশের ঘোষণা: HTTP/3, ফর্মের উন্নতি, পারফরম্যান্স এবং আরও অনেক কিছু</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/news/gin-1-12-0-release-announcement/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.12.0 প্রকাশের ঘোষণা: BSON সাপোর্ট, কনটেক্সটের উন্নতি, পারফরম্যান্স ও আরও অনেক কিছু</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/news/gin-1-13-0-release-announcement/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.13.0 প্রকাশের ঘোষণা: HTTP QUERY সমর্থন, আরও নিরাপদ ডিফল্ট, বাগ ফিক্স ও আরও অনেক কিছু</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/news/how-to-build-one-effective-middleware/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">কীভাবে একটি কার্যকর মিডলওয়্যার তৈরি করবেন</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">releases</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release110/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.10.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release111/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.11.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release120/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.12.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release13/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.3.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release14/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.4.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release15/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.5.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release16/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.6.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release17/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.7.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release18/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.8.0 প্রকাশিত হয়েছে</span></a></li><li class="astro-rmhv4bp6"><a href="/bn/blog/releases/release19/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Gin 1.9.0 প্রকাশিত হয়েছে</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><a href="https://github.com/gin-gonic/gin" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a></div><starlight-theme-select><label style="--sl-select-width: 6.25em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">থিম নির্বাচন করুন</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="dark" class="astro-2z5xp7gb">ডার্ক</option><option value="light" class="astro-2z5xp7gb">লাইট</option><option value="auto" selected class="astro-2z5xp7gb">স্বয়ংক্রিয়</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>
+	StarlightThemeProvider.updatePickers();
+</script><starlight-lang-select><label style="--sl-select-width: 7em" class="astro-2z5xp7gb"><span class="sr-only astro-2z5xp7gb">ভাষা নির্বাচন করুন</span><svg aria-hidden="true" class="icon label-icon astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path fill-rule="evenodd" d="M8.516 3a.94.94 0 0 0-.941.94v1.15H2.94a.94.94 0 1 0 0 1.882h7.362a7.422 7.422 0 0 1-1.787 3.958 7.42 7.42 0 0 1-1.422-2.425.94.94 0 1 0-1.774.627 9.303 9.303 0 0 0 1.785 3.043 7.422 7.422 0 0 1-4.164 1.278.94.94 0 1 0 0 1.881 9.303 9.303 0 0 0 5.575-1.855 9.303 9.303 0 0 0 4.11 1.74l-.763 1.525a.968.968 0 0 0-.016.034l-1.385 2.77a.94.94 0 1 0 1.683.841l1.133-2.267h5.806l1.134 2.267a.94.94 0 0 0 1.683-.841l-1.385-2.769a.95.95 0 0 0-.018-.036l-3.476-6.951a.94.94 0 0 0-1.682 0l-1.82 3.639a7.423 7.423 0 0 1-3.593-1.256 9.303 9.303 0 0 0 2.27-5.203h1.894a.94.94 0 0 0 0-1.881H9.456V3.94A.94.94 0 0 0 8.516 3Zm6.426 11.794a1.068 1.068 0 0 1-.02.039l-.703 1.407h3.924l-1.962-3.924-1.24 2.478Z" clip-rule="evenodd"/></svg><select autocomplete="off" class="astro-2z5xp7gb"><option value="/en/docs/benchmarks/" class="astro-2z5xp7gb">English</option><option value="/es/docs/benchmarks/" class="astro-2z5xp7gb">Español</option><option value="/fa/docs/benchmarks/" class="astro-2z5xp7gb">Persian</option><option value="/id/docs/benchmarks/" class="astro-2z5xp7gb">Bahasa Indonesia</option><option value="/ja/docs/benchmarks/" class="astro-2z5xp7gb">日本語</option><option value="/ko-kr/docs/benchmarks/" class="astro-2z5xp7gb">한국어</option><option value="/pt/docs/benchmarks/" class="astro-2z5xp7gb">Português</option><option value="/ru/docs/benchmarks/" class="astro-2z5xp7gb">Russian</option><option value="/tr/docs/benchmarks/" class="astro-2z5xp7gb">Turkish</option><option value="/zh-cn/docs/benchmarks/" class="astro-2z5xp7gb">简体中文</option><option value="/zh-tw/docs/benchmarks/" class="astro-2z5xp7gb">繁體中文</option><option value="/ar/docs/benchmarks/" class="astro-2z5xp7gb">عربي</option><option value="/bn/docs/benchmarks/" selected class="astro-2z5xp7gb">বাংলা</option></select><svg aria-hidden="true" class="icon caret astro-2z5xp7gb astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-lang-select></div></div></section></starlight-multi-sidebar-tabs></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">এই পৃষ্ঠায়<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">সংক্ষিপ্ত বিবরণ</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#gin-বেঞ্চমার্ক-রিপোর্ট" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Gin বেঞ্চমার্ক রিপোর্ট</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#সারসংক্ষেপ" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">সারসংক্ষেপ</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#মেমোরি-ব্যবহার" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">মেমোরি ব্যবহার</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#স্ট্যাটিক-রাউট-157" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">স্ট্যাটিক রাউট: 157</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#github-api-রাউট-203" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">GitHub API রাউট: 203</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#google-api-রাউট-13" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Google+ API রাউট: 13</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#parse-api-রাউট-26" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Parse API রাউট: 26</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#বেঞ্চমার্কের-ফলাফল" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">বেঞ্চমার্কের ফলাফল</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#github-api-203টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">GitHub API (203টি রাউট)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#google-api-13টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Google+ API (13টি রাউট)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#parse-api-26টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Parse API (26টি রাউট)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#স্ট্যাটিক-রাউট-157টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">স্ট্যাটিক রাউট (157টি রাউট)</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#মাইক্রো-বেঞ্চমার্ক" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">মাইক্রো বেঞ্চমার্ক</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#একটি-প্যারামিটার" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">একটি প্যারামিটার</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#5টি-প্যারামিটার" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">5টি প্যারামিটার</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#20টি-প্যারামিটার" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">20টি প্যারামিটার</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#প্যারামিটার-লেখা" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">প্যারামিটার লেখা</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.BcSo_yiZ.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">এই পৃষ্ঠায়</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">সংক্ষিপ্ত বিবরণ</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#gin-বেঞ্চমার্ক-রিপোর্ট" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Gin বেঞ্চমার্ক রিপোর্ট</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#সারসংক্ষেপ" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">সারসংক্ষেপ</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#মেমোরি-ব্যবহার" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">মেমোরি ব্যবহার</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#স্ট্যাটিক-রাউট-157" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">স্ট্যাটিক রাউট: 157</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#github-api-রাউট-203" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">GitHub API রাউট: 203</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#google-api-রাউট-13" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Google+ API রাউট: 13</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#parse-api-রাউট-26" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Parse API রাউট: 26</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#বেঞ্চমার্কের-ফলাফল" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">বেঞ্চমার্কের ফলাফল</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#github-api-203টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">GitHub API (203টি রাউট)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#google-api-13টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Google+ API (13টি রাউট)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#parse-api-26টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Parse API (26টি রাউট)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#স্ট্যাটিক-রাউট-157টি-রাউট" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">স্ট্যাটিক রাউট (157টি রাউট)</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#মাইক্রো-বেঞ্চমার্ক" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">মাইক্রো বেঞ্চমার্ক</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#একটি-প্যারামিটার" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">একটি প্যারামিটার</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#5টি-প্যারামিটার" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">5টি প্যারামিটার</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#20টি-প্যারামিটার" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">20টি প্যারামিটার</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#প্যারামিটার-লেখা" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">প্যারামিটার লেখা</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.Csloo1VZ.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="bn" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">বেঞ্চমার্ক</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><blockquote>
+<p><strong>হালনাগাদ ডেটা:</strong> এই বেঞ্চমার্কগুলো 2026 সালের মার্চে Gin v1.12.0 ও Go 1.25.8 ব্যবহার করে সংগ্রহ করা হয়েছে। সর্বশেষ বেঞ্চমার্কের ফলাফলের জন্য <a href="https://github.com/gin-gonic/go-http-routing-benchmark">go-http-routing-benchmark</a> রিপোজিটরি দেখুন।</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="gin-বেঞ্চমার্ক-রিপোর্ট">Gin বেঞ্চমার্ক রিপোর্ট</h2><a class="sl-anchor-link" href="#gin-বেঞ্চমার্ক-রিপোর্ট"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“Gin বেঞ্চমার্ক রিপোর্ট” শিরোনামের অংশ</span></a></div>
+<p><strong>পরীক্ষার পরিবেশ:</strong></p>
+<ul>
+<li><strong>হোস্ট প্ল্যাটফর্ম:</strong> Apple M4 Pro</li>
+<li><strong>মেশিনের বিবরণ:</strong> macOS (Darwin 25.3.0), arm64</li>
+<li><strong>পরীক্ষার তারিখ:</strong> 15 মার্চ, 2026</li>
+<li><strong>Gin সংস্করণ:</strong> v1.12.0</li>
+<li><strong>Go সংস্করণ:</strong> 1.25.8 (darwin/arm64)</li>
+<li><strong>বেঞ্চমার্কের উৎস:</strong> <a href="https://github.com/gin-gonic/go-http-routing-benchmark">Go HTTP Router Benchmark</a></li>
+</ul>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="সারসংক্ষেপ">সারসংক্ষেপ</h2><a class="sl-anchor-link" href="#সারসংক্ষেপ"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“সারসংক্ষেপ” শিরোনামের অংশ</span></a></div>
+<p>নিচের টেবিলে সব রাউটারকে <strong>GitHub API থ্রুপুট</strong> (203টি রাউট, সব মেথড) অনুযায়ী ক্রমে সাজানো হয়েছে, যা বাস্তব রাউটিং ওয়ার্কলোডকে সবচেয়ে ভালোভাবে তুলে ধরে। <em>ns/op যত কম, তত ভালো।</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+<th style="text-align: center">জিরো অ্যালোকেশন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">9,944</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">10,281</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>Echo</strong></td>
+<td style="text-align: right">11,072</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">15,059</td>
+<td style="text-align: right">13,792</td>
+<td style="text-align: right">167</td>
+<td style="text-align: center"></td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">49,302</td>
+<td style="text-align: right">65,856</td>
+<td style="text-align: right">671</td>
+<td style="text-align: center"></td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">94,376</td>
+<td style="text-align: right">130,817</td>
+<td style="text-align: right">740</td>
+<td style="text-align: center"></td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">101,941</td>
+<td style="text-align: right">71,456</td>
+<td style="text-align: right">609</td>
+<td style="text-align: center"></td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">109,148</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+<td style="text-align: center">✓</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">121,785</td>
+<td style="text-align: right">147,784</td>
+<td style="text-align: right">1,624</td>
+<td style="text-align: center"></td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">242,849</td>
+<td style="text-align: right">313,744</td>
+<td style="text-align: right">3,712</td>
+<td style="text-align: center"></td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">885,678</td>
+<td style="text-align: right">1,006,744</td>
+<td style="text-align: right">3,009</td>
+<td style="text-align: center"></td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">1,316,844</td>
+<td style="text-align: right">225,667</td>
+<td style="text-align: right">1,588</td>
+<td style="text-align: center"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>মূল বিষয়গুলো:</strong></p>
+<ul>
+<li>Gin, BunRouter ও Echo শীর্ষ সারিতে রয়েছে — তিনটিই কোনো হিপ অ্যালোকেশন ছাড়া প্রায় 10 মাইক্রোসেকেন্ডে পুরো GitHub API রাউট করে।</li>
+<li><strong>HttpRouter</strong> এখনো অত্যন্ত দ্রুত, তবে প্যারামিটারযুক্ত প্রতিটি রাউটে এর 1টি অ্যালোকেশন লাগে (203টি রাউটে 167টি অ্যালোকেশন)।</li>
+<li>Fiber-ও শূন্য অ্যালোকেশন অর্জন করে, তবে এর fasthttp-ভিত্তিক বেঞ্চমার্ক কাঠামোয় প্রতি ইটারেশনে রিসেটের বাড়তি খরচ যোগ হয় — তাই net/http রাউটারের সঙ্গে সরাসরি তুলনায় সতর্ক থাকা দরকার।</li>
+<li><strong>GorillaMux</strong> ও <strong>GoRestful</strong> ফিচারে সমৃদ্ধ হলেও বহু গুণ ধীর, তাই লেটেন্সি-সংবেদনশীল অ্যাপ্লিকেশনের জন্য কম উপযোগী।</li>
+</ul>
+<blockquote>
+<p><strong>Fiber সম্পর্কে সতর্কতা:</strong> Fiber-এর বেঞ্চমার্কে <code dir="auto">fasthttp.RequestCtx</code> ব্যবহার করা হয় এবং প্রতি ইটারেশনে Reset করা হয়, যা এমন একটি স্থির বাড়তি খরচ যোগ করে যা net/http বেঞ্চমার্কে নেই। Fiber-এর সঙ্গে Fiber-এর তুলনা বৈধ; ভিন্ন ফ্রেমওয়ার্কের মধ্যে তুলনা সতর্কতার সঙ্গে ব্যাখ্যা করা উচিত।</p>
+</blockquote>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="মেমোরি-ব্যবহার">মেমোরি ব্যবহার</h2><a class="sl-anchor-link" href="#মেমোরি-ব্যবহার"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“মেমোরি ব্যবহার” শিরোনামের অংশ</span></a></div>
+<p>রাউটিং কাঠামো লোড করতে প্রয়োজনীয় মেমোরি (যত কম, তত ভালো)। বাইটের ঊর্ধ্বক্রমে সাজানো।</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="স্ট্যাটিক-রাউট-157">স্ট্যাটিক রাউট: 157</h3><a class="sl-anchor-link" href="#স্ট্যাটিক-রাউট-157"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“স্ট্যাটিক রাউট: 157” শিরোনামের অংশ</span></a></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">বাইট</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left"><strong>HttpRouter</strong></td>
+<td style="text-align: right"><strong>21,680</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right"><strong>34,408</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Macaron</strong></td>
+<td style="text-align: right"><strong>36,976</strong></td>
+</tr>
+<tr>
+<td style="text-align: left">BunRouter</td>
+<td style="text-align: right">51,232</td>
+</tr>
+<tr>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">59,248</td>
+</tr>
+<tr>
+<td style="text-align: left">HttpServeMux</td>
+<td style="text-align: right">71,728</td>
+</tr>
+<tr>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">73,448</td>
+</tr>
+<tr>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">83,160</td>
+</tr>
+<tr>
+<td style="text-align: left">Echo</td>
+<td style="text-align: right">91,976</td>
+</tr>
+<tr>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">98,824</td>
+</tr>
+<tr>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">117,952</td>
+</tr>
+<tr>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">599,496</td>
+</tr>
+<tr>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">819,704</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="github-api-রাউট-203">GitHub API রাউট: 203</h3><a class="sl-anchor-link" href="#github-api-রাউট-203"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“GitHub API রাউট: 203” শিরোনামের অংশ</span></a></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">বাইট</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left"><strong>HttpRouter</strong></td>
+<td style="text-align: right"><strong>37,072</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right"><strong>58,840</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>HttpTreeMux</strong></td>
+<td style="text-align: right"><strong>78,800</strong></td>
+</tr>
+<tr>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">90,632</td>
+</tr>
+<tr>
+<td style="text-align: left">BunRouter</td>
+<td style="text-align: right">93,776</td>
+</tr>
+<tr>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">94,888</td>
+</tr>
+<tr>
+<td style="text-align: left">Echo</td>
+<td style="text-align: right">117,784</td>
+</tr>
+<tr>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">118,640</td>
+</tr>
+<tr>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">150,840</td>
+</tr>
+<tr>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">163,832</td>
+</tr>
+<tr>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">1,270,848</td>
+</tr>
+<tr>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">1,319,696</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="google-api-রাউট-13">Google+ API রাউট: 13</h3><a class="sl-anchor-link" href="#google-api-রাউট-13"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“Google+ API রাউট: 13” শিরোনামের অংশ</span></a></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">বাইট</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left"><strong>HttpRouter</strong></td>
+<td style="text-align: right"><strong>2,776</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right"><strong>4,576</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right"><strong>7,360</strong></td>
+</tr>
+<tr>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">7,440</td>
+</tr>
+<tr>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">8,008</td>
+</tr>
+<tr>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">8,096</td>
+</tr>
+<tr>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">8,672</td>
+</tr>
+<tr>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">10,256</td>
+</tr>
+<tr>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">10,840</td>
+</tr>
+<tr>
+<td style="text-align: left">Echo</td>
+<td style="text-align: right">10,968</td>
+</tr>
+<tr>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">68,000</td>
+</tr>
+<tr>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">72,536</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="parse-api-রাউট-26">Parse API রাউট: 26</h3><a class="sl-anchor-link" href="#parse-api-রাউট-26"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“Parse API রাউট: 26” শিরোনামের অংশ</span></a></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">বাইট</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left"><strong>HttpRouter</strong></td>
+<td style="text-align: right"><strong>5,024</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right"><strong>7,896</strong></td>
+</tr>
+<tr>
+<td style="text-align: left"><strong>HttpTreeMux</strong></td>
+<td style="text-align: right"><strong>7,848</strong></td>
+</tr>
+<tr>
+<td style="text-align: left">BunRouter</td>
+<td style="text-align: right">9,336</td>
+</tr>
+<tr>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">9,656</td>
+</tr>
+<tr>
+<td style="text-align: left">Echo</td>
+<td style="text-align: right">13,816</td>
+</tr>
+<tr>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">13,704</td>
+</tr>
+<tr>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">15,352</td>
+</tr>
+<tr>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">16,064</td>
+</tr>
+<tr>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">19,256</td>
+</tr>
+<tr>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">105,384</td>
+</tr>
+<tr>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">121,200</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="বেঞ্চমার্কের-ফলাফল">বেঞ্চমার্কের ফলাফল</h2><a class="sl-anchor-link" href="#বেঞ্চমার্কের-ফলাফল"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“বেঞ্চমার্কের ফলাফল” শিরোনামের অংশ</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="github-api-203টি-রাউট">GitHub API (203টি রাউট)</h3><a class="sl-anchor-link" href="#github-api-203টি-রাউট"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“GitHub API (203টি রাউট)” শিরোনামের অংশ</span></a></div>
+<p>প্রতি অপারেশনে GitHub API-এর 203টি এন্ডপয়েন্টের সবগুলো রাউট করা হয়।</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">9,944</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">10,281</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>Echo</strong></td>
+<td style="text-align: right">11,072</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">15,059</td>
+<td style="text-align: right">13,792</td>
+<td style="text-align: right">167</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">49,302</td>
+<td style="text-align: right">65,856</td>
+<td style="text-align: right">671</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">94,376</td>
+<td style="text-align: right">130,817</td>
+<td style="text-align: right">740</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">101,941</td>
+<td style="text-align: right">71,456</td>
+<td style="text-align: right">609</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">109,148</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">121,785</td>
+<td style="text-align: right">147,784</td>
+<td style="text-align: right">1,624</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">242,849</td>
+<td style="text-align: right">313,744</td>
+<td style="text-align: right">3,712</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">885,678</td>
+<td style="text-align: right">1,006,744</td>
+<td style="text-align: right">3,009</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">1,316,844</td>
+<td style="text-align: right">225,667</td>
+<td style="text-align: right">1,588</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="google-api-13টি-রাউট">Google+ API (13টি রাউট)</h3><a class="sl-anchor-link" href="#google-api-13টি-রাউট"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“Google+ API (13টি রাউট)” শিরোনামের অংশ</span></a></div>
+<p>প্রতি অপারেশনে Google+ API-এর 13টি এন্ডপয়েন্টের সবগুলো রাউট করা হয়।</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">348.5</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">429.7</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>Echo</strong></td>
+<td style="text-align: right">451.1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">668.6</td>
+<td style="text-align: right">640</td>
+<td style="text-align: right">11</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">2,428</td>
+<td style="text-align: right">4,032</td>
+<td style="text-align: right">38</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">2,506</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">5,333</td>
+<td style="text-align: right">8,480</td>
+<td style="text-align: right">48</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">5,927</td>
+<td style="text-align: right">4,576</td>
+<td style="text-align: right">39</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">7,294</td>
+<td style="text-align: right">9,464</td>
+<td style="text-align: right">104</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">8,000</td>
+<td style="text-align: right">15,120</td>
+<td style="text-align: right">115</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">14,707</td>
+<td style="text-align: right">14,448</td>
+<td style="text-align: right">102</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">24,189</td>
+<td style="text-align: right">60,720</td>
+<td style="text-align: right">193</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="parse-api-26টি-রাউট">Parse API (26টি রাউট)</h3><a class="sl-anchor-link" href="#parse-api-26টি-রাউট"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“Parse API (26টি রাউট)” শিরোনামের অংশ</span></a></div>
+<p>প্রতি অপারেশনে Parse API-এর 26টি এন্ডপয়েন্টের সবগুলো রাউট করা হয়।</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">588.2</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">712.1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>Echo</strong></td>
+<td style="text-align: right">742.1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">948.5</td>
+<td style="text-align: right">640</td>
+<td style="text-align: right">16</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">3,372</td>
+<td style="text-align: right">5,728</td>
+<td style="text-align: right">51</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">4,250</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">8,863</td>
+<td style="text-align: right">14,944</td>
+<td style="text-align: right">84</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">10,541</td>
+<td style="text-align: right">9,152</td>
+<td style="text-align: right">78</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">13,635</td>
+<td style="text-align: right">18,928</td>
+<td style="text-align: right">208</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">13,264</td>
+<td style="text-align: right">29,456</td>
+<td style="text-align: right">199</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">25,886</td>
+<td style="text-align: right">26,960</td>
+<td style="text-align: right">198</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">54,780</td>
+<td style="text-align: right">131,728</td>
+<td style="text-align: right">380</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="স্ট্যাটিক-রাউট-157টি-রাউট">স্ট্যাটিক রাউট (157টি রাউট)</h3><a class="sl-anchor-link" href="#স্ট্যাটিক-রাউট-157টি-রাউট"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“স্ট্যাটিক রাউট (157টি রাউট)” শিরোনামের অংশ</span></a></div>
+<p>প্রতি অপারেশনে 157টি স্ট্যাটিক রাউটের সবগুলো রাউট করা হয়। তুলনার ভিত্তি হিসেবে http.ServeMux অন্তর্ভুক্ত।</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>HttpRouter</strong></td>
+<td style="text-align: right">4,177</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>HttpTreeMux</strong></td>
+<td style="text-align: right">5,363</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">5,528</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">BunRouter</td>
+<td style="text-align: right">5,997</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">Echo</td>
+<td style="text-align: right">6,897</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">—</td>
+<td style="text-align: left">HttpServeMux</td>
+<td style="text-align: right">18,172</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">29,310</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">41,317</td>
+<td style="text-align: right">57,776</td>
+<td style="text-align: right">314</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">68,255</td>
+<td style="text-align: right">55,264</td>
+<td style="text-align: right">471</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">81,824</td>
+<td style="text-align: right">114,296</td>
+<td style="text-align: right">1,256</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">84,459</td>
+<td style="text-align: right">175,840</td>
+<td style="text-align: right">1,099</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">302,825</td>
+<td style="text-align: right">133,137</td>
+<td style="text-align: right">1,099</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">436,510</td>
+<td style="text-align: right">677,824</td>
+<td style="text-align: right">2,193</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="মাইক্রো-বেঞ্চমার্ক">মাইক্রো বেঞ্চমার্ক</h2><a class="sl-anchor-link" href="#মাইক্রো-বেঞ্চমার্ক"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“মাইক্রো বেঞ্চমার্ক” শিরোনামের অংশ</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="একটি-প্যারামিটার">একটি প্যারামিটার</h3><a class="sl-anchor-link" href="#একটি-প্যারামিটার"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“একটি প্যারামিটার” শিরোনামের অংশ</span></a></div>
+<p>রাউট: <code dir="auto">/user/:name</code> — রিকোয়েস্ট: <code dir="auto">GET /user/gordon</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">12.22</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>Echo</strong></td>
+<td style="text-align: right">17.75</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">23.31</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">31.88</td>
+<td style="text-align: right">32</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">114.4</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">165.0</td>
+<td style="text-align: right">352</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">332.2</td>
+<td style="text-align: right">704</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">348.8</td>
+<td style="text-align: right">352</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">494.3</td>
+<td style="text-align: right">1,136</td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">630.6</td>
+<td style="text-align: right">1,152</td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">708.0</td>
+<td style="text-align: right">1,064</td>
+<td style="text-align: right">10</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">1,394</td>
+<td style="text-align: right">4,600</td>
+<td style="text-align: right">15</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="5টি-প্যারামিটার">5টি প্যারামিটার</h3><a class="sl-anchor-link" href="#5টি-প্যারামিটার"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“5টি প্যারামিটার” শিরোনামের অংশ</span></a></div>
+<p>রাউট: <code dir="auto">/:a/:b/:c/:d/:e</code> — রিকোয়েস্ট: <code dir="auto">GET /test/test/test/test/test</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">41.86</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>Echo</strong></td>
+<td style="text-align: right">43.76</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">44.20</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">83.74</td>
+<td style="text-align: right">160</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">271.6</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">358.8</td>
+<td style="text-align: right">576</td>
+<td style="text-align: right">6</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">453.7</td>
+<td style="text-align: right">704</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">480.3</td>
+<td style="text-align: right">352</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">532.4</td>
+<td style="text-align: right">1,200</td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">799.7</td>
+<td style="text-align: right">1,064</td>
+<td style="text-align: right">10</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">972.6</td>
+<td style="text-align: right">1,216</td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">1,579</td>
+<td style="text-align: right">4,712</td>
+<td style="text-align: right">15</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="20টি-প্যারামিটার">20টি প্যারামিটার</h3><a class="sl-anchor-link" href="#20টি-প্যারামিটার"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“20টি প্যারামিটার” শিরোনামের অংশ</span></a></div>
+<p>রাউট: <code dir="auto">/:a/:b/.../:t</code> (20টি সেগমেন্ট) — রিকোয়েস্ট: <code dir="auto">GET /a/b/.../t</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">121.7</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>Echo</strong></td>
+<td style="text-align: right">127.5</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">211.4</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">290.2</td>
+<td style="text-align: right">704</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">466.1</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">745.3</td>
+<td style="text-align: right">1,440</td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">1,099</td>
+<td style="text-align: right">352</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">1,805</td>
+<td style="text-align: right">2,504</td>
+<td style="text-align: right">9</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">1,857</td>
+<td style="text-align: right">3,144</td>
+<td style="text-align: right">13</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">2,058</td>
+<td style="text-align: right">2,864</td>
+<td style="text-align: right">15</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">2,223</td>
+<td style="text-align: right">3,272</td>
+<td style="text-align: right">13</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">3,337</td>
+<td style="text-align: right">7,008</td>
+<td style="text-align: right">20</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="প্যারামিটার-লেখা">প্যারামিটার লেখা</h3><a class="sl-anchor-link" href="#প্যারামিটার-লেখা"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>“প্যারামিটার লেখা” শিরোনামের অংশ</span></a></div>
+<p>রাউট: <code dir="auto">/user/:name</code>, রেসপন্স লেখাসহ — রিকোয়েস্ট: <code dir="auto">GET /user/gordon</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center">ক্রম</th>
+<th style="text-align: left">রাউটার</th>
+<th style="text-align: right">ns/op</th>
+<th style="text-align: right">B/op</th>
+<th style="text-align: right">allocs/op</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center">1</td>
+<td style="text-align: left"><strong>BunRouter</strong></td>
+<td style="text-align: right">25.86</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">2</td>
+<td style="text-align: left"><strong>Gin</strong></td>
+<td style="text-align: right">27.65</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">3</td>
+<td style="text-align: left">HttpRouter</td>
+<td style="text-align: right">37.40</td>
+<td style="text-align: right">32</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: center">4</td>
+<td style="text-align: left">Echo</td>
+<td style="text-align: right">47.94</td>
+<td style="text-align: right">8</td>
+<td style="text-align: right">1</td>
+</tr>
+<tr>
+<td style="text-align: center">5</td>
+<td style="text-align: left">Fiber</td>
+<td style="text-align: right">125.7</td>
+<td style="text-align: right">0</td>
+<td style="text-align: right">0</td>
+</tr>
+<tr>
+<td style="text-align: center">6</td>
+<td style="text-align: left">HttpTreeMux</td>
+<td style="text-align: right">180.4</td>
+<td style="text-align: right">352</td>
+<td style="text-align: right">3</td>
+</tr>
+<tr>
+<td style="text-align: center">7</td>
+<td style="text-align: left">Chi</td>
+<td style="text-align: right">348.3</td>
+<td style="text-align: right">704</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td style="text-align: center">8</td>
+<td style="text-align: left">Beego</td>
+<td style="text-align: right">386.1</td>
+<td style="text-align: right">360</td>
+<td style="text-align: right">4</td>
+</tr>
+<tr>
+<td style="text-align: center">9</td>
+<td style="text-align: left">Goji v2</td>
+<td style="text-align: right">516.9</td>
+<td style="text-align: right">1,168</td>
+<td style="text-align: right">10</td>
+</tr>
+<tr>
+<td style="text-align: center">10</td>
+<td style="text-align: left">GorillaMux</td>
+<td style="text-align: right">665.5</td>
+<td style="text-align: right">1,152</td>
+<td style="text-align: right">8</td>
+</tr>
+<tr>
+<td style="text-align: center">11</td>
+<td style="text-align: left">Macaron</td>
+<td style="text-align: right">784.3</td>
+<td style="text-align: right">1,112</td>
+<td style="text-align: right">13</td>
+</tr>
+<tr>
+<td style="text-align: center">12</td>
+<td style="text-align: left">GoRestful</td>
+<td style="text-align: right">1,534</td>
+<td style="text-align: right">4,608</td>
+<td style="text-align: right">16</td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/gin-gonic/website/edit/master/src/content/docs/bn/docs/benchmarks/index.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>পৃষ্ঠা সম্পাদনা করুন</a><p>সর্বশেষ আপডেট: <time datetime="2026-12-27T04:01:49.000Z">২৭ ডিসে, ২০২৬</time></p></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/bn/docs/build-tags/without-validatefn/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">পূর্ববর্তী<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">validateFn নিয়ম ছাড়া বিল্ড করা</span></span></a><a href="/bn/docs/learning-resources/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">পরবর্তী<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">শেখার উপকরণ</span></span></a></div></footer></div></div></main></div></div></div></div></body></html>
